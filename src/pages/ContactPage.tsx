@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { COMPANY_DETAILS, SERVICES } from '../data/gizenData';
 import { SEO } from '../components/SEO';
 import { 
-  MessageSquare, MapPin, Phone, Clock, Send, CheckCircle2, ArrowRight 
+  MessageSquare, MapPin, Phone, Clock, Send, CheckCircle2, ArrowRight, Mail 
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -135,6 +135,21 @@ export const ContactPage: React.FC = () => {
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Nomor Telepon / Kontak</span>
                   <span>{COMPANY_DETAILS.formattedPhone}</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
+                <Mail className="w-5 h-5 text-[#1FA6A6] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Email Resmi</span>
+                  <div className="space-y-0.5">
+                    <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-[#1FA6A6] hover:underline font-bold block">
+                      {COMPANY_DETAILS.email}
+                    </a>
+                    <a href={`mailto:${COMPANY_DETAILS.secondaryEmail}`} className="text-[#1FA6A6] hover:underline font-bold block">
+                      {COMPANY_DETAILS.secondaryEmail}
+                    </a>
+                  </div>
                 </div>
               </div>
 

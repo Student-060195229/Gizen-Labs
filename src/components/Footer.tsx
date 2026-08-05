@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_DETAILS, NAVIGATION_LINKS, SERVICES } from '../data/gizenData';
-import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck, ExternalLink, Mail } from 'lucide-react';
 import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
             </p>
 
             <p className="text-[#D8E6E8]/80 text-xs leading-relaxed max-w-sm mb-6">
-              A modern technology company focused on building digital solutions that help businesses operate efficiently and professionally. We deliver websites, web applications, dashboards, and internal business systems.
+              Studio pengembang teknologi modern yang berfokus pada pembuatan solusi digital terstruktur untuk membantu bisnis beroperasi secara efisien dan profesional. Kami menyediakan layanan pembuatan website, aplikasi web, dashboard, dan sistem operasional bisnis.
             </p>
 
             <div className="space-y-2.5 text-xs text-[#EAF4F5]">
@@ -61,6 +61,20 @@ export const Footer: React.FC = () => {
                   {' '}| Telepon: {COMPANY_DETAILS.formattedPhone}
                 </span>
               </div>
+              <div className="flex flex-col gap-1 text-xs text-[#EAF4F5]">
+                <div className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-[#79B8B2] shrink-0" />
+                  <span className="text-[#D8E6E8]">Email Resmi:</span>
+                </div>
+                <div className="pl-6 space-y-0.5">
+                  <a href={`mailto:${COMPANY_DETAILS.email}`} className="block text-[#79B8B2] hover:text-white underline font-medium">
+                    {COMPANY_DETAILS.email}
+                  </a>
+                  <a href={`mailto:${COMPANY_DETAILS.secondaryEmail}`} className="block text-[#79B8B2] hover:text-white underline font-medium">
+                    {COMPANY_DETAILS.secondaryEmail}
+                  </a>
+                </div>
+              </div>
               <div className="flex items-center gap-2.5 pt-1">
                 <ExternalLink className="w-3.5 h-3.5 text-[#79B8B2] shrink-0" />
                 <a 
@@ -69,7 +83,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-[11px] text-[#79B8B2] hover:text-white underline transition-colors"
                 >
-                  Download / View Official Logo (Google Drive)
+                  Download / Lihat Logo Resmi (Google Drive)
                 </a>
               </div>
             </div>
@@ -78,7 +92,7 @@ export const Footer: React.FC = () => {
           {/* Col 2: Navigation Links */}
           <div>
             <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
-              Navigation
+              Navigasi
             </h4>
             <ul className="space-y-2 text-xs">
               {NAVIGATION_LINKS.map((item) => (
@@ -97,7 +111,7 @@ export const Footer: React.FC = () => {
           {/* Col 3: Core Services */}
           <div>
             <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
-              Core Services
+              Layanan Utama
             </h4>
             <ul className="space-y-2 text-xs">
               {SERVICES.map((s) => (
@@ -116,11 +130,11 @@ export const Footer: React.FC = () => {
           {/* Col 4: WhatsApp CTA Card */}
           <div>
             <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
-              Direct Contact
+              Kontak Langsung
             </h4>
             <div className="bg-[#1FA6A6]/10 border border-[#1FA6A6]/30 rounded-2xl p-4">
               <p className="text-xs text-[#EAF4F5] mb-3 leading-relaxed">
-                Have a technology need or project in mind? Connect directly with our team on WhatsApp.
+                Memiliki kebutuhan teknologi atau rencana proyek? Terhubung langsung dengan tim kami via WhatsApp.
               </p>
               <a
                 href={COMPANY_DETAILS.whatsappLink}
@@ -129,12 +143,12 @@ export const Footer: React.FC = () => {
                 className="w-full py-2.5 px-3 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02]"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                Consult via WhatsApp
+                Konsultasi via WhatsApp
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <div className="mt-2.5 flex items-center justify-center gap-1 text-[10px] text-[#79B8B2]">
                 <ShieldCheck className="w-3 h-3" />
-                Free Project Technical Consultation
+                Konsultasi Teknis Proyek Gratis
               </div>
             </div>
           </div>

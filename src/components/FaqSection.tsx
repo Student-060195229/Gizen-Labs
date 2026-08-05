@@ -17,13 +17,13 @@ export const FaqSection: React.FC = () => {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F3D4E]/10 text-[#0F3D4E] font-mono text-xs font-bold uppercase tracking-widest mb-4">
             <IconRenderer name="Compass" className="w-4 h-4 text-[#1FA6A6]" />
-            <span>Frequently Asked Questions</span>
+            <span>Pertanyaan Umum (FAQ)</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0F3D4E] tracking-tight leading-tight mb-4 font-heading">
-            Clear Answers. Absolute Clarity.
+            Jawaban Transparan & Jelas
           </h2>
           <p className="text-sm sm:text-base text-[#1D1F23]/80 leading-relaxed font-sans">
-            Everything you need to know about engaging Gizen Systems for your enterprise technology needs.
+            Informasi penting seputar proses kerja, estimasi pengerjaan, dan garansi pengembangan bersama Gizen Labs.
           </p>
         </div>
 

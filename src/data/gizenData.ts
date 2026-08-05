@@ -11,7 +11,9 @@ export const COMPANY_DETAILS = {
   whatsappNumber: '082337729193',
   phoneDisplay: '082337729193',
   formattedPhone: '+62 823-3772-9193',
-  email: 'hello@gizenlabs.com',
+  email: 'admin@gizen.web.id',
+  secondaryEmail: 'cgz.your@gmail.com',
+  emails: ['admin@gizen.web.id', 'cgz.your@gmail.com'],
   address: 'Pucanganom, Kebonsari, Madiun, Jawa Timur, Indonesia',
   locationCoordinates: {
     city: 'Madiun',
@@ -21,14 +23,14 @@ export const COMPANY_DETAILS = {
 };
 
 export const NAVIGATION_LINKS: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Process', href: '/process' },
-  { label: 'Why Choose Us', href: '/why-us' },
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang Kami', href: '/about' },
+  { label: 'Layanan', href: '/services' },
+  { label: 'Portofolio', href: '/portfolio' },
+  { label: 'Proses Kerja', href: '/process' },
+  { label: 'Keunggulan', href: '/why-us' },
   { label: 'FAQ', href: '/faq' },
-  { label: 'Contact', href: '/contact' }
+  { label: 'Kontak', href: '/contact' }
 ];
 
 export const SERVICES: ServiceItem[] = [

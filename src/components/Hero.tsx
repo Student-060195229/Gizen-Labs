@@ -45,20 +45,20 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenContact }) => {
             {/* Top Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F3D4E]/10 border border-[#0F3D4E]/20 text-[#0F3D4E] font-mono text-[11px] font-bold tracking-wider uppercase mb-6 animate-fadeIn">
               <span className="w-2 h-2 rounded-full bg-[#1FA6A6] animate-ping" />
-              <span>Gizen Systems • Enterprise Technology Solutions</span>
+              <span>Gizen Labs • Solusi Pengembang Teknologi Digital</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.1] mb-6 font-heading">
-              Engineering Efficiency.{' '}
+              Membangun Perangkat Lunak.{' '}
               <span className="text-gradient block mt-1">
-                Empowering Transformation.
+                Memajukan Bisnis Anda.
               </span>
             </h1>
 
             {/* Subtitle Positioning */}
             <p className="text-base sm:text-lg text-[#1D1F23]/80 leading-relaxed max-w-2xl mb-8 font-sans">
-              Gizen Labs builds high-performance software, scalable data intelligence pipelines, and custom digital transformation platforms for businesses, enterprises, startups, and government institutions.
+              Gizen Labs merancang dan mengembangkan website modern, aplikasi web, dashboard analitik, dan sistem operasional terstruktur untuk bisnis, UMKM, perusahaan, hingga instansi.
             </p>
 
             {/* CTAs */}
@@ -67,16 +67,16 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenContact }) => {
                 onClick={onExplore}
                 className="px-8 py-4 rounded-full bg-[#0F3D4E] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#0F3D4E]/20 hover:bg-[#1FA6A6] hover:shadow-[#1FA6A6]/30 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
               >
-                <span>Explore Our Solutions</span>
+                <span>Jelajahi Layanan Kami</span>
                 <IconRenderer name="ArrowRight" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <button
-                onClick={() => onOpenContact('Technical Architecture Audit Request')}
+                onClick={() => onOpenContact('Permintaan Konsultasi Perangkat Lunak')}
                 className="px-8 py-4 rounded-full bg-white border border-[#E6EEF1] text-[#0F3D4E] font-bold text-sm hover:bg-[#E6EEF1]/60 hover:border-[#79B8B2] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 <IconRenderer name="Code2" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Request Architecture Audit</span>
+                <span>Konsultasi Proyek Gratis</span>
               </button>
             </div>
 
@@ -84,15 +84,15 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenContact }) => {
             <div className="pt-6 border-t border-[#E6EEF1] w-full flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono text-[#1D1F23]/70">
               <div className="flex items-center gap-2">
                 <IconRenderer name="CheckCircle2" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>100% Senior Engineers</span>
+                <span>Pengembang Berpengalaman</span>
               </div>
               <div className="flex items-center gap-2">
                 <IconRenderer name="ShieldCheck" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>SOC2 & OWASP Compliant</span>
+                <span>Standar Keamanan Tinggi</span>
               </div>
               <div className="flex items-center gap-2">
                 <IconRenderer name="Cpu" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Pragmatic Value First</span>
+                <span>Solusi Terjangkau & Tepat</span>
               </div>
             </div>
 

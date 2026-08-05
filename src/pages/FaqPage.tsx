@@ -58,10 +58,10 @@ export const FaqPage: React.FC = () => {
 
           <div className="max-w-3xl mx-auto relative z-10">
             <span className="text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest block mb-3">
-              Help & FAQs
+              Bantuan & FAQ
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Frequently Asked Questions.
+              Pertanyaan yang Sering Diajukan
             </h1>
             <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed max-w-2xl mx-auto">
               Jawaban lengkap seputar estimasi pengerjaan, skema pembayaran, kepemilikan kode, dan garansi layanan di Gizen Labs.
@@ -78,7 +78,7 @@ export const FaqPage: React.FC = () => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search questions or keywords..."
+            placeholder="Cari pertanyaan atau kata kunci..."
             className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-[#D8E6E8] text-sm focus:outline-none focus:border-[#1FA6A6] shadow-xs"
           />
         </div>
@@ -104,7 +104,7 @@ export const FaqPage: React.FC = () => {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 mb-20">
         {filteredFaqs.length === 0 ? (
           <div className="bg-white p-8 rounded-2xl text-center border border-[#D8E6E8]">
-            <p className="text-sm text-[#4F5B66]">No questions match your search query.</p>
+            <p className="text-sm text-[#4F5B66]">Tidak ada pertanyaan yang sesuai dengan kata kunci pencarian Anda.</p>
           </div>
         ) : (
           filteredFaqs.map((faq) => {
@@ -136,9 +136,9 @@ export const FaqPage: React.FC = () => {
       {/* WhatsApp CTA */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="bg-[#0F3D4E] text-white p-10 rounded-3xl shadow-xl">
-          <h2 className="text-2xl font-extrabold mb-3">Have A Specific Unanswered Question?</h2>
+          <h2 className="text-2xl font-extrabold mb-3">Punya Pertanyaan Spesifik Lainnya?</h2>
           <p className="text-xs sm:text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6">
-            Ask our lead architects directly on WhatsApp for immediate clarity on your project requirements.
+            Tanyakan langsung kepada tim pengembang kami via WhatsApp untuk mendapatkan penjelasan rinci mengenai kebutuhan proyek Anda.
           </p>
           <a
             href={COMPANY_DETAILS.whatsappLink}
