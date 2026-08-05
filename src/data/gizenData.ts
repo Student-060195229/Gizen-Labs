@@ -385,7 +385,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Pengembangan Perangkat Lunak',
     organization: 'Gizen Labs',
     clientCategory: 'SMB',
-    avatar: '/logo.webp',
+    avatar: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
     rating: 5,
     impactMetric: 'Komitmen Kualitas'
   },
@@ -396,7 +396,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Penyerahan Sistem',
     organization: 'Gizen Labs',
     clientCategory: 'SMB',
-    avatar: '/logo.webp',
+    avatar: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
     rating: 5,
     impactMetric: '100% Hak Milik'
   }

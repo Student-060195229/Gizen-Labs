@@ -20,9 +20,9 @@ export const Logo: React.FC<LogoProps> = ({
   link,
   withBackground = false,
   bgClassName = "bg-white p-1 rounded-xl shadow-xs border border-[#D8E6E8]",
-  useDirectDriveSource = false,
+  useDirectDriveSource = true,
 }) => {
-  const imageElement = useDirectDriveSource ? (
+  const imageElement = (
     <img
       src={GIZEN_LOGO_DIRECT_URL}
       alt={alt}
@@ -30,28 +30,13 @@ export const Logo: React.FC<LogoProps> = ({
       height={128}
       loading="eager"
       decoding="async"
+      referrerPolicy="no-referrer"
       className={className}
       onError={(e) => {
-        // Fallback to local image if drive image fails to load
+        // Fallback to local image if remote direct link fails
         (e.target as HTMLImageElement).src = '/logo.png';
       }}
     />
-  ) : (
-    <picture>
-      <source type="image/webp" srcSet="/logo.webp" />
-      <img
-        src="/logo.png"
-        alt={alt}
-        width={128}
-        height={128}
-        loading="eager"
-        decoding="async"
-        className={className}
-        onError={(e) => {
-          (e.target as HTMLImageElement).src = GIZEN_LOGO_DIRECT_URL;
-        }}
-      />
-    </picture>
   );
 
   const content = withBackground ? (
