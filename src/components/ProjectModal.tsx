@@ -12,7 +12,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-md animate-fadeIn">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-md animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title-project"
+    >
       <div 
         className="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E6EEF1] my-8 animate-scaleUp max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -28,10 +33,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
 
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors cursor-pointer z-10"
-            aria-label="Close modal"
+            className="absolute top-4 right-4 w-12 h-12 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors cursor-pointer z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Tutup dialog rincian proyek"
           >
-            <IconRenderer name="X" className="w-5 h-5" />
+            <IconRenderer name="X" className="w-6 h-6" />
           </button>
 
           <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -43,10 +48,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
                 {project.category}
               </span>
             </div>
-            <h3 className="text-2xl sm:text-4xl font-extrabold font-heading tracking-tight leading-tight">
+            <h2 id="modal-title-project" className="text-2xl sm:text-4xl font-extrabold font-heading tracking-tight leading-tight">
               {project.title}
-            </h3>
-            <span className="text-xs font-mono text-[#79B8B2] mt-1 block">Client Partner: {project.client}</span>
+            </h2>
+            <span className="text-xs font-mono text-[#79B8B2] mt-1 block">Mitra Klien: {project.client}</span>
           </div>
         </div>
 
@@ -55,8 +60,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-[#F6F7F8] border border-[#E6EEF1]">
-              <span className="text-xs font-mono font-bold uppercase text-amber-600 block mb-2">
-                // Operational Challenge
+              <span className="text-xs font-mono font-bold uppercase text-amber-700 block mb-2">
+                // Tantangan Operasional
               </span>
               <p className="text-xs sm:text-sm text-[#1D1F23]/80 leading-relaxed font-sans">
                 {project.challenge}
@@ -65,7 +70,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
 
             <div className="p-6 rounded-2xl bg-[#E6EEF1]/50 border border-[#1FA6A6]/30">
               <span className="text-xs font-mono font-bold uppercase text-[#0F3D4E] block mb-2">
-                // Gizen Systems Engineering Solution
+                // Solusi Rekayasa Gizen Labs
               </span>
               <p className="text-xs sm:text-sm text-[#0F3D4E] leading-relaxed font-sans">
                 {project.solution}
@@ -74,13 +79,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           </div>
 
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#79B8B2] mb-4 font-bold">
-              // Production Results & ROI Metrics
-            </h4>
+            <h3 className="text-xs font-mono uppercase tracking-widest text-[#0D7476] mb-4 font-bold">
+              // Hasil Pengerjaan & Metrik
+            </h3>
             <div className="space-y-3">
               {project.results.map((res, i) => (
                 <div key={i} className="p-4 rounded-xl bg-white border border-[#E6EEF1] flex items-center gap-3 shadow-sm">
-                  <div className="w-8 h-8 rounded-full bg-[#1FA6A6]/20 text-[#1FA6A6] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#1FA6A6]/20 text-[#0D7476] flex items-center justify-center shrink-0">
                     <IconRenderer name="TrendingUp" className="w-4 h-4" />
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-[#0F3D4E]">{res}</span>
@@ -90,12 +95,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           </div>
 
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#79B8B2] mb-3 font-bold">
-              // Deployed Tech Stack
-            </h4>
+            <h3 className="text-xs font-mono uppercase tracking-widest text-[#0D7476] mb-3 font-bold">
+              // Teknologi Yang Digunakan
+            </h3>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
-                <span key={tech} className="px-3 py-1.5 rounded-lg bg-[#0F3D4E] text-[#1FA6A6] font-mono text-xs font-bold">
+                <span key={tech} className="px-3 py-1.5 rounded-lg bg-[#0F3D4E] text-[#79B8B2] font-mono text-xs font-bold">
                   {tech}
                 </span>
               ))}
@@ -104,17 +109,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
 
           <div className="pt-6 border-t border-[#E6EEF1] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F6F7F8] p-6 rounded-2xl">
             <div>
-              <h4 className="font-bold text-[#0F3D4E] text-sm font-heading">Build a Similar Infrastructure</h4>
-              <p className="text-xs text-[#1D1F23]/60">Consult our senior software architects regarding your project requirements.</p>
+              <h3 className="font-bold text-[#0F3D4E] text-sm font-heading">Ingin Mengembangkan Sistem Serupa?</h3>
+              <p className="text-xs text-[#1D1F23]/60">Konsultasikan kebutuhan teknis aplikasi Anda dengan tim kami.</p>
             </div>
             <button
               onClick={() => {
                 onClose();
                 onOpenContact(`Project Scope Inquiry: ${project.title}`);
               }}
-              className="px-6 py-3 rounded-full bg-[#0F3D4E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#1FA6A6] transition-colors cursor-pointer shrink-0 shadow-md"
+              className="min-h-[48px] px-6 py-3 rounded-full bg-[#0F3D4E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#1FA6A6] transition-colors cursor-pointer shrink-0 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
             >
-              Request Architecture Proposal
+              <span>Ajukan Proposal Teknis</span>
             </button>
           </div>
 

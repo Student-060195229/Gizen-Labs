@@ -62,7 +62,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
-              <span className="text-[#1FA6A6] text-xs font-bold uppercase tracking-wider block mb-2">
+              <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
                 Tentang Gizen Labs
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-4">
@@ -73,10 +73,10 @@ export const HomePage: React.FC = () => {
               </p>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 font-bold text-xs text-[#0F3D4E] hover:text-[#1FA6A6] transition-colors"
+                className="inline-flex items-center min-h-[48px] px-3 py-2 -ml-3 gap-2 font-bold text-xs text-[#0F3D4E] hover:text-[#0D7476] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
               >
-                Pelajari Lebih Lanjut Tentang Kami
-                <ArrowRight className="w-4 h-4 text-[#1FA6A6]" />
+                <span>Pelajari Lebih Lanjut Tentang Kami</span>
+                <ArrowRight className="w-4 h-4 text-[#0D7476]" />
               </Link>
             </div>
 
@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <span className="text-[#1FA6A6] text-xs font-bold uppercase tracking-wider block mb-2">
+              <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
                 Layanan Utama
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight">
@@ -109,10 +109,10 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 font-bold text-xs text-[#0F3D4E] hover:text-[#1FA6A6] transition-colors self-start md:self-auto"
+              className="inline-flex items-center min-h-[48px] px-3 py-2 -ml-3 md:ml-0 gap-2 font-bold text-xs text-[#0F3D4E] hover:text-[#0D7476] transition-colors self-start md:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
             >
-              Lihat Detail Layanan
-              <ArrowRight className="w-4 h-4 text-[#1FA6A6]" />
+              <span>Lihat Detail Layanan</span>
+              <ArrowRight className="w-4 h-4 text-[#0D7476]" />
             </Link>
           </div>
 
@@ -129,7 +129,7 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#0F3D4E] mb-3 group-hover:text-[#1FA6A6] transition-colors">
+                  <h3 className="text-xl font-bold text-[#0F3D4E] mb-3 group-hover:text-[#0D7476] transition-colors">
                     {service.title}
                   </h3>
 
@@ -155,10 +155,10 @@ export const HomePage: React.FC = () => {
                     href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(service.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-bold text-[#0F3D4E] hover:text-[#1FA6A6] flex items-center gap-1 cursor-pointer"
+                    className="inline-flex items-center min-h-[48px] px-2 py-1 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] flex items-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                   >
-                    Konsultasi via WhatsApp
-                    <ArrowRight className="w-3.5 h-3.5 text-[#1FA6A6]" />
+                    <span>Konsultasi via WhatsApp</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#0D7476]" />
                   </a>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export const HomePage: React.FC = () => {
       <section className="py-24 bg-[#EAF4F5]/50 border-y border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#1FA6A6] text-xs font-bold uppercase tracking-wider block mb-2">
+            <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
               Portofolio & Studi Kasus
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-4">
@@ -203,10 +203,10 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <div className="text-xs font-semibold text-[#1FA6A6] uppercase tracking-wider mb-2">
+                  <div className="text-xs font-semibold text-[#0D7476] uppercase tracking-wider mb-2">
                     {project.client} • {project.category}
                   </div>
-                  <h3 className="text-xl font-bold text-[#0F3D4E] mb-3 group-hover:text-[#1FA6A6] transition-colors">
+                  <h3 className="text-xl font-bold text-[#0F3D4E] mb-3 group-hover:text-[#0D7476] transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-sm text-[#4F5B66] leading-relaxed mb-6">
@@ -230,10 +230,10 @@ export const HomePage: React.FC = () => {
                     </span>
                     <Link
                       to="/portfolio"
-                      className="text-[#0F3D4E] hover:text-[#1FA6A6] flex items-center gap-1"
+                      className="inline-flex items-center min-h-[48px] px-2 py-1 text-[#0F3D4E] hover:text-[#0D7476] flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                     >
-                      Lihat Semua Portofolio
-                      <ArrowRight className="w-3.5 h-3.5 text-[#1FA6A6]" />
+                      <span>Lihat Semua Portofolio</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#0D7476]" />
                     </Link>
                   </div>
                 </div>
@@ -244,9 +244,9 @@ export const HomePage: React.FC = () => {
           <div className="text-center">
             <Link
               to="/portfolio"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-sm transition-all duration-200 cursor-pointer shadow-md"
+              className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-sm transition-all duration-200 cursor-pointer shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
             >
-              Lihat Direktori Portofolio Lengkap
+              <span>Lihat Direktori Portofolio Lengkap</span>
               <ArrowRight className="w-4 h-4 text-[#79B8B2]" />
             </Link>
           </div>
@@ -264,8 +264,8 @@ export const HomePage: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EAF4F5] text-[#0F3D4E] text-xs font-bold mb-3">
-              <HelpCircle className="w-3.5 h-3.5 text-[#1FA6A6]" />
-              Pertanyaan Umum
+              <HelpCircle className="w-3.5 h-3.5 text-[#0D7476]" />
+              <span>Pertanyaan Umum</span>
             </div>
             <h2 className="text-3xl font-extrabold text-[#0F3D4E]">Pertanyaan yang Sering Diajukan (FAQ)</h2>
           </div>
@@ -282,10 +282,10 @@ export const HomePage: React.FC = () => {
           <div className="text-center">
             <Link
               to="/faq"
-              className="inline-flex items-center gap-2 font-bold text-xs text-[#0F3D4E] hover:text-[#1FA6A6]"
+              className="inline-flex items-center min-h-[48px] px-4 py-2 font-bold text-xs text-[#0F3D4E] hover:text-[#0D7476] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
             >
-              Baca Seluruh Pertanyaan Umum
-              <ArrowRight className="w-4 h-4 text-[#1FA6A6]" />
+              <span>Baca Seluruh Pertanyaan Umum</span>
+              <ArrowRight className="w-4 h-4 text-[#0D7476]" />
             </Link>
           </div>
         </div>
@@ -297,17 +297,17 @@ export const HomePage: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
             Ingin Mengembangkan Website atau Aplikasi Web?
           </h2>
-          <p className="text-[#EAF4F5]/80 text-base max-w-2xl mx-auto mb-8">
+          <p className="text-[#EAF4F5]/90 text-base max-w-2xl mx-auto mb-8">
             Hubungi Gizen Labs secara langsung via WhatsApp untuk mendiskusikan kebutuhan sistem, fitur, dan jadwal pengerjaan proyek Anda.
           </p>
           <a
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-sm transition-all duration-200 shadow-xl cursor-pointer hover:scale-105"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-sm transition-all duration-200 shadow-xl cursor-pointer hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageSquare className="w-4 h-4" />
-            Konsultasi via WhatsApp
+            <span>Konsultasi via WhatsApp</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

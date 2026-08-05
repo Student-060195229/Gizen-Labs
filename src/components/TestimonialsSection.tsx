@@ -10,7 +10,7 @@ export const TestimonialsSection: React.FC = () => {
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F3D4E]/10 text-[#0F3D4E] font-mono text-xs font-bold uppercase tracking-widest mb-4">
-            <IconRenderer name="HeartHandshake" className="w-4 h-4 text-[#1FA6A6]" />
+            <IconRenderer name="HeartHandshake" className="w-4 h-4 text-[#0D7476]" />
             <span>Komitmen & Standar Kerja</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-tight mb-4">
@@ -35,7 +35,7 @@ export const TestimonialsSection: React.FC = () => {
                       <IconRenderer key={i} name="Star" className="w-4 h-4 fill-amber-500" />
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono font-bold bg-[#0F3D4E] text-[#1FA6A6] px-3 py-1 rounded-full uppercase">
+                  <span className="text-[10px] font-mono font-bold bg-[#0F3D4E] text-[#79B8B2] px-3 py-1 rounded-full uppercase">
                     {item.impactMetric}
                   </span>
                 </div>

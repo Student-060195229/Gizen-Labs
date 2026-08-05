@@ -11,12 +11,12 @@ export const ServicesPage: React.FC = () => {
 
   const getServiceIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Globe': return <Globe className="w-8 h-8 text-[#1FA6A6]" />;
-      case 'Code2': return <Code2 className="w-8 h-8 text-[#1FA6A6]" />;
-      case 'LineChart': return <LineChart className="w-8 h-8 text-[#1FA6A6]" />;
-      case 'Layout': return <Layout className="w-8 h-8 text-[#1FA6A6]" />;
-      case 'Sparkles': return <Sparkles className="w-8 h-8 text-[#1FA6A6]" />;
-      default: return <Compass className="w-8 h-8 text-[#1FA6A6]" />;
+      case 'Globe': return <Globe className="w-8 h-8 text-[#0D7476]" />;
+      case 'Code2': return <Code2 className="w-8 h-8 text-[#0D7476]" />;
+      case 'LineChart': return <LineChart className="w-8 h-8 text-[#0D7476]" />;
+      case 'Layout': return <Layout className="w-8 h-8 text-[#0D7476]" />;
+      case 'Sparkles': return <Sparkles className="w-8 h-8 text-[#0D7476]" />;
+      default: return <Compass className="w-8 h-8 text-[#0D7476]" />;
     }
   };
 
@@ -86,7 +86,7 @@ export const ServicesPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
               selectedCategory === 'all'
                 ? 'bg-[#0F3D4E] text-white shadow-sm'
                 : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
@@ -99,7 +99,7 @@ export const ServicesPage: React.FC = () => {
             <button
               key={s.id}
               onClick={() => setSelectedCategory(s.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
                 selectedCategory === s.id
                   ? 'bg-[#0F3D4E] text-white shadow-sm'
                   : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
@@ -127,7 +127,7 @@ export const ServicesPage: React.FC = () => {
                     {getServiceIcon(service.icon)}
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-bold text-[#1FA6A6] uppercase tracking-wider block">
+                    <span className="text-xs font-mono font-bold text-[#0D7476] uppercase tracking-wider block">
                       Lingkup Layanan
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E]">
@@ -170,7 +170,7 @@ export const ServicesPage: React.FC = () => {
                   <ul className="space-y-3 mb-6">
                     {service.keyBenefits.map((benefit, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-xs text-[#4F5B66]">
-                        <Zap className="w-4 h-4 text-[#1FA6A6] shrink-0 mt-0.5" />
+                        <Zap className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                         <span>{benefit}</span>
                       </li>
                     ))}
@@ -194,10 +194,10 @@ export const ServicesPage: React.FC = () => {
                   href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20${encodeURIComponent(service.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01]"
+                  className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                 >
                   <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-                  Konsultasi {service.title}
+                  <span>Konsultasi {service.title}</span>
                   <ArrowRight className="w-3.5 h-3.5 opacity-80" />
                 </a>
               </div>
@@ -217,10 +217,10 @@ export const ServicesPage: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageSquare className="w-4 h-4" />
-            Konsultasi Langsung via WhatsApp
+            <span>Konsultasi Langsung via WhatsApp</span>
           </a>
         </div>
       </section>

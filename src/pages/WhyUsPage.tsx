@@ -9,12 +9,12 @@ import {
 export const WhyUsPage: React.FC = () => {
   const getPillarIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Target': return <Target className="w-6 h-6 text-[#1FA6A6]" />;
-      case 'Code': return <Code className="w-6 h-6 text-[#1FA6A6]" />;
-      case 'Sparkles': return <Sparkles className="w-6 h-6 text-[#1FA6A6]" />;
-      case 'Unlock': return <Unlock className="w-6 h-6 text-[#1FA6A6]" />;
-      case 'MessageSquare': return <MessageSquare className="w-6 h-6 text-[#1FA6A6]" />;
-      default: return <HeartHandshake className="w-6 h-6 text-[#1FA6A6]" />;
+      case 'Target': return <Target className="w-6 h-6 text-[#0D7476]" />;
+      case 'Code': return <Code className="w-6 h-6 text-[#0D7476]" />;
+      case 'Sparkles': return <Sparkles className="w-6 h-6 text-[#0D7476]" />;
+      case 'Unlock': return <Unlock className="w-6 h-6 text-[#0D7476]" />;
+      case 'MessageSquare': return <MessageSquare className="w-6 h-6 text-[#0D7476]" />;
+      default: return <HeartHandshake className="w-6 h-6 text-[#0D7476]" />;
     }
   };
 
@@ -69,7 +69,7 @@ export const WhyUsPage: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-[#EAF4F5] flex items-center justify-center mb-6">
                   {getPillarIcon(pillar.icon)}
                 </div>
-                <span className="text-xs font-bold text-[#1FA6A6] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-bold text-[#0D7476] uppercase tracking-wider block mb-2">
                   {pillar.highlight}
                 </span>
                 <h2 className="text-xl font-bold text-[#0F3D4E] mb-3">
@@ -82,7 +82,7 @@ export const WhyUsPage: React.FC = () => {
 
               <div className="pt-4 border-t border-[#D8E6E8] flex items-center gap-1.5 text-xs text-[#18A67E] font-semibold">
                 <CheckCircle className="w-4 h-4" />
-                Komitmen Gizen Labs
+                <span>Komitmen Gizen Labs</span>
               </div>
             </div>
           ))}
@@ -126,10 +126,10 @@ export const WhyUsPage: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageSquare className="w-4 h-4" />
-            Konsultasi via WhatsApp
+            <span>Konsultasi via WhatsApp</span>
           </a>
         </div>
       </section>

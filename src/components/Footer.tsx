@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_DETAILS, NAVIGATION_LINKS, SERVICES } from '../data/gizenData';
-import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck, ExternalLink, Mail } from 'lucide-react';
+import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck, Mail } from 'lucide-react';
 import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
@@ -75,50 +75,39 @@ export const Footer: React.FC = () => {
                   </a>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 pt-1">
-                <ExternalLink className="w-3.5 h-3.5 text-[#79B8B2] shrink-0" />
-                <a 
-                  href={COMPANY_DETAILS.logoDriveLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-[11px] text-[#79B8B2] hover:text-white underline transition-colors"
-                >
-                  Download / Lihat Logo Resmi (Google Drive)
-                </a>
-              </div>
             </div>
           </div>
 
           {/* Col 2: Navigation Links */}
-          <div>
-            <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
+          <nav aria-label="Navigasi Footer">
+            <h2 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
               Navigasi
-            </h4>
-            <ul className="space-y-2 text-xs">
+            </h2>
+            <ul className="space-y-1 text-xs">
               {NAVIGATION_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="text-[#D8E6E8]/80 hover:text-white transition-colors duration-150 inline-block py-0.5"
+                    className="text-[#EAF4F5] hover:text-white transition-colors duration-150 inline-flex items-center min-h-[48px] py-2 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Col 3: Core Services */}
           <div>
-            <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
+            <h2 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
               Layanan Utama
-            </h4>
-            <ul className="space-y-2 text-xs">
+            </h2>
+            <ul className="space-y-1 text-xs">
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <Link
                     to="/services"
-                    className="text-[#D8E6E8]/80 hover:text-white transition-colors duration-150 inline-block py-0.5"
+                    className="text-[#EAF4F5] hover:text-white transition-colors duration-150 inline-flex items-center min-h-[48px] py-2 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {s.title}
                   </Link>
@@ -129,9 +118,9 @@ export const Footer: React.FC = () => {
 
           {/* Col 4: WhatsApp CTA Card */}
           <div>
-            <h4 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
+            <h2 className="font-bold text-sm text-white uppercase tracking-wider mb-4 border-b border-[#1FA6A6]/30 pb-2">
               Kontak Langsung
-            </h4>
+            </h2>
             <div className="bg-[#1FA6A6]/10 border border-[#1FA6A6]/30 rounded-2xl p-4">
               <p className="text-xs text-[#EAF4F5] mb-3 leading-relaxed">
                 Memiliki kebutuhan teknologi atau rencana proyek? Terhubung langsung dengan tim kami via WhatsApp.
@@ -140,15 +129,15 @@ export const Footer: React.FC = () => {
                 href={COMPANY_DETAILS.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02]"
+                className="w-full min-h-[48px] py-3 px-3 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
-                Konsultasi via WhatsApp
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <MessageSquare className="w-4 h-4" />
+                <span>Konsultasi via WhatsApp</span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
-              <div className="mt-2.5 flex items-center justify-center gap-1 text-[10px] text-[#79B8B2]">
-                <ShieldCheck className="w-3 h-3" />
-                Konsultasi Teknis Proyek Gratis
+              <div className="mt-2.5 flex items-center justify-center gap-1 text-[11px] text-[#79B8B2]">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Konsultasi Teknis Proyek Gratis</span>
               </div>
             </div>
           </div>

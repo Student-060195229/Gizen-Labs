@@ -91,14 +91,14 @@ export const PortfolioPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none justify-start lg:justify-center">
           <div className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0F3D4E] bg-[#EAF4F5] rounded-xl mr-2 shrink-0">
-            <Filter className="w-3.5 h-3.5 text-[#1FA6A6]" />
-            Kategori:
+            <Filter className="w-3.5 h-3.5 text-[#0D7476]" />
+            <span>Kategori:</span>
           </div>
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedFilter(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+              className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
                 selectedFilter === cat
                   ? 'bg-[#0F3D4E] text-white shadow-sm'
                   : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
@@ -135,10 +135,10 @@ export const PortfolioPage: React.FC = () => {
                 </div>
 
                 <div className="p-6">
-                  <div className="text-[11px] font-bold text-[#1FA6A6] uppercase tracking-wider mb-2">
+                  <div className="text-[11px] font-bold text-[#0D7476] uppercase tracking-wider mb-2">
                     {project.category}
                   </div>
-                  <h3 className="font-bold text-lg text-[#0F3D4E] mb-2 group-hover:text-[#1FA6A6] transition-colors line-clamp-2">
+                  <h3 className="font-bold text-lg text-[#0F3D4E] mb-2 group-hover:text-[#0D7476] transition-colors line-clamp-2">
                     {project.title}
                   </h3>
                   <p className="text-xs text-[#4F5B66] leading-relaxed mb-4 line-clamp-3">
@@ -160,7 +160,7 @@ export const PortfolioPage: React.FC = () => {
 
               <div className="px-6 py-4 border-t border-[#D8E6E8] bg-[#F7FAFB] flex items-center justify-between text-xs font-bold text-[#0F3D4E]">
                 <span>Lihat Detail Rincian Proyek</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#1FA6A6] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           ))}
@@ -169,20 +169,26 @@ export const PortfolioPage: React.FC = () => {
 
       {/* Project Detail Modal */}
       {activeProjectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F3D4E]/70 backdrop-blur-sm animate-in fade-in duration-200">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F3D4E]/70 backdrop-blur-sm animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="portfolio-modal-title"
+        >
           <div className="bg-white rounded-3xl border border-[#D8E6E8] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative">
             <button
               onClick={() => setActiveProjectModal(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-[#F7FAFB] text-[#4F5B66] hover:bg-[#EAF4F5] hover:text-[#0F3D4E] transition-colors cursor-pointer"
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#F7FAFB] text-[#4F5B66] hover:bg-[#EAF4F5] hover:text-[#0F3D4E] transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+              aria-label="Tutup dialog rincian proyek"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="mb-6">
-              <span className="text-xs font-bold text-[#1FA6A6] uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-[#0D7476] uppercase tracking-wider block mb-1">
                 {activeProjectModal.category} ({activeProjectModal.clientType})
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E]">
+              <h2 id="portfolio-modal-title" className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E]">
                 {activeProjectModal.title}
               </h2>
             </div>
@@ -234,10 +240,10 @@ export const PortfolioPage: React.FC = () => {
                 href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20tertarik%20dengan%20proyek%20${encodeURIComponent(activeProjectModal.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
               >
                 <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-                Diskusi Proyek Serupa
+                <span>Diskusi Proyek Serupa</span>
               </a>
             </div>
           </div>

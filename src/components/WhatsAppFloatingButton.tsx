@@ -16,39 +16,40 @@ export const WhatsAppFloatingButton: React.FC = () => {
                 GL
               </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0F3D4E]">{COMPANY_DETAILS.name}</h4>
-                <p className="text-[11px] text-[#18A67E] font-medium flex items-center gap-1">
+                <h3 className="font-bold text-sm text-[#0F3D4E]">{COMPANY_DETAILS.name}</h3>
+                <p className="text-[11px] text-[#0D7476] font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#18A67E] animate-pulse" />
-                  Online for Consultation
+                  Aktif untuk Konsultasi
                 </p>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-lg text-[#5B6570] hover:bg-[#EAF4F5] transition-colors cursor-pointer"
+              className="min-w-[48px] min-h-[48px] flex items-center justify-center p-2 rounded-lg text-[#4F5B66] hover:bg-[#EAF4F5] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+              aria-label="Tutup pesan WhatsApp"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 
-          <p className="text-xs text-[#5B6570] leading-relaxed mb-4">
-            Halo! Need advice on your website, web application, or custom business software? Chat directly with our engineering lead via WhatsApp.
+          <p className="text-xs text-[#4F5B66] leading-relaxed mb-4">
+            Halo! Butuh konsultasi pembuatan website, aplikasi web, atau sistem kustom usaha Anda? Diskusi langsung dengan tim teknis kami via WhatsApp.
           </p>
 
           <a
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-2.5 px-4 rounded-xl bg-[#18A67E] hover:bg-[#158e6c] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01]"
+            className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
           >
-            <MessageSquare className="w-4 h-4" />
-            Start WhatsApp Chat
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+            <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
+            <span>Mulai Chat WhatsApp</span>
+            <ArrowUpRight className="w-4 h-4 opacity-80" />
           </a>
 
-          <div className="mt-3 text-[10px] text-[#5B6570] flex items-center justify-center gap-1">
-            <ShieldCheck className="w-3 h-3 text-[#1FA6A6]" />
-            Free Consultation • No Obligations
+          <div className="mt-3 text-[10px] text-[#4F5B66] flex items-center justify-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0D7476]" />
+            <span>Konsultasi Gratis • Respon Cepat</span>
           </div>
         </div>
       )}
@@ -56,8 +57,10 @@ export const WhatsAppFloatingButton: React.FC = () => {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative px-4 py-3 rounded-full bg-[#0F3D4E] text-white border border-[#1FA6A6]/40 shadow-xl hover:shadow-2xl hover:bg-[#1FA6A6] transition-all duration-300 flex items-center gap-2.5 cursor-pointer hover:scale-105"
-        title="Chat with Gizen Labs via WhatsApp"
+        className="group relative min-w-[48px] min-h-[48px] px-5 py-3.5 rounded-full bg-[#0F3D4E] text-white border border-[#1FA6A6]/40 shadow-xl hover:shadow-2xl hover:bg-[#1FA6A6] transition-all duration-300 flex items-center gap-2.5 cursor-pointer hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+        aria-label="Konsultasi via WhatsApp"
+        aria-expanded={isOpen}
+        title="Chat dengan Gizen Labs via WhatsApp"
       >
         <span className="relative flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#18A67E] opacity-75"></span>
@@ -65,7 +68,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
         </span>
         <MessageSquare className="w-5 h-5 text-white" />
         <span className="font-semibold text-xs tracking-wide hidden sm:inline-block">
-          Consult via WhatsApp
+          Konsultasi WhatsApp
         </span>
       </button>
     </div>

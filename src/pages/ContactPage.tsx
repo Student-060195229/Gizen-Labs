@@ -123,7 +123,7 @@ export const ContactPage: React.FC = () => {
               </h3>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <MapPin className="w-5 h-5 text-[#1FA6A6] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Alamat Lengkap</span>
                   <span>{COMPANY_DETAILS.address}</span>
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <Phone className="w-5 h-5 text-[#1FA6A6] shrink-0" />
+                <Phone className="w-5 h-5 text-[#0D7476] shrink-0" />
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Nomor Telepon / Kontak</span>
                   <span>{COMPANY_DETAILS.formattedPhone}</span>
@@ -139,14 +139,14 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <Mail className="w-5 h-5 text-[#1FA6A6] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Email Resmi</span>
                   <div className="space-y-0.5">
-                    <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-[#1FA6A6] hover:underline font-bold block">
+                    <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-[#0D7476] hover:underline font-bold block">
                       {COMPANY_DETAILS.email}
                     </a>
-                    <a href={`mailto:${COMPANY_DETAILS.secondaryEmail}`} className="text-[#1FA6A6] hover:underline font-bold block">
+                    <a href={`mailto:${COMPANY_DETAILS.secondaryEmail}`} className="text-[#0D7476] hover:underline font-bold block">
                       {COMPANY_DETAILS.secondaryEmail}
                     </a>
                   </div>
@@ -154,17 +154,17 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <MessageSquare className="w-5 h-5 text-[#1FA6A6] shrink-0" />
+                <MessageSquare className="w-5 h-5 text-[#0D7476] shrink-0" />
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Layanan Chat WhatsApp</span>
-                  <a href={COMPANY_DETAILS.whatsappLink} target="_blank" rel="noopener noreferrer" className="text-[#1FA6A6] hover:underline font-bold">
+                  <a href={COMPANY_DETAILS.whatsappLink} target="_blank" rel="noopener noreferrer" className="text-[#0D7476] hover:underline font-bold">
                     Klik di sini untuk Chat WhatsApp
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <Clock className="w-5 h-5 text-[#1FA6A6] shrink-0" />
+                <Clock className="w-5 h-5 text-[#0D7476] shrink-0" />
                 <div>
                   <span className="font-bold text-[#0F3D4E] block mb-0.5">Jam Layanan Konsultasi</span>
                   <span>Senin – Sabtu: 08:00 – 20:00 WIB</span>
@@ -204,34 +204,37 @@ export const ContactPage: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Anda</label>
+                      <label htmlFor="contact-name" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Anda</label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Contoh: Budi Santoso"
-                        className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs focus:outline-none focus:border-[#1FA6A6]"
+                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
+                      <label htmlFor="contact-org" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
                       <input
+                        id="contact-org"
                         type="text"
                         value={formData.organization}
                         onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                         placeholder="Contoh: Toko Berkah / PT Nusa Digital"
-                        className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs focus:outline-none focus:border-[#1FA6A6]"
+                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Layanan Yang Dibutuhkan</label>
+                    <label htmlFor="contact-service" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Layanan Yang Dibutuhkan</label>
                     <select
+                      id="contact-service"
                       value={formData.serviceInterest}
                       onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs focus:outline-none focus:border-[#1FA6A6]"
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
                     >
                       {SERVICES.map((s) => (
                         <option key={s.id} value={s.title}>{s.title}</option>
@@ -240,33 +243,34 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Ringkasan Kebutuhan Proyek</label>
+                    <label htmlFor="contact-summary" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Ringkasan Kebutuhan Proyek</label>
                     <textarea
+                      id="contact-summary"
                       rows={4}
                       value={formData.projectSummary}
                       onChange={(e) => setFormData({ ...formData, projectSummary: e.target.value })}
                       placeholder="Jelaskan kebutuhan ringkas Anda (misal: pembuatan website profil usaha, landing page, atau aplikasi web kustom)..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs focus:outline-none focus:border-[#1FA6A6]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
                     />
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                     >
                       <Send className="w-4 h-4 text-[#79B8B2]" />
-                      Siapkan Pesan WhatsApp
+                      <span>Siapkan Pesan WhatsApp</span>
                     </button>
 
                     <a
                       href={generateWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm hover:scale-105"
+                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      Konsultasi WhatsApp Langsung
+                      <span>Konsultasi WhatsApp Langsung</span>
                     </a>
                   </div>
                 </form>

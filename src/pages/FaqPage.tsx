@@ -73,13 +73,15 @@ export const FaqPage: React.FC = () => {
       {/* Search & Categories Bar */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="relative mb-6">
-          <Search className="w-5 h-5 text-[#4F5B66] absolute left-4 top-1/2 -translate-y-1/2" />
+          <label htmlFor="faq-search" className="sr-only">Cari pertanyaan FAQ</label>
+          <Search className="w-5 h-5 text-[#4F5B66] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="faq-search"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari pertanyaan atau kata kunci..."
-            className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-[#D8E6E8] text-sm focus:outline-none focus:border-[#1FA6A6] shadow-xs"
+            className="w-full min-h-[48px] pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-[#D8E6E8] text-sm text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20 shadow-xs"
           />
         </div>
 
@@ -88,7 +90,7 @@ export const FaqPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
                 activeCategory === cat
                   ? 'bg-[#0F3D4E] text-white shadow-sm'
                   : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
@@ -116,10 +118,11 @@ export const FaqPage: React.FC = () => {
               >
                 <button
                   onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-base text-[#0F3D4E] hover:text-[#1FA6A6] transition-colors cursor-pointer"
+                  aria-expanded={isOpen}
+                  className="w-full min-h-[48px] p-6 text-left flex items-center justify-between gap-4 font-bold text-base text-[#0F3D4E] hover:text-[#0D7476] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-[#1FA6A6] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-5 h-5 text-[#0D7476] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isOpen && (
@@ -138,16 +141,17 @@ export const FaqPage: React.FC = () => {
         <div className="bg-[#0F3D4E] text-white p-10 rounded-3xl shadow-xl">
           <h2 className="text-2xl font-extrabold mb-3">Punya Pertanyaan Spesifik Lainnya?</h2>
           <p className="text-xs sm:text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6">
-            Tanyakan langsung kepada tim pengembang kami via WhatsApp untuk mendapatkan penjelasan rinci mengenai kebutuhan proyek Anda.
+            Tim teknis Gizen Labs siap menjawab pertanyaan dan mendiskusikan rencana aplikasi Anda.
           </p>
           <a
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs transition-all shadow-md cursor-pointer hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageSquare className="w-4 h-4" />
-            Ask Question via WhatsApp
+            <span>Diskusi Langsung via WhatsApp</span>
+            <ArrowRight className="w-4 h-4" />
           </a>
         </div>
       </section>

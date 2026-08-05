@@ -80,7 +80,7 @@ export const ProcessPage: React.FC = () => {
                   {step.number}
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-[#1FA6A6] uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-bold text-[#0D7476] uppercase tracking-wider block mb-1">
                     Tahap {step.number} • {step.stage}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F3D4E] mb-3">
@@ -94,8 +94,8 @@ export const ProcessPage: React.FC = () => {
 
               <div className="bg-[#F7FAFB] p-5 rounded-2xl border border-[#D8E6E8] min-w-[260px] shrink-0">
                 <h3 className="text-xs font-extrabold text-[#0F3D4E] uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-[#1FA6A6]" />
-                  Hasil Pengerjaan (Deliverables)
+                  <FileText className="w-3.5 h-3.5 text-[#0D7476]" />
+                  <span>Hasil Pengerjaan (Deliverables)</span>
                 </h3>
                 <ul className="space-y-2">
                   {step.deliverables.map((del, i) => (
@@ -122,10 +122,10 @@ export const ProcessPage: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <MessageSquare className="w-4 h-4" />
-            Mulai Diskusi via WhatsApp
+            <span>Mulai Diskusi via WhatsApp</span>
           </a>
         </div>
       </section>

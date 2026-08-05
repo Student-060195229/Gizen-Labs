@@ -9,12 +9,12 @@ import {
 export const AboutPage: React.FC = () => {
   const getClientIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Store': return <Store className="w-5 h-5 text-[#1FA6A6]" />;
-      case 'Building': return <Building className="w-5 h-5 text-[#1FA6A6]" />;
-      case 'Rocket': return <Rocket className="w-5 h-5 text-[#1FA6A6]" />;
-      case 'GraduationCap': return <GraduationCap className="w-5 h-5 text-[#1FA6A6]" />;
-      case 'Users': return <Users className="w-5 h-5 text-[#1FA6A6]" />;
-      default: return <Landmark className="w-5 h-5 text-[#1FA6A6]" />;
+      case 'Store': return <Store className="w-5 h-5 text-[#0D7476]" />;
+      case 'Building': return <Building className="w-5 h-5 text-[#0D7476]" />;
+      case 'Rocket': return <Rocket className="w-5 h-5 text-[#0D7476]" />;
+      case 'GraduationCap': return <GraduationCap className="w-5 h-5 text-[#0D7476]" />;
+      case 'Users': return <Users className="w-5 h-5 text-[#0D7476]" />;
+      default: return <Landmark className="w-5 h-5 text-[#0D7476]" />;
     }
   };
 
@@ -92,7 +92,7 @@ export const AboutPage: React.FC = () => {
               key={idx}
               className="px-5 py-3 rounded-2xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-sm shadow-xs flex items-center gap-2 hover:border-[#1FA6A6] transition-colors"
             >
-              <span className="w-2 h-2 rounded-full bg-[#1FA6A6]" />
+              <span className="w-2 h-2 rounded-full bg-[#0D7476]" />
               {trait}
             </div>
           ))}
@@ -103,7 +103,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 bg-[#EAF4F5]/60 border-y border-[#D8E6E8] mb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#1FA6A6] text-xs font-bold uppercase tracking-wider block mb-2">
+            <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
               Siapa Yang Kami Bantu
             </span>
             <h2 className="text-3xl font-extrabold text-[#0F3D4E]">
@@ -138,20 +138,20 @@ export const AboutPage: React.FC = () => {
         <div className="bg-white rounded-3xl border border-[#D8E6E8] p-8 sm:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <span className="text-[#1FA6A6] text-xs font-bold uppercase tracking-wider block mb-2">
+              <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
                 Lokasi & Kantor Operational
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] mb-4">
                 Berlokasi di Madiun, Jawa Timur, Indonesia
               </h2>
               <div className="flex items-start gap-3 text-sm text-[#4F5B66] mb-6">
-                <MapPin className="w-5 h-5 text-[#1FA6A6] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-[#17202A] block">{COMPANY_DETAILS.address}</span>
                   <span>Melayani kebutuhan pengembangan website dan aplikasi web bagi klien secara terorganisasi via komunikasi online.</span>
                 </div>
               </div>
-              <p className="text-xs text-[#5B6570] leading-relaxed">
+              <p className="text-xs text-[#4F5B66] leading-relaxed">
                 Kami menyediakan saluran komunikasi WhatsApp langsung dan laporan progres bertahap agar proses pengerjaan berjalan transparan dan lancar.
               </p>
             </div>
@@ -161,10 +161,10 @@ export const AboutPage: React.FC = () => {
                 href={COMPANY_DETAILS.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02]"
+                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
               >
                 <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-                Konsultasi via WhatsApp
+                <span>Konsultasi via WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -172,9 +172,9 @@ export const AboutPage: React.FC = () => {
                 href={COMPANY_DETAILS.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-6 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer hover:border-[#1FA6A6]"
+                className="w-full min-h-[48px] py-3 px-6 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer hover:border-[#1FA6A6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
               >
-                Nomor Telepon: {COMPANY_DETAILS.formattedPhone}
+                <span>Nomor Telepon: {COMPANY_DETAILS.formattedPhone}</span>
               </a>
             </div>
           </div>

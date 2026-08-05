@@ -17,7 +17,8 @@ export const WelcomeInteractiveHero: React.FC = () => {
           <source type="image/webp" srcSet="/hero-bg.webp" />
           <img 
             src="/hero-bg.jpg" 
-            alt="Gizen Labs Background" 
+            alt="" 
+            aria-hidden="true"
             width={1400}
             height={800}
             fetchPriority="high"
@@ -40,7 +41,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
             <Logo className="w-full h-full object-contain" />
           </div>
           <span className="text-xs font-bold text-[#0F3D4E] tracking-wide">
-            Selamat Datang di <span className="text-[#1FA6A6]">Gizen Labs</span>
+            Selamat Datang di <span className="text-[#0D7476]">Gizen Labs</span>
           </span>
           <span className="w-2 h-2 rounded-full bg-[#18A67E] animate-ping" />
         </div>
@@ -62,18 +63,18 @@ export const WelcomeInteractiveHero: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#1FA6A6] hover:bg-[#188B8B] text-white font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg shadow-[#1FA6A6]/25 cursor-pointer hover:scale-[1.02]"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#188B8B] text-white font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg shadow-[#1FA6A6]/25 cursor-pointer hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <MessageSquare className="w-4 h-4 text-[#A8E6CF]" />
-            Konsultasi Langsung via WhatsApp
+            <MessageSquare className="w-4 h-4 text-white" />
+            <span>Konsultasi Langsung via WhatsApp</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
           <Link
             to="/services"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 backdrop-blur-md text-white border border-white/20 hover:border-[#1FA6A6] hover:bg-white/20 font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-white/10 backdrop-blur-md text-white border border-white/20 hover:border-[#1FA6A6] hover:bg-white/20 font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Lihat Semua Layanan
+            <span>Lihat Semua Layanan</span>
             <ArrowRight className="w-4 h-4 text-[#79B8B2]" />
           </Link>
         </div>
