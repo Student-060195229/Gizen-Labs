@@ -1,0 +1,8 @@
+{
+  "name": "Gizen Labs - Enterprise Technology Solutions",
+  "description": "Gizen Systems (Gizen Labs) provides enterprise software engineering, digital transformation, business intelligence, and tech consulting to drive measurable growth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

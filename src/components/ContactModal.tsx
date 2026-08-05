@@ -1,0 +1,162 @@
+import React, { useState } from 'react';
+import { IconRenderer } from './IconRenderer';
+
+interface ContactModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  initialSubject?: string;
+}
+
+export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, initialSubject = "" }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    organization: '',
+    subject: initialSubject || 'General Enterprise Advisory',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      onClose();
+    }, 3000);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-md animate-fadeIn">
+      <div 
+        className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E6EEF1] my-8 animate-scaleUp"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="bg-[#0F3D4E] p-8 text-white relative">
+          <button
+            onClick={onClose}
+            className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close"
+          >
+            <IconRenderer name="X" className="w-5 h-5" />
+          </button>
+
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#79B8B2] block mb-2 font-bold">
+            // Institutional Technical Advisory
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-heading">
+            Schedule Architecture Session
+          </h3>
+          <p className="text-xs sm:text-sm text-[#E6EEF1]/85 mt-1 font-sans">
+            Connect with a Gizen Systems Senior Software Architect to discuss your technical roadmap.
+          </p>
+        </div>
+
+        {submitted ? (
+          <div className="p-12 text-center space-y-4">
+            <div className="w-16 h-16 bg-[#1FA6A6]/20 text-[#1FA6A6] rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+              <IconRenderer name="CheckCircle2" className="w-10 h-10" />
+            </div>
+            <h4 className="text-2xl font-bold text-[#0F3D4E] font-heading">Advisory Session Logged</h4>
+            <p className="text-xs sm:text-sm text-[#1D1F23]/70 max-w-md mx-auto font-sans">
+              Thank you for initiating contact. A Gizen Systems Senior Architect will respond within 12 business hours.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="p-8 space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="modal-name" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                  Full Name *
+                </label>
+                <input
+                  id="modal-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Alex Vance"
+                  value={formData.name}
+                  onChange={e => setFormData({...formData, name: e.target.value})}
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="modal-email" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                  Work Email *
+                </label>
+                <input
+                  id="modal-email"
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  value={formData.email}
+                  onChange={e => setFormData({...formData, email: e.target.value})}
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="modal-org" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                Organization / Company *
+              </label>
+              <input
+                id="modal-org"
+                type="text"
+                required
+                placeholder="e.g. Apex Global Group"
+                value={formData.organization}
+                onChange={e => setFormData({...formData, organization: e.target.value})}
+                className="w-full px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="modal-subject" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                Primary Focus
+              </label>
+              <input
+                id="modal-subject"
+                type="text"
+                value={formData.subject}
+                onChange={e => setFormData({...formData, subject: e.target.value})}
+                className="w-full px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all font-mono"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="modal-msg" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                Brief Scope Description *
+              </label>
+              <textarea
+                id="modal-msg"
+                required
+                rows={3}
+                placeholder="Describe your current software challenges or system goals..."
+                value={formData.message}
+                onChange={e => setFormData({...formData, message: e.target.value})}
+                className="w-full px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all resize-none"
+              />
+            </div>
+
+            <div className="pt-2 flex items-center justify-between">
+              <span className="text-[11px] text-[#1D1F23]/50 font-mono">
+                TLS 1.3 Encrypted
+              </span>
+              <button
+                type="submit"
+                className="px-8 py-3.5 rounded-full bg-[#0F3D4E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#1FA6A6] transition-all flex items-center gap-2 cursor-pointer shadow-md"
+              >
+                <span>Transmit Briefing</span>
+                <IconRenderer name="Send" className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};
