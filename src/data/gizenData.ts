@@ -4,6 +4,8 @@ export const COMPANY_DETAILS = {
   name: 'Gizen Labs',
   tagline: 'Pengembangan Website & Aplikasi Web Terstruktur.',
   positioning: 'Gizen Labs adalah studio pengembang perangkat lunak yang berfokus pada pembuatan website profil usaha, landing page, aplikasi web kustom, serta dashboard visualisasi data. Kami membantu bisnis dan organisasi memiliki hadir digital yang rapi, cepat, responsif, dan mudah digunakan.',
+  logoDriveLink: 'https://drive.google.com/file/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG/view?usp=drivesdk',
+  logoDirectUrl: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
   whatsappLink: 'https://wa.link/0vju3t',
   whatsappDisplay: 'wa.link/0vju3t',
   whatsappNumber: '082337729193',

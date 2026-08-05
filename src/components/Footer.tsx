@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_DETAILS, NAVIGATION_LINKS, SERVICES } from '../data/gizenData';
-import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Code2, MapPin, Phone, MessageSquare, ArrowUpRight, ShieldCheck, ExternalLink } from 'lucide-react';
 import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
@@ -60,6 +60,17 @@ export const Footer: React.FC = () => {
                   </a>
                   {' '}| Telepon: {COMPANY_DETAILS.formattedPhone}
                 </span>
+              </div>
+              <div className="flex items-center gap-2.5 pt-1">
+                <ExternalLink className="w-3.5 h-3.5 text-[#79B8B2] shrink-0" />
+                <a 
+                  href={COMPANY_DETAILS.logoDriveLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-[11px] text-[#79B8B2] hover:text-white underline transition-colors"
+                >
+                  Download / View Official Logo (Google Drive)
+                </a>
               </div>
             </div>
           </div>
