@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY_DETAILS, SERVICES, PORTFOLIO_PROJECTS, WHY_US_PILLARS, FAQ_ITEMS, COMPANY_STATS } from '../data/gizenData';
-import { TechStackSection } from '../components/TechStackSection';
+import { COMPANY_DETAILS, SERVICES, PORTFOLIO_PROJECTS, FAQ_ITEMS, COMPANY_STATS } from '../data/gizenData';
 import { WelcomeInteractiveHero } from '../components/WelcomeInteractiveHero';
-import { TestimonialsSection } from '../components/TestimonialsSection';
 import { SEO } from '../components/SEO';
 import { 
   ArrowRight, MessageSquare, CheckCircle2, Globe, Code2, 
   Database, LineChart, Layout, Sparkles, Compass, HelpCircle
 } from 'lucide-react';
+
+const TechStackSection = lazy(() => import('../components/TechStackSection').then(m => ({ default: m.TechStackSection })));
+const TestimonialsSection = lazy(() => import('../components/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
 
 export const HomePage: React.FC = () => {
   const getServiceIcon = (iconName: string) => {
@@ -192,6 +193,10 @@ export const HomePage: React.FC = () => {
                   <img
                     src={project.imageUrl}
                     alt={project.title}
+                    width={600}
+                    height={350}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0F3D4E]/90 backdrop-blur-md text-white text-xs font-bold">
@@ -254,10 +259,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Tech Stack Component */}
-      <TechStackSection onOpenContact={() => window.open(COMPANY_DETAILS.whatsappLink, '_blank')} />
+      <Suspense fallback={<div className="py-12 bg-[#F7FAFB]" />}>
+        <TechStackSection onOpenContact={() => window.open(COMPANY_DETAILS.whatsappLink, '_blank')} />
+      </Suspense>
 
       {/* Testimonials / Commitments */}
-      <TestimonialsSection />
+      <Suspense fallback={<div className="py-12 bg-[#F7FAFB]" />}>
+        <TestimonialsSection />
+      </Suspense>
 
       {/* FAQ Preview */}
       <section className="py-20 bg-[#F7FAFB]">

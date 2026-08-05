@@ -21,6 +21,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
             aria-hidden="true"
             width={1400}
             height={800}
+            loading="eager"
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover object-center opacity-25 scale-105"

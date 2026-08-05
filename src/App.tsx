@@ -27,6 +27,8 @@ export function App() {
             <img 
               src="/site-bg.jpg" 
               alt="" 
+              width={1920}
+              height={1080}
               loading="lazy"
               decoding="async"
               aria-hidden="true"

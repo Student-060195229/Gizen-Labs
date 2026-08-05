@@ -64,6 +64,8 @@ export const PortfolioPage: React.FC = () => {
             <img 
               src="/hero-bg.jpg" 
               alt="" 
+              width={1400}
+              height={800}
               loading="lazy"
               decoding="async"
               aria-hidden="true"
@@ -124,6 +126,10 @@ export const PortfolioPage: React.FC = () => {
                   <img
                     src={project.imageUrl}
                     alt={project.title}
+                    width={600}
+                    height={350}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F3D4E]/80 backdrop-blur-md text-white text-[10px] font-bold">
@@ -196,6 +202,10 @@ export const PortfolioPage: React.FC = () => {
             <img
               src={activeProjectModal.imageUrl}
               alt={activeProjectModal.title}
+              width={800}
+              height={450}
+              loading="lazy"
+              decoding="async"
               className="w-full h-64 object-cover rounded-2xl mb-6 border border-[#D8E6E8]"
             />
 

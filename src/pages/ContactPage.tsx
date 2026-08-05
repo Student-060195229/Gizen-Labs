@@ -64,6 +64,8 @@ export const ContactPage: React.FC = () => {
             <img 
               src="/hero-bg.jpg" 
               alt="" 
+              width={1400}
+              height={800}
               loading="lazy"
               decoding="async"
               aria-hidden="true"

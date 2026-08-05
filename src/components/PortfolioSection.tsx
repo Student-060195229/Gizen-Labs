@@ -66,8 +66,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                 <img
                   src={project.imageUrl}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                  width={600}
+                  height={350}
                   loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D4E] via-[#0F3D4E]/40 to-transparent" />
                 
