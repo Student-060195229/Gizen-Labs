@@ -15,7 +15,7 @@ export const SEO: React.FC<SEOProps> = ({
   description,
   keywords = 'Gizen Labs, Gizen Systems, Software House Indonesia, Jasa Pembuatan Website, Aplikasi Mobile, Custom Software Engineering, Digital Transformation',
   path = '',
-  image = '/og-image.png',
+  image = 'https://lh3.googleusercontent.com/d/1t-6fwei0TZvq0F0tyNO39y1vmXpeLIb_',
   type = 'website',
   schema,
 }) => {
