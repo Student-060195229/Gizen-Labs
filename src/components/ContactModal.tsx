@@ -21,6 +21,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (isOpen) {
+      setSubmitted(false);
+      if (initialSubject) {
+        setFormData(prev => ({
+          ...prev,
+          subject: initialSubject
+        }));
+      }
+    }
+  }, [isOpen, initialSubject]);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -66,6 +78,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       msg += ` dari ${formData.organization}`;
     }
     msg += `.\nSaya ingin berkonsultasi mengenai: ${formData.subject || 'Layanan Software'}.`;
+    if (formData.phone) {
+      msg += `\n• No. WA/Telp: ${formData.phone}`;
+    }
+    if (formData.email) {
+      msg += `\n• Email: ${formData.email}`;
+    }
     if (formData.message) {
       msg += `\n\nRingkasan Kebutuhan:\n${formData.message}`;
     }
@@ -228,12 +246,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
 
               <div>
                 <label htmlFor="modal-org" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
-                  Nama Usaha / Instansi *
+                  Nama Usaha / Instansi
                 </label>
                 <input
                   id="modal-org"
                   type="text"
-                  required
                   placeholder="Contoh: PT Nusa Digital / Toko Berkah"
                   value={formData.organization}
                   onChange={e => setFormData({...formData, organization: e.target.value})}

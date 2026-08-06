@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { COMPANY_DETAILS } from '../data/gizenData';
 import { 
   MessageSquare, ArrowRight, CheckCircle2, 
-  Code2, Monitor, ShieldCheck, Zap
+  Monitor, ShieldCheck, Zap
 } from 'lucide-react';
 import { Logo } from './Logo';
 
@@ -12,21 +12,18 @@ export const WelcomeInteractiveHero: React.FC = () => {
     <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden bg-[#0B1E28]">
       {/* High Quality Background Image with Dark Gradient & Grid Overlay */}
       <div className="absolute inset-0 z-0">
-        <picture>
-          <source media="(max-width: 767px)" type="image/webp" srcSet="/hero-bg-mobile.webp" />
-          <source type="image/webp" srcSet="/hero-bg.webp" />
-          <img 
-            src="/hero-bg.jpg" 
-            alt="" 
-            aria-hidden="true"
-            width={1400}
-            height={800}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover object-center opacity-25 scale-105"
-          />
-        </picture>
+        <img 
+          src="https://lh3.googleusercontent.com/d/1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy" 
+          alt="Gizen Labs Hero Background" 
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-30 scale-105"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop";
+          }}
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/90 via-[#0B1E28]/80 to-[#F7FAFB]" />
         <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
       </div>
@@ -81,17 +78,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
         </div>
 
         {/* Key Value Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-          <div className="bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-[#D8E6E8] shadow-sm flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EAF4F5] flex items-center justify-center shrink-0">
-              <Code2 className="w-5 h-5 text-[#1FA6A6]" />
-            </div>
-            <div>
-              <div className="font-extrabold text-xs text-[#0F3D4E]">React & TypeScript</div>
-              <div className="text-[11px] text-[#4F5B66]">Standar Kode Modern</div>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
           <div className="bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-[#D8E6E8] shadow-sm flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#EAF4F5] flex items-center justify-center shrink-0">
               <Monitor className="w-5 h-5 text-[#1FA6A6]" />

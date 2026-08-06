@@ -106,8 +106,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
               // Hasil Pengerjaan & Metrik
             </h3>
             <div className="space-y-3">
-              {project.results.map((res, i) => (
-                <div key={i} className="p-4 rounded-xl bg-white border border-[#E6EEF1] flex items-center gap-3 shadow-sm">
+              {project.results.map((res) => (
+                <div key={res} className="p-4 rounded-xl bg-white border border-[#E6EEF1] flex items-center gap-3 shadow-sm">
                   <div className="w-8 h-8 rounded-full bg-[#1FA6A6]/20 text-[#0D7476] flex items-center justify-center shrink-0">
                     <IconRenderer name="TrendingUp" className="w-4 h-4" />
                   </div>

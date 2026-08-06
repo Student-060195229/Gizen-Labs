@@ -82,8 +82,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {COMPANY_STATS.map((stat, i) => (
-                <div key={i} className="p-6 rounded-2xl bg-[#F7FAFB] border border-[#D8E6E8] flex flex-col justify-between">
+              {COMPANY_STATS.map((stat) => (
+                <div key={stat.label} className="p-6 rounded-2xl bg-[#F7FAFB] border border-[#D8E6E8] flex flex-col justify-between">
                   <div>
                     <div className="w-9 h-9 rounded-xl bg-[#EAF4F5] border border-[#D8E6E8] flex items-center justify-center mb-3">
                       <CheckCircle2 className="w-5 h-5 text-[#0D7476]" />
@@ -141,8 +141,8 @@ export const HomePage: React.FC = () => {
                   </p>
 
                   <ul className="space-y-2 mb-6">
-                    {service.capabilities.slice(0, 3).map((cap, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-xs text-[#17202A]">
+                    {service.capabilities.slice(0, 3).map((cap) => (
+                      <li key={cap} className="flex items-center gap-2 text-xs text-[#17202A]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#18A67E] shrink-0" />
                         <span>{cap}</span>
                       </li>
@@ -221,9 +221,9 @@ export const HomePage: React.FC = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {project.techStack.map((tech, idx) => (
+                    {project.techStack.map((tech) => (
                       <span
-                        key={idx}
+                        key={tech}
                         className="px-2.5 py-1 rounded-md bg-[#F7FAFB] border border-[#D8E6E8] text-[#0F3D4E] text-[11px] font-semibold"
                       >
                         {tech}

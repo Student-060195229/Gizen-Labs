@@ -44,6 +44,12 @@ export const ContactPage: React.FC = () => {
       msg += ` dari ${formData.organization}`;
     }
     msg += `.\nSaya ingin berkonsultasi mengenai layanan: ${formData.serviceInterest}.`;
+    if (formData.phone) {
+      msg += `\n• No. WA/Telp: ${formData.phone}`;
+    }
+    if (formData.email) {
+      msg += `\n• Email: ${formData.email}`;
+    }
     if (formData.projectSummary) {
       msg += `\n\nRingkasan Kebutuhan Proyek:\n${formData.projectSummary}`;
     }

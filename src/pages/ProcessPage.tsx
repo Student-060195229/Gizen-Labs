@@ -100,8 +100,8 @@ export const ProcessPage: React.FC = () => {
                   <span>Hasil Pengerjaan (Deliverables)</span>
                 </h3>
                 <ul className="space-y-2">
-                  {step.deliverables.map((del, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-[#17202A]">
+                  {step.deliverables.map((del) => (
+                    <li key={del} className="flex items-center gap-2 text-xs text-[#17202A]">
                       <Check className="w-3.5 h-3.5 text-[#18A67E] shrink-0" />
                       <span>{del}</span>
                     </li>

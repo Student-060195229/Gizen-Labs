@@ -89,9 +89,9 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
-          {brandTraits.map((trait, idx) => (
+          {brandTraits.map((trait) => (
             <div
-              key={idx}
+              key={trait}
               className="px-5 py-3 rounded-2xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-sm shadow-xs flex items-center gap-2 hover:border-[#1FA6A6] transition-colors"
             >
               <span className="w-2 h-2 rounded-full bg-[#0D7476]" />

@@ -44,6 +44,15 @@ export const ContactSection: React.FC = () => {
       msg += ` dari ${formData.organization}`;
     }
     msg += `.\nSaya ingin berkonsultasi mengenai layanan: ${formData.serviceInterest}.`;
+    if (formData.clientType) {
+      msg += `\n• Kategori Klien: ${formData.clientType}`;
+    }
+    if (formData.phone) {
+      msg += `\n• No. WA/Telp: ${formData.phone}`;
+    }
+    if (formData.email) {
+      msg += `\n• Email: ${formData.email}`;
+    }
     if (formData.message) {
       msg += `\n\nDeskripsi Proyek:\n${formData.message}`;
     }
@@ -186,11 +195,10 @@ export const ContactSection: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
-                      Nama Usaha / Instansi *
+                      Nama Usaha / Instansi
                     </label>
                     <input
                       type="text"
-                      required
                       placeholder="Contoh: PT Nusa Digital / Toko Berkah"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}

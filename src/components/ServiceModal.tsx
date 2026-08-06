@@ -76,8 +76,8 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
             </p>
 
             <div className="space-y-2 mt-4">
-              {service.capabilities.map((cap, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] flex items-center gap-3">
+              {service.capabilities.map((cap) => (
+                <div key={cap} className="p-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] flex items-center gap-3">
                   <IconRenderer name="CheckCircle2" className="w-4 h-4 text-[#0D7476] shrink-0" />
                   <span className="text-xs font-semibold text-[#0F3D4E]">{cap}</span>
                 </div>
@@ -103,8 +103,8 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
               // Manfaat Bagi Usaha / Instansi
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {service.keyBenefits.map((benefit, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[#E6EEF1]/40 border border-[#79B8B2]/30 flex items-start gap-2.5">
+              {service.keyBenefits.map((benefit) => (
+                <div key={benefit} className="p-3.5 rounded-xl bg-[#E6EEF1]/40 border border-[#79B8B2]/30 flex items-start gap-2.5">
                   <IconRenderer name="Award" className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                   <span className="text-xs text-[#0F3D4E] font-medium">{benefit}</span>
                 </div>

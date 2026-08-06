@@ -32,7 +32,7 @@ export const TestimonialsSection: React.FC = () => {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-1 text-amber-500">
                     {[...Array(item.rating)].map((_, i) => (
-                      <IconRenderer key={i} name="Star" className="w-4 h-4 fill-amber-500" />
+                      <IconRenderer key={`star-${item.id}-${i}`} name="Star" className="w-4 h-4 fill-amber-500" />
                     ))}
                   </div>
                   <span className="text-[10px] font-mono font-bold bg-[#0F3D4E] text-[#79B8B2] px-3 py-1 rounded-full uppercase">

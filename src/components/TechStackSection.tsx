@@ -66,9 +66,9 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ onOpenContac
 
         {/* Active Tech Stack Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {currentCategory.technologies.map((tech, index) => (
+          {currentCategory.technologies.map((tech) => (
             <div
-              key={index}
+              key={tech.name}
               className="bg-white p-6 rounded-2xl border border-[#D8E6E8] hover:border-[#1FA6A6] hover:shadow-xl hover:shadow-[#0F3D4E]/5 transition-all duration-300 group flex flex-col justify-between"
             >
               <div>

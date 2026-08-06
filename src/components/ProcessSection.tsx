@@ -79,8 +79,8 @@ export const ProcessSection: React.FC = () => {
                 Key Deliverables Produced:
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {activeStep.deliverables.map((del, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2">
+                {activeStep.deliverables.map((del) => (
+                  <div key={del} className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2">
                     <IconRenderer name="CheckCircle2" className="w-4 h-4 text-[#1FA6A6] shrink-0" />
                     <span className="text-xs font-semibold text-white/90">{del}</span>
                   </div>

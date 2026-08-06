@@ -104,13 +104,13 @@ export const WhyUsPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {COMPANY_STATS.map((stat, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl border border-[#D8E6E8] text-center">
-                <div className="text-3xl font-extrabold text-[#0F3D4E] mb-1">
-                  {stat.value}{stat.suffix}
+            {COMPANY_STATS.map((stat) => (
+              <div key={stat.label} className="bg-white p-6 rounded-2xl border border-[#D8E6E8] text-center flex flex-col items-center">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF4F5] flex items-center justify-center mb-3 text-[#0D7476]">
+                  <CheckCircle className="w-5 h-5" />
                 </div>
-                <div className="font-bold text-xs text-[#17202A] mb-2">{stat.label}</div>
-                <p className="text-[11px] text-[#4F5B66]">{stat.description}</p>
+                <div className="font-bold text-sm text-[#0F3D4E] mb-1">{stat.label}</div>
+                <p className="text-xs text-[#4F5B66] leading-relaxed">{stat.description}</p>
               </div>
             ))}
           </div>

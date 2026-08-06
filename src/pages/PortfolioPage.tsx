@@ -152,9 +152,9 @@ export const PortfolioPage: React.FC = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.techStack.map((tech, idx) => (
+                    {project.techStack.map((tech) => (
                       <span
-                        key={idx}
+                        key={tech}
                         className="px-2 py-0.5 rounded-md bg-[#F7FAFB] border border-[#D8E6E8] text-[#0F3D4E] text-[10px] font-semibold"
                       >
                         {tech}
@@ -227,8 +227,8 @@ export const PortfolioPage: React.FC = () => {
               <div>
                 <h3 className="font-bold text-[#0F3D4E] uppercase text-xs tracking-wider mb-2">Manfaat & Hasil Pengerjaan</h3>
                 <div className="space-y-2">
-                  {activeProjectModal.results.map((res, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-[#17202A] font-medium">
+                  {activeProjectModal.results.map((res) => (
+                    <div key={res} className="flex items-center gap-2 text-xs text-[#17202A] font-medium">
                       <CheckCircle2 className="w-4 h-4 text-[#18A67E] shrink-0" />
                       <span>{res}</span>
                     </div>
@@ -239,8 +239,8 @@ export const PortfolioPage: React.FC = () => {
 
             <div className="pt-6 border-t border-[#D8E6E8] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex flex-wrap gap-1.5">
-                {activeProjectModal.techStack.map((tech, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded-md bg-[#F7FAFB] border border-[#D8E6E8] text-[#0F3D4E] text-xs font-semibold">
+                {activeProjectModal.techStack.map((tech) => (
+                  <span key={tech} className="px-2.5 py-1 rounded-md bg-[#F7FAFB] border border-[#D8E6E8] text-[#0F3D4E] text-xs font-semibold">
                     {tech}
                   </span>
                 ))}

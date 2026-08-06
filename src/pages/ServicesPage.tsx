@@ -147,8 +147,8 @@ export const ServicesPage: React.FC = () => {
                     Fitur & Cakupan Pengerjaan
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {service.capabilities.map((cap, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs text-[#17202A] bg-[#F7FAFB] p-2.5 rounded-xl border border-[#D8E6E8]">
+                    {service.capabilities.map((cap) => (
+                      <div key={cap} className="flex items-center gap-2 text-xs text-[#17202A] bg-[#F7FAFB] p-2.5 rounded-xl border border-[#D8E6E8]">
                         <CheckCircle2 className="w-4 h-4 text-[#18A67E] shrink-0" />
                         <span>{cap}</span>
                       </div>
@@ -170,8 +170,8 @@ export const ServicesPage: React.FC = () => {
                   </div>
 
                   <ul className="space-y-3 mb-6">
-                    {service.keyBenefits.map((benefit, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-[#4F5B66]">
+                    {service.keyBenefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-2.5 text-xs text-[#4F5B66]">
                         <Zap className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                         <span>{benefit}</span>
                       </li>
@@ -183,8 +183,8 @@ export const ServicesPage: React.FC = () => {
                       Teknologi Yang Digunakan
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
-                      {service.techStack.map((tech, idx) => (
-                        <span key={idx} className="px-2.5 py-1 rounded-md bg-white border border-[#D8E6E8] text-[#0F3D4E] text-[11px] font-semibold">
+                      {service.techStack.map((tech) => (
+                        <span key={tech} className="px-2.5 py-1 rounded-md bg-white border border-[#D8E6E8] text-[#0F3D4E] text-[11px] font-semibold">
                           {tech}
                         </span>
                       ))}
