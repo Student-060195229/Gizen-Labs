@@ -407,33 +407,111 @@ export const TESTIMONIALS: Testimonial[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'Bagaimana cara memulai konsultasi proyek dengan Gizen Labs?',
-    answer: 'Anda dapat langsung menekan tombol "Konsultasi via WhatsApp" atau tombol kontak yang tersedia di website ini. Kami akan mendiskusikan kebutuhan layanan, rincian halaman/fitur, serta memberikan perkiraan waktu pengerjaan.',
+    question: 'Apa itu Gizen Labs?',
+    answer: 'Gizen Labs adalah perusahaan teknologi yang membantu individu, UMKM, startup, dan perusahaan membangun solusi digital yang modern, efektif, dan sesuai kebutuhan. Kami berfokus pada pengembangan website, sistem berbasis web, dashboard, serta integrasi teknologi AI untuk mendukung pertumbuhan bisnis.',
     category: 'General'
   },
   {
     id: 'faq-2',
-    question: 'Layanan pengembangan apa saja yang disediakan oleh Gizen Labs?',
-    answer: 'Kami menyediakan 5 bidang layanan utama: Website Development (profil usaha, landing page), Web Application Development (portal web, sistem pencatatan data kustom), Dashboard & Visualisasi Data (grafik & laporan web), UI/UX Web Design (perancangan antarmuka), serta Digital Branding & Content Design (perancangan identitas visual merek & aset konten digital).',
+    question: 'Layanan apa saja yang ditawarkan Gizen Labs?',
+    answer: 'Kami menyediakan berbagai layanan digital, antara lain:\n• Website Perusahaan\n• Landing Page\n• Website Portofolio\n• Sistem Berbasis Web\n• Dashboard Bisnis\n• Integrasi AI\n• Pengembangan Solusi Digital Kustom\n• Konsultasi Teknologi',
     category: 'General'
   },
   {
     id: 'faq-3',
-    question: 'Berapa lama waktu pengerjaan sebuah website atau aplikasi web?',
-    answer: 'Waktu pengerjaan tergantung pada lingkup proyek. Website profil perusahaan atau landing page umumnya memerlukan waktu 1–2 minggu, sedangkan aplikasi web kustom atau dashboard membutuhkan waktu 2–4 minggu. Estimasi jadwal disampaikan transparan sebelum pekerjaan dimulai.',
-    category: 'Process'
+    question: 'Siapa yang dapat menggunakan layanan Gizen Labs?',
+    answer: 'Layanan kami terbuka untuk UMKM, startup, perusahaan, lembaga pendidikan, organisasi, maupun individu yang ingin memanfaatkan teknologi untuk mengembangkan usahanya.',
+    category: 'General'
   },
   {
     id: 'faq-4',
-    question: 'Apakah saya mendapatkan akses kode sumber (source code) secara penuh?',
-    answer: 'Ya, 100%. Setelah pengerjaan selesai dan diluncurkan, Anda menerima seluruh file kode sumber, aset desain, dan akses repositori. Tidak ada biaya lisensi bulanan tersembunyi.',
-    category: 'Engineering'
+    question: 'Apakah saya harus memahami teknologi sebelum memulai proyek?',
+    answer: 'Tidak. Anda cukup menjelaskan tujuan atau kebutuhan bisnis yang ingin dicapai. Tim Gizen Labs akan membantu menerjemahkannya menjadi solusi digital yang sesuai.',
+    category: 'Consulting'
   },
   {
     id: 'faq-5',
-    question: 'Apakah website yang dibuat sudah nyaman dibuka dari smartphone (HP)?',
-    answer: 'Ya. Seluruh tampilan dirancang secara responsif menggunakan Tailwind CSS, sehingga halaman web akan menyesuaikan ukuran layar HP, tablet, maupun monitor komputer secara otomatis dan rapi.',
+    question: 'Bagaimana proses kerja di Gizen Labs?',
+    answer: 'Kami memulai dengan memahami kebutuhan Anda, kemudian menyusun solusi yang sesuai. Setelah ruang lingkup proyek disepakati, kami melanjutkan ke tahap perancangan, pengembangan, pengujian, hingga peluncuran. Selama proses berlangsung, Anda akan mendapatkan informasi mengenai perkembangan proyek.',
+    category: 'Process'
+  },
+  {
+    id: 'faq-6',
+    question: 'Berapa biaya pembuatan website atau sistem?',
+    answer: 'Biaya bergantung pada ruang lingkup proyek, fitur yang dibutuhkan, dan tingkat kompleksitas pengembangan. Setelah memahami kebutuhan Anda, kami akan memberikan penawaran yang jelas dan transparan.',
+    category: 'Process'
+  },
+  {
+    id: 'faq-7',
+    question: 'Berapa lama proses pengerjaan proyek?',
+    answer: 'Setiap proyek memiliki kebutuhan yang berbeda. Estimasi waktu akan diberikan setelah kami memahami kebutuhan dan ruang lingkup pekerjaan.',
+    category: 'Process'
+  },
+  {
+    id: 'faq-8',
+    question: 'Apakah saya dapat meminta revisi?',
+    answer: 'Ya. Revisi dapat dilakukan sesuai kesepakatan yang telah ditentukan pada awal proyek agar hasil akhir sesuai dengan kebutuhan Anda.',
+    category: 'Process'
+  },
+  {
+    id: 'faq-9',
+    question: 'Apakah website yang dibuat dapat dibuka di smartphone?',
+    answer: 'Ya. Semua website yang kami kembangkan dirancang responsif sehingga dapat digunakan dengan nyaman di komputer, tablet, maupun smartphone.',
     category: 'Engineering'
+  },
+  {
+    id: 'faq-10',
+    question: 'Apakah website sudah ramah mesin pencari (SEO)?',
+    answer: 'Kami menerapkan praktik dasar SEO, seperti struktur halaman yang baik, metadata yang sesuai, performa yang optimal, serta desain yang mendukung kemudahan indeks oleh mesin pencari.',
+    category: 'Engineering'
+  },
+  {
+    id: 'faq-11',
+    question: 'Apakah saya akan mendapatkan akses penuh setelah proyek selesai?',
+    answer: 'Ya. Setelah proyek selesai sesuai kesepakatan, Anda akan memperoleh akses yang diperlukan untuk mengelola website atau sistem yang telah dikembangkan.',
+    category: 'Engineering'
+  },
+  {
+    id: 'faq-12',
+    question: 'Apakah Gizen Labs membantu domain dan hosting?',
+    answer: 'Ya. Kami dapat membantu proses pemilihan, pembelian, konfigurasi, maupun migrasi domain dan hosting sesuai kebutuhan proyek.',
+    category: 'Engineering'
+  },
+  {
+    id: 'faq-13',
+    question: 'Apakah website atau sistem dapat dikembangkan di masa depan?',
+    answer: 'Tentu. Kami berusaha membangun solusi yang fleksibel sehingga fitur maupun fungsi baru dapat ditambahkan seiring berkembangnya kebutuhan bisnis Anda.',
+    category: 'Engineering'
+  },
+  {
+    id: 'faq-14',
+    question: 'Apakah Gizen Labs dapat mengintegrasikan teknologi AI?',
+    answer: 'Ya. Kami dapat membantu mengintegrasikan berbagai solusi AI sesuai kebutuhan, seperti chatbot, pencarian cerdas, analisis dokumen, maupun fitur AI lainnya yang relevan dengan proses bisnis Anda.',
+    category: 'Engineering'
+  },
+  {
+    id: 'faq-15',
+    question: 'Apakah Gizen Labs melayani klien di luar kota?',
+    answer: 'Ya. Sebagian besar proses pengerjaan dapat dilakukan secara online sehingga kami dapat bekerja sama dengan klien dari berbagai daerah.',
+    category: 'General'
+  },
+  {
+    id: 'faq-16',
+    question: 'Bagaimana Gizen Labs menjaga keamanan data klien?',
+    answer: 'Kami berkomitmen menjaga kerahasiaan data dan informasi klien. Data hanya digunakan untuk keperluan proyek dan dikelola secara profesional sesuai ruang lingkup pekerjaan.',
+    category: 'Consulting'
+  },
+  {
+    id: 'faq-17',
+    question: 'Bagaimana jika saya belum memiliki gambaran solusi yang dibutuhkan?',
+    answer: 'Tidak masalah. Kami akan membantu memahami kebutuhan Anda melalui proses diskusi dan memberikan rekomendasi solusi yang paling sesuai dengan tujuan bisnis.',
+    category: 'Consulting'
+  },
+  {
+    id: 'faq-18',
+    question: 'Bagaimana cara memulai proyek bersama Gizen Labs?',
+    answer: 'Anda dapat menghubungi kami melalui WhatsApp, email, atau formulir kontak di website. Ceritakan kebutuhan Anda, dan kami akan membantu menyusun solusi yang tepat serta memberikan penawaran sesuai ruang lingkup proyek.',
+    category: 'Process'
   }
 ];
 

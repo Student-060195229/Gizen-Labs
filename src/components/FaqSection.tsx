@@ -56,7 +56,7 @@ export const FaqSection: React.FC = () => {
 
                 {isOpen && (
                   <div className="px-6 pb-6 pt-0 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-[#1D1F23]/80 leading-relaxed border-t border-[#E6EEF1] pt-4 font-sans">
+                    <p className="text-xs sm:text-sm text-[#1D1F23]/80 leading-relaxed border-t border-[#E6EEF1] pt-4 font-sans whitespace-pre-line">
                       {item.answer}
                     </p>
                   </div>

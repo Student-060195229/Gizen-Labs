@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ServiceItem } from '../types';
 import { IconRenderer } from './IconRenderer';
 
@@ -9,6 +9,24 @@ interface ServiceModalProps {
 }
 
 export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, onOpenContact }) => {
+  useEffect(() => {
+    if (!service) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [service, onClose]);
+
   if (!service) return null;
 
   return (
@@ -17,6 +35,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title-service"
+      onClick={onClose}
     >
       <div 
         className="relative w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E6EEF1] my-8 animate-scaleUp"

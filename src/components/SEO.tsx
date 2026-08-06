@@ -19,6 +19,8 @@ export const SEO: React.FC<SEOProps> = ({
   type = 'website',
   schema,
 }) => {
+  const schemaString = schema ? JSON.stringify(schema) : '';
+
   useEffect(() => {
     // 1. Update Title
     const fullTitle = title.includes('Gizen Labs') ? title : `${title} | Gizen Labs`;
@@ -75,18 +77,18 @@ export const SEO: React.FC<SEOProps> = ({
 
     // 6. JSON-LD Dynamic Schema Injection
     let scriptTag = document.getElementById('dynamic-json-ld');
-    if (schema) {
+    if (schemaString) {
       if (!scriptTag) {
         scriptTag = document.createElement('script');
         scriptTag.id = 'dynamic-json-ld';
         scriptTag.setAttribute('type', 'application/ld+json');
         document.head.appendChild(scriptTag);
       }
-      scriptTag.textContent = JSON.stringify(schema);
+      scriptTag.textContent = schemaString;
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, keywords, path, image, type, schema]);
+  }, [title, description, keywords, path, image, type, schemaString]);
 
   return null;
 };

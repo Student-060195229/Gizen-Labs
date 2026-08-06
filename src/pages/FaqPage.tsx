@@ -128,7 +128,7 @@ export const FaqPage: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-2 border-t border-[#D8E6E8]/60 text-xs text-[#4F5B66] leading-relaxed animate-in fade-in duration-150">
+                  <div className="px-6 pb-6 pt-2 border-t border-[#D8E6E8]/60 text-xs text-[#4F5B66] leading-relaxed animate-in fade-in duration-150 whitespace-pre-line">
                     {faq.answer}
                   </div>
                 )}
@@ -141,9 +141,9 @@ export const FaqPage: React.FC = () => {
       {/* WhatsApp CTA */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="bg-[#0F3D4E] text-white p-10 rounded-3xl shadow-xl">
-          <h2 className="text-2xl font-extrabold mb-3">Punya Pertanyaan Spesifik Lainnya?</h2>
-          <p className="text-xs sm:text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6">
-            Tim teknis Gizen Labs siap menjawab pertanyaan dan mendiskusikan rencana aplikasi Anda.
+          <h2 className="text-2xl font-extrabold mb-3">Masih Memiliki Pertanyaan?</h2>
+          <p className="text-xs sm:text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6 leading-relaxed">
+            Setiap bisnis memiliki tantangan yang berbeda. Jika Anda belum menemukan jawaban yang dicari, jangan ragu menghubungi tim Gizen Labs. Kami siap membantu memahami kebutuhan Anda dan mendiskusikan solusi yang paling sesuai.
           </p>
           <a
             href={COMPANY_DETAILS.whatsappLink}

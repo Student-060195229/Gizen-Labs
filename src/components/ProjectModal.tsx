@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { PortfolioProject } from '../types';
 import { IconRenderer } from './IconRenderer';
 
@@ -9,6 +9,24 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenContact }) => {
+  useEffect(() => {
+    if (!project) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
@@ -17,6 +35,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title-project"
+      onClick={onClose}
     >
       <div 
         className="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E6EEF1] my-8 animate-scaleUp max-h-[90vh] flex flex-col"

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { IconRenderer } from './IconRenderer';
 import { COMPANY_DETAILS } from '../data/gizenData';
 
@@ -19,6 +19,24 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
   });
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -72,6 +90,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title-contact"
+      onClick={onClose}
     >
       <div 
         className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E6EEF1] my-8 animate-scaleUp"
