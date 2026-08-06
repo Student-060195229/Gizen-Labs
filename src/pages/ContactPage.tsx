@@ -47,7 +47,7 @@ export const ContactPage: React.FC = () => {
     if (formData.projectSummary) {
       msg += `\n\nRingkasan Kebutuhan Proyek:\n${formData.projectSummary}`;
     }
-    return `${COMPANY_DETAILS.whatsappApiUrl}?text=${encodeURIComponent(msg)}`;
+    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {

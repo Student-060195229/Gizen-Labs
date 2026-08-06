@@ -193,7 +193,7 @@ export const ServicesPage: React.FC = () => {
                 </div>
 
                 <a
-                  href={`${COMPANY_DETAILS.whatsappApiUrl}?text=Halo%20Gizen%20Labs,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20${encodeURIComponent(service.title)}`}
+                  href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20${encodeURIComponent(service.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
