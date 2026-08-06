@@ -14,9 +14,11 @@ export default defineConfig((): UserConfig => {
     build: {
       target: 'es2020',
       cssCodeSplit: true,
+      cssMinify: 'esbuild',
       minify: 'esbuild',
       sourcemap: false,
-      chunkSizeWarningLimit: 600,
+      reportCompressedSize: false,
+      chunkSizeWarningLimit: 800,
       rollupOptions: {
         output: {
           manualChunks(id) {
@@ -27,6 +29,9 @@ export default defineConfig((): UserConfig => {
               return 'vendor-icons';
             }
           },
+          entryFileNames: 'assets/[name].[hash].js',
+          chunkFileNames: 'assets/[name].[hash].js',
+          assetFileNames: 'assets/[name].[hash].[ext]',
         },
       },
     },

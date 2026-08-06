@@ -16,6 +16,21 @@ const FaqPage = lazy(() => import('./pages/FaqPage').then(m => ({ default: m.Faq
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 
 export function App() {
+  // Prefetch lazy components during idle time for instantaneous route switching
+  React.useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(() => {
+        import('./pages/AboutPage');
+        import('./pages/ServicesPage');
+        import('./pages/PortfolioPage');
+        import('./pages/ProcessPage');
+        import('./pages/WhyUsPage');
+        import('./pages/FaqPage');
+        import('./pages/ContactPage');
+      });
+    }
+  }, []);
+
   return (
     <BrowserRouter>
       <ScrollToTop />

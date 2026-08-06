@@ -1,182 +1,387 @@
 import React, { useState, useEffect } from 'react';
-import { IconRenderer } from './IconRenderer';
+import { Link } from 'react-router-dom';
+import { COMPANY_DETAILS } from '../data/gizenData';
+import { 
+  MessageSquare, ArrowRight, CheckCircle2, 
+  Code2, Monitor, ShieldCheck, Zap, Globe,
+  Activity, Sparkles, Lock, Server, Database,
+  BarChart3, Terminal, Layers, RefreshCw, Cpu
+} from 'lucide-react';
+import { Logo } from './Logo';
 
 interface HeroProps {
-  onExplore: () => void;
-  onOpenContact: (subject?: string) => void;
+  onExplore?: () => void;
+  onOpenContact?: (subject?: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenContact }) => {
-  const [activeNode, setActiveNode] = useState<number>(0);
-  const [liveReqCount, setLiveReqCount] = useState<number>(8420);
+  const [activeTab, setActiveTab] = useState<'analytics' | 'infrastructure' | 'code'>('analytics');
+  const [liveRequests, setLiveRequests] = useState<number>(18420);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
-  // Live telemetry pulse animation
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveNode((prev) => (prev + 1) % 4);
-      setLiveReqCount((prev) => prev + Math.floor(Math.random() * 15) - 7);
-    }, 2400);
+      setLiveRequests((prev) => prev + Math.floor(Math.random() * 9) + 1);
+    }, 2000);
     return () => clearInterval(interval);
   }, []);
 
-  const nodes = [
-    { title: 'Core API Gateway', latency: '11ms', load: '18%', status: 'Healthy' },
-    { title: 'Data Pipelines (ETL)', latency: '14ms', load: '32%', status: 'Active' },
-    { title: 'Distributed Cache', latency: '2ms', load: '12%', status: 'Optimal' },
-    { title: 'Microservice Cluster', latency: '8ms', load: '24%', status: 'Healthy' }
-  ];
+  const handleRefreshMock = () => {
+    setIsRefreshing(true);
+    setTimeout(() => setIsRefreshing(false), 600);
+  };
+
+  const handleServicesClick = () => {
+    if (onExplore) {
+      onExplore();
+    }
+  };
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-[#E6EEF1]/40 via-[#F6F7F8] to-[#F6F7F8]">
-      
-      {/* Abstract Grid Mesh Backdrop */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f3d4e0a_1px,transparent_1px),linear-gradient(to_bottom,#0f3d4e0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+    <section className="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-[#0A1922] text-white">
+      {/* Background Ambient Glows & Gradient Mesh */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="absolute -top-32 left-1/4 w-[600px] h-[400px] bg-gradient-to-br from-[#1FA6A6]/25 via-[#0F3D4E]/30 to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#1FA6A6]/20 via-[#0F3D4E]/20 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-40 bg-gradient-to-t from-[#F6F7F8] to-transparent opacity-10" />
 
-      {/* Decorative Gradient Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-[#1FA6A6]/15 to-[#79B8B2]/10 blur-3xl rounded-full pointer-events-none -z-10" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1FA6A60d_1px,transparent_1px),linear-gradient(to_bottom,#1FA6A60d_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_70%,transparent_100%)]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Headlines & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+          {/* LEFT COLUMN: Welcome Badge, Headline, Description, CTAs, Trust Bar */}
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left">
             
-            {/* Top Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F3D4E]/10 border border-[#0F3D4E]/20 text-[#0F3D4E] font-mono text-[11px] font-bold tracking-wider uppercase mb-6 animate-fadeIn">
-              <span className="w-2 h-2 rounded-full bg-[#1FA6A6] animate-ping" />
-              <span>Gizen Labs • Solusi Pengembang Teknologi Digital</span>
+            {/* Small Welcome Badge */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#1FA6A6]/30 shadow-sm mb-6 text-xs font-medium text-[#F6F7F8]">
+              <div className="w-5 h-5 rounded-md overflow-hidden bg-white p-0.5 shrink-0 flex items-center justify-center">
+                <Logo className="w-full h-full object-contain" />
+              </div>
+              <span className="font-semibold tracking-wide text-white">Gizen Labs</span>
+              <span className="text-[#1FA6A6]">•</span>
+              <span className="text-slate-200">Software Engineering & Web Development</span>
+              <span className="relative flex h-2 w-2 ml-1">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1FA6A6] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1FA6A6]"></span>
+              </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.1] mb-6 font-heading">
-              Membangun Perangkat Lunak.{' '}
-              <span className="text-gradient block mt-1">
-                Memajukan Bisnis Anda.
-              </span>
+            {/* Large Headline */}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6 font-heading">
+              Membangun Website & <br className="hidden sm:inline" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1FA6A6] via-[#52C5C5] to-[#92E0D3]">
+                Aplikasi Web Professional
+              </span>{' '}
+              untuk Bisnis.
             </h1>
 
-            {/* Subtitle Positioning */}
-            <p className="text-base sm:text-lg text-[#1D1F23]/80 leading-relaxed max-w-2xl mb-8 font-sans">
-              Gizen Labs merancang dan mengembangkan website modern, aplikasi web, dashboard analitik, dan sistem operasional terstruktur untuk bisnis, UMKM, perusahaan, hingga instansi.
+            {/* Short Supporting Description */}
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-8 font-normal">
+              Gizen Labs merancang dan mengembangkan website profil usaha, landing page, aplikasi web kustom, serta dashboard analitik berkinerja tinggi yang cepat, responsif, dan siap mengakselerasi pertumbuhan bisnis Anda.
             </p>
 
-            {/* CTAs */}
+            {/* Action CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
-              <button
-                onClick={onExplore}
-                className="px-8 py-4 rounded-full bg-[#0F3D4E] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#0F3D4E]/20 hover:bg-[#1FA6A6] hover:shadow-[#1FA6A6]/30 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
+              {/* Primary WhatsApp CTA */}
+              <a
+                href={COMPANY_DETAILS.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[50px] px-7 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#188B8B] text-white font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2.5 shadow-lg shadow-[#1FA6A6]/30 hover:shadow-[#1FA6A6]/50 cursor-pointer hover:scale-[1.02] active:scale-[0.98] group"
               >
-                <span>Jelajahi Layanan Kami</span>
-                <IconRenderer name="ArrowRight" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+                <MessageSquare className="w-4 h-4 text-white fill-white/20 group-hover:scale-110 transition-transform" />
+                <span>Konsultasi via WhatsApp</span>
+                <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+              </a>
 
-              <button
-                onClick={() => onOpenContact('Permintaan Konsultasi Perangkat Lunak')}
-                className="px-8 py-4 rounded-full bg-white border border-[#E6EEF1] text-[#0F3D4E] font-bold text-sm hover:bg-[#E6EEF1]/60 hover:border-[#79B8B2] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              {/* Secondary "View Services" button */}
+              <Link
+                to="/services"
+                onClick={handleServicesClick}
+                className="min-h-[50px] px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 hover:border-[#1FA6A6] font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md shadow-sm hover:scale-[1.01]"
               >
-                <IconRenderer name="Code2" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Konsultasi Proyek Gratis</span>
-              </button>
+                <span>Lihat semua Layanan</span>
+                <ArrowRight className="w-4 h-4 text-[#79B8B2]" />
+              </Link>
             </div>
 
-            {/* Trust Badges Bar */}
-            <div className="pt-6 border-t border-[#E6EEF1] w-full flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono text-[#1D1F23]/70">
+            {/* Trust Badges & Value Highlights */}
+            <div className="pt-6 border-t border-white/10 w-full grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
               <div className="flex items-center gap-2">
-                <IconRenderer name="CheckCircle2" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Pengembang Berpengalaman</span>
+                <CheckCircle2 className="w-4 h-4 text-[#1FA6A6] shrink-0" />
+                <span>0.4s Super Fast Load</span>
               </div>
               <div className="flex items-center gap-2">
-                <IconRenderer name="ShieldCheck" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Standar Keamanan Tinggi</span>
+                <CheckCircle2 className="w-4 h-4 text-[#1FA6A6] shrink-0" />
+                <span>100% Mobile Responsive</span>
               </div>
               <div className="flex items-center gap-2">
-                <IconRenderer name="Cpu" className="w-4 h-4 text-[#1FA6A6]" />
-                <span>Solusi Terjangkau & Tepat</span>
+                <CheckCircle2 className="w-4 h-4 text-[#1FA6A6] shrink-0" />
+                <span>Arsitektur Kode Kustom</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Interactive System Architecture Card */}
-          <div className="lg:col-span-5 relative">
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[#E6EEF1] shadow-2xl relative overflow-hidden">
+          {/* RIGHT COLUMN: Interactive UI Mockup & Abstract Tech Visuals */}
+          <div className="lg:col-span-6 xl:col-span-6 relative mt-10 lg:mt-0 opacity-95 sm:opacity-100 max-w-xl mx-auto lg:max-w-none w-full">
+            
+            {/* Background Decorative Glow behind Mockup */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-[#1FA6A6] to-[#0F3D4E] rounded-3xl blur-2xl opacity-30 pointer-events-none" />
+
+            {/* AI Connected Nodes Background Lines */}
+            <svg className="absolute -inset-10 w-[calc(100%+80px)] h-[calc(100%+80px)] pointer-events-none hidden sm:block opacity-40 z-0" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 40 80 Q 200 20 380 100" fill="none" stroke="#1FA6A6" strokeWidth="1.5" strokeDasharray="6 6" />
+              <path d="M 100 320 Q 280 400 480 340" fill="none" stroke="#79B8B2" strokeWidth="1.5" strokeDasharray="4 4" />
+              <circle cx="200" cy="50" r="4" fill="#1FA6A6" />
+              <circle cx="380" cy="100" r="4" fill="#52C5C5" />
+              <circle cx="280" cy="380" r="4" fill="#1FA6A6" />
+            </svg>
+
+            {/* Main Interactive Website Mockup Frame */}
+            <div className="relative z-10 bg-[#0F3D4E]/95 backdrop-blur-2xl border border-[#1FA6A6]/30 shadow-2xl rounded-2xl overflow-hidden transition-all duration-300">
               
-              {/* Header Bar */}
-              <div className="flex items-center justify-between pb-5 border-b border-[#E6EEF1]">
+              {/* Browser Window Header */}
+              <div className="px-4 py-3 bg-[#0B1E28]/90 border-b border-[#1FA6A6]/20 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-[#FF5F56] inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#27C93F] inline-block" />
+                  </div>
+                  <div className="ml-3 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#0A1922] border border-[#1FA6A6]/20 text-[11px] font-mono text-slate-300">
+                    <Lock className="w-3 h-3 text-[#1FA6A6]" />
+                    <span>https://gizen.web.id/system</span>
+                  </div>
+                </div>
+
                 <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-mono font-bold text-[#0F3D4E] uppercase tracking-wider">
-                    Gizen Engine Telemetry
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono bg-[#0F3D4E] text-[#1FA6A6] px-2.5 py-1 rounded-md font-bold">
-                  99.99% Operational
-                </span>
-              </div>
-
-              {/* Real-Time Metrics Bar */}
-              <div className="grid grid-cols-2 gap-3 my-5">
-                <div className="p-3.5 rounded-2xl bg-[#E6EEF1]/50 border border-white">
-                  <span className="text-[10px] font-mono text-[#1D1F23]/60 uppercase block">Total Throughput</span>
-                  <span className="text-xl font-extrabold text-[#0F3D4E] font-mono mt-0.5 block">
-                    {liveReqCount.toLocaleString()} <span className="text-xs font-normal text-[#1FA6A6]">req/s</span>
-                  </span>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-[#E6EEF1]/50 border border-white">
-                  <span className="text-[10px] font-mono text-[#1D1F23]/60 uppercase block">p99 Latency</span>
-                  <span className="text-xl font-extrabold text-[#0F3D4E] font-mono mt-0.5 block">
-                    12.4 <span className="text-xs font-normal text-[#1FA6A6]">ms</span>
-                  </span>
+                  <button 
+                    onClick={handleRefreshMock} 
+                    title="Refresh Data"
+                    className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-[#1FA6A6]' : ''}`} />
+                  </button>
+                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1FA6A6]/15 border border-[#1FA6A6]/30 text-[10px] font-mono text-[#1FA6A6] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1FA6A6] animate-pulse" />
+                    <span>Live Uptime 99.9%</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Node Cluster Cards */}
-              <div className="space-y-2.5">
-                {nodes.map((node, index) => {
-                  const isActive = activeNode === index;
-                  return (
-                    <div
-                      key={node.title}
-                      onClick={() => setActiveNode(index)}
-                      className={`p-3.5 rounded-2xl transition-all duration-300 cursor-pointer border ${
-                        isActive
-                          ? 'bg-[#0F3D4E] text-white border-[#1FA6A6] shadow-md scale-[1.02]'
-                          : 'bg-white text-[#1D1F23] border-[#E6EEF1] hover:border-[#79B8B2]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                          <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#1FA6A6]' : 'bg-[#79B8B2]'}`} />
-                          <span className="text-xs font-bold">{node.title}</span>
+              {/* Mockup Interactive Navigation Tabs */}
+              <div className="px-4 pt-3 pb-2 bg-[#0E2C38]/80 border-b border-[#1FA6A6]/15 flex items-center gap-2 text-xs overflow-x-auto no-scrollbar">
+                <button
+                  onClick={() => setActiveTab('analytics')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'analytics'
+                      ? 'bg-[#1FA6A6] text-white shadow-sm font-semibold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <BarChart3 className="w-3.5 h-3.5" />
+                  <span>Analitik Dashboard</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('infrastructure')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'infrastructure'
+                      ? 'bg-[#1FA6A6] text-white shadow-sm font-semibold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Server className="w-3.5 h-3.5" />
+                  <span>Infrastruktur Cloud</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('code')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'code'
+                      ? 'bg-[#1FA6A6] text-white shadow-sm font-semibold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Terminal className="w-3.5 h-3.5" />
+                  <span>Arsitektur Kode</span>
+                </button>
+              </div>
+
+              {/* Active Tab Panel Display */}
+              <div className="p-4 sm:p-6 min-h-[260px] flex flex-col justify-between">
+                
+                {/* TAB 1: Dashboard Analytics & Charts */}
+                {activeTab === 'analytics' && (
+                  <div className="space-y-4 animate-fadeIn">
+                    <div className="grid grid-cols-3 gap-2.5">
+                      <div className="p-3 rounded-xl bg-[#0B1E28]/80 border border-[#1FA6A6]/20">
+                        <span className="text-[10px] font-mono text-slate-400 block uppercase">Pengunjung Web</span>
+                        <div className="text-base sm:text-lg font-extrabold font-mono text-white mt-0.5 flex items-baseline gap-1">
+                          <span>24,850</span>
+                          <span className="text-[10px] text-[#1FA6A6] font-normal">+18%</span>
                         </div>
-                        <div className="flex items-center gap-3 text-[11px] font-mono">
-                          <span className={isActive ? 'text-[#79B8B2]' : 'text-gray-500'}>
-                            {node.latency}
-                          </span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                            isActive ? 'bg-[#1FA6A6] text-[#0F3D4E]' : 'bg-[#E6EEF1] text-[#0F3D4E]'
-                          }`}>
-                            {node.status}
-                          </span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#0B1E28]/80 border border-[#1FA6A6]/20">
+                        <span className="text-[10px] font-mono text-slate-400 block uppercase">Speed Index</span>
+                        <div className="text-base sm:text-lg font-extrabold font-mono text-[#1FA6A6] mt-0.5">
+                          0.38s
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#0B1E28]/80 border border-[#1FA6A6]/20">
+                        <span className="text-[10px] font-mono text-slate-400 block uppercase">Permintaan API</span>
+                        <div className="text-base sm:text-lg font-extrabold font-mono text-white mt-0.5">
+                          {liveRequests.toLocaleString()}
                         </div>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
 
-              {/* Bottom System Banner */}
-              <div className="mt-5 pt-4 border-t border-[#E6EEF1] flex items-center justify-between text-[11px] text-[#1D1F23]/70 font-mono">
-                <span>Stack: Go • React • Kubernetes • Postgres</span>
-                <span className="text-[#1FA6A6] font-bold">Zero Lock-In</span>
+                    <div className="p-3.5 rounded-xl bg-[#0B1E28]/90 border border-[#1FA6A6]/20 relative overflow-hidden">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-mono text-slate-300 font-semibold flex items-center gap-1.5">
+                          <Activity className="w-3.5 h-3.5 text-[#1FA6A6]" />
+                          <span>Traffic Growth & System Load</span>
+                        </span>
+                        <span className="text-[10px] font-mono text-[#79B8B2]">24-Hour Monitor</span>
+                      </div>
+
+                      <div className="h-24 w-full relative pt-2">
+                        <svg className="w-full h-full overflow-visible" viewBox="0 0 300 60" preserveAspectRatio="none">
+                          <defs>
+                            <linearGradient id="chartGradientHero" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#1FA6A6" stopOpacity="0.4" />
+                              <stop offset="100%" stopColor="#1FA6A6" stopOpacity="0.0" />
+                            </linearGradient>
+                          </defs>
+                          <path
+                            d="M 0 50 Q 40 42, 80 25 T 160 30 T 240 10 T 300 5 L 300 60 L 0 60 Z"
+                            fill="url(#chartGradientHero)"
+                          />
+                          <path
+                            d="M 0 50 Q 40 42, 80 25 T 160 30 T 240 10 T 300 5"
+                            fill="none"
+                            stroke="#1FA6A6"
+                            strokeWidth="2.5"
+                          />
+                          <circle cx="80" cy="25" r="3.5" fill="#FFFFFF" stroke="#1FA6A6" strokeWidth="2" />
+                          <circle cx="240" cy="10" r="3.5" fill="#FFFFFF" stroke="#1FA6A6" strokeWidth="2" />
+                          <circle cx="300" cy="5" r="4" fill="#1FA6A6" className="animate-ping" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 2: Cloud Infrastructure & Microservices */}
+                {activeTab === 'infrastructure' && (
+                  <div className="space-y-3 animate-fadeIn">
+                    <div className="text-xs font-mono text-slate-300 font-semibold flex items-center gap-2 mb-2">
+                      <Layers className="w-4 h-4 text-[#1FA6A6]" />
+                      <span>Topology Microservice & Integrasi Sistem</span>
+                    </div>
+
+                    <div className="space-y-2 font-mono text-xs">
+                      <div className="p-3 rounded-xl bg-[#0B1E28] border border-[#1FA6A6]/30 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <Globe className="w-4 h-4 text-[#1FA6A6]" />
+                          <div>
+                            <div className="text-white font-bold">Edge CDN & DNS Security</div>
+                            <div className="text-[10px] text-slate-400">Global SSL • Anti-DDoS</div>
+                          </div>
+                        </div>
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">9ms</span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#0B1E28] border border-[#1FA6A6]/30 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <Cpu className="w-4 h-4 text-[#79B8B2]" />
+                          <div>
+                            <div className="text-white font-bold">API Gateway & App Server</div>
+                            <div className="text-[10px] text-slate-400">Auto-Scaling Microservices</div>
+                          </div>
+                        </div>
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">14ms</span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[#0B1E28] border border-[#1FA6A6]/30 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <Database className="w-4 h-4 text-[#1FA6A6]" />
+                          <div>
+                            <div className="text-white font-bold">Relational Database Storage</div>
+                            <div className="text-[10px] text-slate-400">Encrypted Automated Backups</div>
+                          </div>
+                        </div>
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Encrypted</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 3: Minimal Code Snippet */}
+                {activeTab === 'code' && (
+                  <div className="p-4 rounded-xl bg-[#08141C] border border-[#1FA6A6]/30 font-mono text-[11px] leading-relaxed text-slate-300 animate-fadeIn">
+                    <div className="flex items-center justify-between pb-2 mb-3 border-b border-white/10 text-[10px] text-slate-400">
+                      <span>gizenApp.config.ts</span>
+                      <span className="text-[#1FA6A6]">TypeScript 5.8</span>
+                    </div>
+                    <pre className="overflow-x-auto text-slate-200">
+                      <code>
+                        <span className="text-[#79B8B2]">import</span> &#123; createGizenApp &#125; <span className="text-[#79B8B2]">from</span> <span className="text-[#1FA6A6]">'@gizen/core'</span>;{'\n\n'}
+                        <span className="text-[#79B8B2]">export const</span> app = <span className="text-[#79B8B2]">await</span> createGizenApp(&#123;{'\n'}
+                        {'  '}name: <span className="text-[#1FA6A6]">'Website & Digital System'</span>,{'\n'}
+                        {'  '}performance: <span className="text-[#1FA6A6] font-bold">'0.38s Ultra Fast'</span>,{'\n'}
+                        {'  '}responsive: <span className="text-emerald-400">true</span>,{'\n'}
+                        {'  '}security: <span className="text-[#1FA6A6]">'Enterprise SSL & Protection'</span>,{'\n'}
+                        {'  '}architecture: <span className="text-[#1FA6A6]">'React + TypeScript + Tailwind'</span>{'\n'}
+                        &#125;);
+                      </code>
+                    </pre>
+                  </div>
+                )}
+
+                {/* Bottom Status Banner */}
+                <div className="mt-4 pt-3 border-t border-[#1FA6A6]/20 flex items-center justify-between text-[11px] text-slate-300 font-mono">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-[#1FA6A6]" />
+                    <span>Teknologi Modern Terstruktur</span>
+                  </div>
+                  <span className="text-[#1FA6A6] font-semibold">100% Bebas Lock-In</span>
+                </div>
+
               </div>
 
             </div>
+
+            {/* Glassmorphism Floating Badge 1 (Top Right) */}
+            <div className="absolute -top-6 -right-4 sm:-right-6 z-20 p-3 rounded-2xl bg-[#0B1E28]/90 backdrop-blur-md border border-[#1FA6A6]/40 shadow-xl hidden sm:flex items-center gap-3 animate-float pointer-events-none">
+              <div className="w-9 h-9 rounded-xl bg-[#1FA6A6]/20 flex items-center justify-center text-[#1FA6A6] shrink-0 border border-[#1FA6A6]/30">
+                <Zap className="w-5 h-5 fill-[#1FA6A6]" />
+              </div>
+              <div>
+                <div className="text-xs font-extrabold text-white">0.38s Speed Index</div>
+                <div className="text-[10px] text-slate-300 font-mono">Performa Maksimal</div>
+              </div>
+            </div>
+
+            {/* Glassmorphism Floating Badge 2 (Bottom Left) */}
+            <div className="absolute -bottom-6 -left-4 sm:-left-6 z-20 p-3 rounded-2xl bg-[#0B1E28]/90 backdrop-blur-md border border-[#1FA6A6]/40 shadow-xl hidden sm:flex items-center gap-3 animate-float pointer-events-none" style={{ animationDelay: '2s' }}>
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 border border-emerald-500/30">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-extrabold text-white">Standar Keamanan Tinggi</div>
+                <div className="text-[10px] text-slate-300 font-mono">Enkripsi & Proteksi SSL</div>
+              </div>
+            </div>
+
           </div>
 
         </div>
-
       </div>
     </section>
   );
