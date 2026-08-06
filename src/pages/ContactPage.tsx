@@ -9,6 +9,7 @@ export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     organization: '',
     serviceInterest: SERVICES[0].title,
     projectSummary: ''
@@ -22,6 +23,7 @@ export const ContactPage: React.FC = () => {
     body += `--- RINCIAN INFORMASI PENGIRIM ---\n`;
     body += `• Nama Lengkap: ${formData.name || '-'}\n`;
     body += `• Email Kontak: ${formData.email || '-'}\n`;
+    body += `• Nomor Telepon / WhatsApp: ${formData.phone || '-'}\n`;
     body += `• Usaha / Instansi: ${formData.organization || '-'}\n`;
     body += `• Layanan Yang Dibutuhkan: ${formData.serviceInterest || '-'}\n\n`;
     body += `--- RINGKASAN KEBUTUHAN PROYEK ---\n`;
@@ -230,6 +232,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <p><span className="text-[#0D7476] font-bold">Penerima:</span> {COMPANY_DETAILS.email} / {COMPANY_DETAILS.secondaryEmail}</p>
                     <p><span className="text-[#0D7476] font-bold">Pengirim:</span> {formData.name || '-'} {formData.email ? `(${formData.email})` : ''}</p>
+                    <p><span className="text-[#0D7476] font-bold">No. WhatsApp:</span> {formData.phone || '-'}</p>
                     <p><span className="text-[#0D7476] font-bold">Instansi/Usaha:</span> {formData.organization || '-'}</p>
                     <p><span className="text-[#0D7476] font-bold">Layanan:</span> {formData.serviceInterest}</p>
                     <div className="pt-1">
@@ -296,16 +299,30 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-org" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
-                    <input
-                      id="contact-org"
-                      type="text"
-                      value={formData.organization}
-                      onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      placeholder="Contoh: Toko Berkah / PT Nusa Digital"
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="contact-phone" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">No. WhatsApp / Telepon *</label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="08123456789"
+                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-org" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
+                      <input
+                        id="contact-org"
+                        type="text"
+                        value={formData.organization}
+                        onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                        placeholder="Contoh: Toko Berkah / PT Nusa Digital"
+                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      />
+                    </div>
                   </div>
 
                   <div>

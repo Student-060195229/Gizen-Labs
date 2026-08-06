@@ -12,6 +12,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     organization: '',
     subject: initialSubject || 'Konsultasi Layanan Software',
     message: ''
@@ -26,6 +27,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
     body += `--- RINCIAN INFORMASI FORMULIR ---\n`;
     body += `• Nama Lengkap: ${formData.name || '-'}\n`;
     body += `• Email Kontak: ${formData.email || '-'}\n`;
+    body += `• No. WhatsApp / Telepon: ${formData.phone || '-'}\n`;
     body += `• Usaha / Instansi: ${formData.organization || '-'}\n`;
     body += `• Topik / Layanan: ${formData.subject || '-'}\n\n`;
     body += `--- RINGKASAN KEBUTUHAN PROYEK ---\n`;
@@ -110,6 +112,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
               <p><span className="font-bold text-[#0D7476]">Tujuan:</span> {COMPANY_DETAILS.email} / {COMPANY_DETAILS.secondaryEmail}</p>
               <p><span className="font-bold text-[#0D7476]">Nama:</span> {formData.name || '-'}</p>
               <p><span className="font-bold text-[#0D7476]">Email:</span> {formData.email || '-'}</p>
+              <p><span className="font-bold text-[#0D7476]">No. WhatsApp:</span> {formData.phone || '-'}</p>
               <p><span className="font-bold text-[#0D7476]">Instansi/Usaha:</span> {formData.organization || '-'}</p>
               <p><span className="font-bold text-[#0D7476]">Topik:</span> {formData.subject}</p>
               <div className="pt-1">
@@ -188,19 +191,36 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
               </div>
             </div>
 
-            <div>
-              <label htmlFor="modal-org" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
-                Nama Usaha / Instansi *
-              </label>
-              <input
-                id="modal-org"
-                type="text"
-                required
-                placeholder="Contoh: PT Nusa Digital / Toko Berkah"
-                value={formData.organization}
-                onChange={e => setFormData({...formData, organization: e.target.value})}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20 focus:bg-white transition-all"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="modal-phone" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                  No. WhatsApp / Telepon *
+                </label>
+                <input
+                  id="modal-phone"
+                  type="tel"
+                  required
+                  placeholder="08123456789"
+                  value={formData.phone}
+                  onChange={e => setFormData({...formData, phone: e.target.value})}
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20 focus:bg-white transition-all"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="modal-org" className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                  Nama Usaha / Instansi *
+                </label>
+                <input
+                  id="modal-org"
+                  type="text"
+                  required
+                  placeholder="Contoh: PT Nusa Digital / Toko Berkah"
+                  value={formData.organization}
+                  onChange={e => setFormData({...formData, organization: e.target.value})}
+                  className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20 focus:bg-white transition-all"
+                />
+              </div>
             </div>
 
             <div>

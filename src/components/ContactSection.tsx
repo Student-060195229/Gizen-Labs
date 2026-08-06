@@ -6,6 +6,7 @@ export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     organization: '',
     clientType: 'UMKM & Usaha Lokal',
     serviceInterest: 'Website Development',
@@ -21,6 +22,7 @@ export const ContactSection: React.FC = () => {
     body += `--- RINCIAN ISIAN FORMULIR ---\n`;
     body += `• Nama Lengkap: ${formData.name || '-'}\n`;
     body += `• Email: ${formData.email || '-'}\n`;
+    body += `• No. WhatsApp / Telepon: ${formData.phone || '-'}\n`;
     body += `• Instansi / Usaha: ${formData.organization || '-'}\n`;
     body += `• Kategori Klien: ${formData.clientType || '-'}\n`;
     body += `• Kategori Layanan: ${formData.serviceInterest || '-'}\n\n`;
@@ -96,6 +98,7 @@ export const ContactSection: React.FC = () => {
                   <p><span className="font-bold text-[#1FA6A6]">Penerima:</span> {COMPANY_DETAILS.email} / {COMPANY_DETAILS.secondaryEmail}</p>
                   <p><span className="font-bold text-[#1FA6A6]">Nama:</span> {formData.name || '-'}</p>
                   <p><span className="font-bold text-[#1FA6A6]">Email Kontak:</span> {formData.email || '-'}</p>
+                  <p><span className="font-bold text-[#1FA6A6]">No. WhatsApp:</span> {formData.phone || '-'}</p>
                   <p><span className="font-bold text-[#1FA6A6]">Instansi/Usaha:</span> {formData.organization || '-'}</p>
                   <p><span className="font-bold text-[#1FA6A6]">Layanan:</span> {formData.serviceInterest}</p>
                   <div className="pt-1">
@@ -169,6 +172,20 @@ export const ContactSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                      No. WhatsApp / Telepon *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="08123456789"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full px-4 py-3.5 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
                       Nama Usaha / Instansi *
                     </label>
                     <input
@@ -180,6 +197,7 @@ export const ContactSection: React.FC = () => {
                       className="w-full px-4 py-3.5 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
                     />
                   </div>
+                </div>
 
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
@@ -197,7 +215,6 @@ export const ContactSection: React.FC = () => {
                       <option value="Perorangan">Perorangan</option>
                     </select>
                   </div>
-                </div>
 
                 <div>
                   <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
