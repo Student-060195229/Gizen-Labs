@@ -19,15 +19,7 @@ export const StatsSection: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-[#1FA6A6]/20 text-[#1FA6A6] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <IconRenderer name={stat.icon} className="w-5 h-5" />
               </div>
-              <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-white">
-                  {stat.value}
-                </span>
-                <span className="text-2xl font-bold text-[#1FA6A6] font-mono">
-                  {stat.suffix}
-                </span>
-              </div>
-              <h3 className="text-sm font-bold text-[#79B8B2] uppercase tracking-wider mb-2 font-mono">
+              <h3 className="text-base font-bold text-white tracking-wide mb-2">
                 {stat.label}
               </h3>
               <p className="text-xs text-[#E6EEF1]/70 leading-relaxed font-sans">

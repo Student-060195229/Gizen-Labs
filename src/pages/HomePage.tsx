@@ -83,12 +83,14 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {COMPANY_STATS.map((stat, i) => (
-                <div key={i} className="p-6 rounded-2xl bg-[#F7FAFB] border border-[#D8E6E8]">
-                  <div className="text-3xl font-extrabold text-[#0F3D4E] mb-1">
-                    {stat.value}{stat.suffix}
+                <div key={i} className="p-6 rounded-2xl bg-[#F7FAFB] border border-[#D8E6E8] flex flex-col justify-between">
+                  <div>
+                    <div className="w-9 h-9 rounded-xl bg-[#EAF4F5] border border-[#D8E6E8] flex items-center justify-center mb-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#0D7476]" />
+                    </div>
+                    <div className="font-bold text-base text-[#0F3D4E] mb-1">{stat.label}</div>
+                    <p className="text-xs text-[#4F5B66] leading-relaxed">{stat.description}</p>
                   </div>
-                  <div className="font-bold text-sm text-[#17202A] mb-1">{stat.label}</div>
-                  <p className="text-xs text-[#4F5B66]">{stat.description}</p>
                 </div>
               ))}
             </div>

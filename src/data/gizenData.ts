@@ -329,7 +329,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     stage: 'Peluncuran & Penyerahan',
     title: 'Penerapan Server & Penyerahan Kode',
     description: 'Menerbitkan website ke server/hosting (seperti Vercel), menyerahkan penuh kode sumber, serta memberikan panduan penggunaan ringkas.',
-    deliverables: ['Website Rilis Live', 'Penyerahan Kode Sumber 100%', 'Panduan & Dukungan Purna Jual'],
+    deliverables: ['Website Rilis Live', 'Penyerahan Kode Sumber Penuh', 'Panduan & Dukungan Purna Jual'],
     icon: 'CheckCircle'
   }
 ];
@@ -344,7 +344,7 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
   },
   {
     id: 'full-ownership',
-    title: 'Kepemilikan Kode 100%',
+    title: 'Kepemilikan Kode Penuh',
     description: 'Anda memegang kepemilikan penuh atas kode sumber, aset visual, dan data aplikasi tanpa ikatan vendor atau biaya tersembunyi.',
     highlight: 'Milik Anda Penuh',
     icon: 'Unlock'
@@ -400,7 +400,7 @@ export const TESTIMONIALS: Testimonial[] = [
     clientCategory: 'SMB',
     avatar: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
     rating: 5,
-    impactMetric: '100% Hak Milik'
+    impactMetric: 'Hak Milik Penuh'
   }
 ];
 
@@ -518,29 +518,29 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const COMPANY_STATS: StatItem[] = [
   {
     label: 'React & TypeScript',
-    value: 90,
-    suffix: '%',
+    value: 0,
+    suffix: '',
     description: 'Standar penulisan kode terstruktur dan ber-tipe ketat',
     icon: 'CheckCircle'
   },
   {
     label: 'Tampilan Responsif',
-    value: 99,
-    suffix: '%',
+    value: 0,
+    suffix: '',
     description: 'Dioptimalkan untuk akses dari ponsel seluler & komputer',
     icon: 'Zap'
   },
   {
     label: 'Kepemilikan Kode',
-    value: 95,
-    suffix: '%',
+    value: 0,
+    suffix: '',
     description: 'Penyerahan penuh hak milik kode sumber kepada klien',
     icon: 'ShieldCheck'
   },
   {
     label: 'Konsultasi WhatsApp',
-    value: 100,
-    suffix: '%',
+    value: 0,
+    suffix: '',
     description: 'Komunikasi langsung dan transparan selama pengerjaan',
     icon: 'HeartHandshake'
   }
