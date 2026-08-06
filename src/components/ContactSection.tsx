@@ -13,22 +13,51 @@ export const ContactSection: React.FC = () => {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [showInteractiveMap, setShowInteractiveMap] = useState(true);
+
+  const generateEmailBody = () => {
+    let body = `Yth. Tim Gizen Labs,\n\nSaya mengajukan konsultasi proyek melalui website Gizen Labs.\n\n`;
+    body += `--- RINCIAN ISIAN FORMULIR ---\n`;
+    body += `• Nama Lengkap: ${formData.name || '-'}\n`;
+    body += `• Email: ${formData.email || '-'}\n`;
+    body += `• Instansi / Usaha: ${formData.organization || '-'}\n`;
+    body += `• Kategori Klien: ${formData.clientType || '-'}\n`;
+    body += `• Kategori Layanan: ${formData.serviceInterest || '-'}\n\n`;
+    body += `--- CAKUPAN & DESKRIPSI PROYEK ---\n`;
+    body += `${formData.message || '-'}\n\n`;
+    body += `Terima kasih,\n${formData.name || 'Pengunjung'}`;
+    return body;
+  };
+
+  const generateEmailUrl = () => {
+    const subject = `[Konsultasi Proyek] ${formData.serviceInterest} - ${formData.name || 'Klien'}`;
+    const body = generateEmailBody();
+    return `mailto:${COMPANY_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const generateWhatsAppUrl = () => {
+    let msg = `Halo Gizen Labs, perkenalkan saya ${formData.name || 'Pengunjung'}`;
+    if (formData.organization) {
+      msg += ` dari ${formData.organization}`;
+    }
+    msg += `.\nSaya ingin berkonsultasi mengenai layanan: ${formData.serviceInterest}.`;
+    if (formData.message) {
+      msg += `\n\nDeskripsi Proyek:\n${formData.message}`;
+    }
+    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        name: '',
-        email: '',
-        organization: '',
-        clientType: 'UMKM & Usaha Lokal',
-        serviceInterest: 'Website Development',
-        message: ''
-      });
-    }, 4000);
+    window.location.href = generateEmailUrl();
+  };
+
+  const handleCopyText = () => {
+    navigator.clipboard.writeText(generateEmailBody());
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   return (
@@ -53,14 +82,56 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {submitted ? (
-              <div className="p-12 text-center space-y-4 bg-[#F6F7F8] rounded-2xl border border-[#1FA6A6] animate-fadeIn">
-                <div className="w-16 h-16 bg-[#1FA6A6]/20 text-[#1FA6A6] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="p-8 sm:p-10 text-center space-y-5 bg-[#F6F7F8] rounded-2xl border border-[#1FA6A6] animate-fadeIn">
+                <div className="w-16 h-16 bg-[#1FA6A6]/20 text-[#1FA6A6] rounded-full flex items-center justify-center mx-auto mb-2">
                   <IconRenderer name="CheckCircle2" className="w-10 h-10 text-[#1FA6A6]" />
                 </div>
-                <h3 className="text-2xl font-bold text-[#0F3D4E] font-heading">Pesan Berhasil Terkirim</h3>
+                <h3 className="text-2xl font-bold text-[#0F3D4E] font-heading">Draft Email Konsultasi Siap</h3>
                 <p className="text-xs sm:text-sm text-[#1D1F23]/80 max-w-md mx-auto font-sans">
-                  Terima kasih telah menghubungi Gizen Labs. Tim kami akan segera meninjau pesan Anda dan menghubungi Anda kembali.
+                  Pesan email konsultasi telah disiapkan secara otomatis sesuai dengan data formulir yang Anda masukkan.
                 </p>
+
+                {/* Form Data Summary Box */}
+                <div className="bg-white p-4 rounded-xl border border-[#E6EEF1] text-xs text-left space-y-1.5 font-mono text-[#0F3D4E]">
+                  <p><span className="font-bold text-[#1FA6A6]">Penerima:</span> {COMPANY_DETAILS.email} / {COMPANY_DETAILS.secondaryEmail}</p>
+                  <p><span className="font-bold text-[#1FA6A6]">Nama:</span> {formData.name || '-'}</p>
+                  <p><span className="font-bold text-[#1FA6A6]">Email Kontak:</span> {formData.email || '-'}</p>
+                  <p><span className="font-bold text-[#1FA6A6]">Instansi/Usaha:</span> {formData.organization || '-'}</p>
+                  <p><span className="font-bold text-[#1FA6A6]">Layanan:</span> {formData.serviceInterest}</p>
+                  <div className="pt-1">
+                    <span className="font-bold text-[#1FA6A6] block">Ringkasan Deskripsi:</span>
+                    <p className="whitespace-pre-line text-[#1D1F23]/80 mt-0.5">{formData.message || '-'}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <a
+                    href={generateEmailUrl()}
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#0F3D4E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#1FA6A6] transition-all flex items-center justify-center gap-2 shadow-md"
+                  >
+                    <IconRenderer name="Mail" className="w-4 h-4 text-[#79B8B2]" />
+                    <span>Buka Aplikasi Email</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyText}
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white border border-[#E6EEF1] text-[#0F3D4E] font-bold text-xs uppercase tracking-wider hover:bg-[#F6F7F8] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <IconRenderer name={copied ? "Check" : "Copy"} className="w-4 h-4 text-[#1FA6A6]" />
+                    <span>{copied ? "Teks Tersalin!" : "Salin Teks Email"}</span>
+                  </button>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="text-xs text-[#1FA6A6] font-bold hover:underline cursor-pointer"
+                  >
+                    ← Edit Formulir
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -159,13 +230,25 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-4 rounded-full bg-[#0F3D4E] text-white font-bold text-sm tracking-wide hover:bg-[#1FA6A6] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Kirim Formulir Konsultasi</span>
-                  <IconRenderer name="Send" className="w-4 h-4" />
-                </button>
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <button
+                    type="submit"
+                    className="w-full sm:w-1/2 py-4 rounded-full bg-[#0F3D4E] text-white font-bold text-sm tracking-wide hover:bg-[#1FA6A6] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <IconRenderer name="Mail" className="w-4 h-4 text-[#79B8B2]" />
+                    <span>Kirim via Email</span>
+                  </button>
+
+                  <a
+                    href={generateWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-1/2 py-4 rounded-full bg-[#1FA6A6] text-[#0F3D4E] font-bold text-sm tracking-wide hover:bg-[#79B8B2] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <IconRenderer name="MessageSquare" className="w-4 h-4" />
+                    <span>Konsultasi via WhatsApp</span>
+                  </a>
+                </div>
 
               </form>
             )}

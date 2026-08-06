@@ -11,9 +11,9 @@ export const COMPANY_DETAILS = {
   whatsappNumber: '082337729193',
   phoneDisplay: '082337729193',
   formattedPhone: '+62 823-3772-9193',
-  email: 'admin@gizen.web.id',
-  secondaryEmail: 'cgz.your@gmail.com',
-  emails: ['admin@gizen.web.id', 'cgz.your@gmail.com'],
+  email: 'admin.gizen@gmail.com',
+  secondaryEmail: 'admin@gizen.web.id',
+  emails: ['admin.gizen@gmail.com', 'admin@gizen.web.id'],
   address: 'Pucanganom, Kebonsari, Madiun, Jawa Timur, Indonesia',
   locationCoordinates: {
     city: 'Madiun',
