@@ -247,7 +247,7 @@ export const PortfolioPage: React.FC = () => {
               </div>
 
               <a
-                href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20tertarik%20dengan%20proyek%20${encodeURIComponent(activeProjectModal.title)}`}
+                href={`${COMPANY_DETAILS.whatsappApiUrl}?text=Halo%20Gizen%20Labs,%20saya%20tertarik%20dengan%20proyek%20${encodeURIComponent(activeProjectModal.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"

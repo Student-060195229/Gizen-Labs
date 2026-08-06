@@ -7,6 +7,7 @@ export const COMPANY_DETAILS = {
   logoDriveLink: 'https://drive.google.com/file/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG/view?usp=drivesdk',
   logoDirectUrl: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
   whatsappLink: 'https://wa.link/0vju3t',
+  whatsappApiUrl: 'https://wa.me/6282337729193',
   whatsappDisplay: 'wa.link/0vju3t',
   whatsappNumber: '082337729193',
   phoneDisplay: '082337729193',
@@ -590,3 +591,10 @@ export const TECH_STACK_CATEGORIES = [
     ]
   }
 ];
+
+export const getWhatsAppUrl = (text?: string): string => {
+  if (!text) {
+    return COMPANY_DETAILS.whatsappLink;
+  }
+  return `${COMPANY_DETAILS.whatsappApiUrl}?text=${encodeURIComponent(text)}`;
+};

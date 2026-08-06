@@ -47,7 +47,7 @@ export const ContactSection: React.FC = () => {
     if (formData.message) {
       msg += `\n\nDeskripsi Proyek:\n${formData.message}`;
     }
-    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+    return `${COMPANY_DETAILS.whatsappApiUrl}?text=${encodeURIComponent(msg)}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {

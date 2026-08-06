@@ -69,7 +69,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
     if (formData.message) {
       msg += `\n\nRingkasan Kebutuhan:\n${formData.message}`;
     }
-    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+    return `${COMPANY_DETAILS.whatsappApiUrl}?text=${encodeURIComponent(msg)}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
