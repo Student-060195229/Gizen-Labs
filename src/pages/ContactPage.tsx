@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { COMPANY_DETAILS, SERVICES } from '../data/gizenData';
+import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
 import { SEO } from '../components/SEO';
 import { 
   MessageSquare, MapPin, Phone, Clock, Send, CheckCircle2, ArrowRight, Mail, Copy, Check 
@@ -39,7 +39,7 @@ export const ContactPage: React.FC = () => {
   };
 
   const generateWhatsAppUrl = () => {
-    let msg = `Halo Gizen Labs, perkenalkan saya ${formData.name || 'Pengunjung'}`;
+    let msg = `Assalamualaikum Gizen Labs,\n\nSaya ${formData.name || 'Pengunjung'}`;
     if (formData.organization) {
       msg += ` dari ${formData.organization}`;
     }
@@ -53,7 +53,7 @@ export const ContactPage: React.FC = () => {
     if (formData.projectSummary) {
       msg += `\n\nRingkasan Kebutuhan Proyek:\n${formData.projectSummary}`;
     }
-    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+    return getWhatsAppUrl(msg);
   };
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { IconRenderer } from './IconRenderer';
-import { COMPANY_DETAILS } from '../data/gizenData';
+import { COMPANY_DETAILS, getWhatsAppUrl } from '../data/gizenData';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -73,7 +73,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
   };
 
   const generateWhatsAppUrl = () => {
-    let msg = `Halo Gizen Labs, perkenalkan saya ${formData.name || 'Pengunjung'}`;
+    let msg = `Assalamualaikum Gizen Labs,\n\nSaya ${formData.name || 'Pengunjung'}`;
     if (formData.organization) {
       msg += ` dari ${formData.organization}`;
     }
@@ -87,7 +87,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
     if (formData.message) {
       msg += `\n\nRingkasan Kebutuhan:\n${formData.message}`;
     }
-    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+    return getWhatsAppUrl(msg);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -292,9 +292,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                 href={generateWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-full bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs uppercase tracking-wider hover:bg-[#79B8B2] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-full bg-[#1FA6A6] text-white font-extrabold text-xs uppercase tracking-wider hover:bg-[#188B8B] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
-                <IconRenderer name="MessageSquare" className="w-3.5 h-3.5" />
+                <IconRenderer name="MessageSquare" className="w-3.5 h-3.5 text-white" />
                 <span>Konsultasi WhatsApp</span>
               </a>
 

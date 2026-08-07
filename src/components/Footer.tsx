@@ -131,11 +131,11 @@ export const Footer: React.FC = () => {
                 href={COMPANY_DETAILS.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[48px] py-3 px-3 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="w-full min-h-[48px] py-3 px-3 rounded-xl bg-[#1FA6A6] hover:bg-[#188B8B] text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4 text-white" />
                 <span>Konsultasi via WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 text-white" />
               </a>
               <div className="mt-2.5 flex items-center justify-center gap-1 text-[11px] text-[#79B8B2]">
                 <ShieldCheck className="w-3.5 h-3.5" />

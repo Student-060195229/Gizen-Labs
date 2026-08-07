@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { IconRenderer } from './IconRenderer';
-import { COMPANY_DETAILS } from '../data/gizenData';
+import { COMPANY_DETAILS, getWhatsAppUrl } from '../data/gizenData';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -39,7 +39,7 @@ export const ContactSection: React.FC = () => {
   };
 
   const generateWhatsAppUrl = () => {
-    let msg = `Halo Gizen Labs, perkenalkan saya ${formData.name || 'Pengunjung'}`;
+    let msg = `Assalamualaikum Gizen Labs,\n\nSaya ${formData.name || 'Pengunjung'}`;
     if (formData.organization) {
       msg += ` dari ${formData.organization}`;
     }
@@ -56,7 +56,7 @@ export const ContactSection: React.FC = () => {
     if (formData.message) {
       msg += `\n\nDeskripsi Proyek:\n${formData.message}`;
     }
-    return `${COMPANY_DETAILS.whatsappLink}?text=${encodeURIComponent(msg)}`;
+    return getWhatsAppUrl(msg);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -268,9 +268,9 @@ export const ContactSection: React.FC = () => {
                     href={generateWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-1/2 py-4 rounded-full bg-[#1FA6A6] text-[#0F3D4E] font-bold text-sm tracking-wide hover:bg-[#79B8B2] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:w-1/2 py-4 rounded-full bg-[#1FA6A6] text-white font-extrabold text-sm tracking-wide hover:bg-[#188B8B] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <IconRenderer name="MessageSquare" className="w-4 h-4" />
+                    <IconRenderer name="MessageSquare" className="w-4 h-4 text-white" />
                     <span>Konsultasi via WhatsApp</span>
                   </a>
                 </div>

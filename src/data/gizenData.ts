@@ -6,9 +6,10 @@ export const COMPANY_DETAILS = {
   positioning: 'Gizen Labs adalah studio pengembang perangkat lunak yang berfokus pada pembuatan website profil usaha, landing page, aplikasi web kustom, serta dashboard visualisasi data. Kami membantu bisnis dan organisasi memiliki hadir digital yang rapi, cepat, responsif, dan mudah digunakan.',
   logoDriveLink: 'https://drive.google.com/file/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG/view?usp=drivesdk',
   logoDirectUrl: 'https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG',
-  whatsappLink: 'https://wa.link/0vju3t',
-  whatsappDisplay: 'wa.link/0vju3t',
-  whatsappNumber: '082337729193',
+  whatsappLink: 'https://wa.me/6282337729193?text=Assalamualaikum%20Gizen%20Labs%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20website%20%26%20aplikasi%20web.',
+  whatsappDirectLink: 'https://wa.me/6282337729193',
+  whatsappDisplay: '082337729193',
+  whatsappNumber: '6282337729193',
   phoneDisplay: '082337729193',
   formattedPhone: '+62 823-3772-9193',
   email: 'admin.gizen@gmail.com',
@@ -20,6 +21,21 @@ export const COMPANY_DETAILS = {
     province: 'Jawa Timur',
     country: 'Indonesia'
   }
+};
+
+export const getWhatsAppUrl = (text?: string): string => {
+  const number = '6282337729193';
+  if (!text) {
+    const defaultMsg = 'Assalamualaikum Gizen Labs, saya ingin berkonsultasi mengenai layanan website & aplikasi web.';
+    return `https://wa.me/${number}?text=${encodeURIComponent(defaultMsg)}`;
+  }
+  
+  let formattedText = text.trim();
+  if (!formattedText.toLowerCase().startsWith('assalamualaikum')) {
+    formattedText = `Assalamualaikum Gizen Labs,\n\n${formattedText}`;
+  }
+  
+  return `https://wa.me/${number}?text=${encodeURIComponent(formattedText)}`;
 };
 
 export const NAVIGATION_LINKS: NavItem[] = [

@@ -124,9 +124,9 @@ export const ProcessPage: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] text-white font-extrabold text-xs shadow-md hover:bg-[#188B8B] hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <MessageSquare className="w-4 h-4" />
+            <MessageSquare className="w-4 h-4 text-white" />
             <span>Mulai Diskusi via WhatsApp</span>
           </a>
         </div>

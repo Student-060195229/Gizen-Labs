@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY_DETAILS, SERVICES, PORTFOLIO_PROJECTS, FAQ_ITEMS, COMPANY_STATS } from '../data/gizenData';
+import { COMPANY_DETAILS, SERVICES, PORTFOLIO_PROJECTS, FAQ_ITEMS, COMPANY_STATS, getWhatsAppUrl } from '../data/gizenData';
 import { WelcomeInteractiveHero } from '../components/WelcomeInteractiveHero';
 import { SEO } from '../components/SEO';
 import { 
@@ -155,7 +155,7 @@ export const HomePage: React.FC = () => {
                     {service.metrics}
                   </span>
                   <a
-                    href={`${COMPANY_DETAILS.whatsappLink}?text=Halo%20Gizen%20Labs,%20saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(service.title)}`}
+                    href={getWhatsAppUrl(`Assalamualaikum Gizen Labs, saya tertarik dengan layanan ${service.title}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center min-h-[48px] px-2 py-1 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] flex items-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
