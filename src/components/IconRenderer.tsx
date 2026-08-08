@@ -31,6 +31,7 @@ import {
   Compass,
   HeartHandshake,
   ChevronRight,
+  ChevronLeft,
   ChevronDown,
   ChevronUp,
   ArrowUpRight,
@@ -39,6 +40,7 @@ import {
   Globe,
   Network,
   CheckCircle2,
+  CheckCircle,
   FileText,
   Send,
   Linkedin,
@@ -61,7 +63,19 @@ import {
   Star,
   Plus,
   Minus,
-  Play
+  Play,
+  Check,
+  Copy,
+  MessageSquare,
+  LineChart,
+  Palette,
+  HelpCircle,
+  Database,
+  Zap,
+  Monitor,
+  Smartphone,
+  Settings,
+  Server
 } from 'lucide-react';
 
 interface IconProps {
@@ -102,6 +116,7 @@ export const IconRenderer: React.FC<IconProps> = ({ name, className = "w-6 h-6" 
     case 'Compass': return <Compass className={className} />;
     case 'HeartHandshake': return <HeartHandshake className={className} />;
     case 'ChevronRight': return <ChevronRight className={className} />;
+    case 'ChevronLeft': return <ChevronLeft className={className} />;
     case 'ChevronDown': return <ChevronDown className={className} />;
     case 'ChevronUp': return <ChevronUp className={className} />;
     case 'ArrowUpRight': return <ArrowUpRight className={className} />;
@@ -110,6 +125,7 @@ export const IconRenderer: React.FC<IconProps> = ({ name, className = "w-6 h-6" 
     case 'Globe': return <Globe className={className} />;
     case 'Network': return <Network className={className} />;
     case 'CheckCircle2': return <CheckCircle2 className={className} />;
+    case 'CheckCircle': return <CheckCircle className={className} />;
     case 'FileText': return <FileText className={className} />;
     case 'Send': return <Send className={className} />;
     case 'Linkedin': return <Linkedin className={className} />;
@@ -133,6 +149,18 @@ export const IconRenderer: React.FC<IconProps> = ({ name, className = "w-6 h-6" 
     case 'Plus': return <Plus className={className} />;
     case 'Minus': return <Minus className={className} />;
     case 'Play': return <Play className={className} />;
+    case 'Check': return <Check className={className} />;
+    case 'Copy': return <Copy className={className} />;
+    case 'MessageSquare': return <MessageSquare className={className} />;
+    case 'LineChart': return <LineChart className={className} />;
+    case 'Palette': return <Palette className={className} />;
+    case 'HelpCircle': return <HelpCircle className={className} />;
+    case 'Database': return <Database className={className} />;
+    case 'Zap': return <Zap className={className} />;
+    case 'Monitor': return <Monitor className={className} />;
+    case 'Smartphone': return <Smartphone className={className} />;
+    case 'Settings': return <Settings className={className} />;
+    case 'Server': return <Server className={className} />;
     default: return <Sparkles className={className} />;
   }
 };

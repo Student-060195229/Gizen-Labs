@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { IconRenderer } from './IconRenderer';
-import { COMPANY_DETAILS, getWhatsAppUrl } from '../data/gizenData';
+import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -9,7 +9,7 @@ export const ContactSection: React.FC = () => {
     phone: '',
     organization: '',
     clientType: 'UMKM & Usaha Lokal',
-    serviceInterest: 'Website Development',
+    serviceInterest: SERVICES[0].title,
     message: ''
   });
 
@@ -233,11 +233,9 @@ export const ContactSection: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
                     className="w-full px-4 py-3.5 rounded-xl bg-[#F6F7F8] border border-[#E6EEF1] text-sm focus:outline-none focus:border-[#1FA6A6] focus:bg-white transition-all"
                   >
-                    <option value="Website Development">Website Development (Profil Usaha & Landing Page)</option>
-                    <option value="Web Application Development">Web Application Development (Sistem Kustom)</option>
-                    <option value="Data & Analytics Dashboard">Data & Analytics Dashboard</option>
-                    <option value="UI/UX & Visual Brand Systems">UI/UX & Visual Brand Systems</option>
-                    <option value="Konsultasi Perangkat Lunak">Konsultasi Perangkat Lunak</option>
+                    {SERVICES.map((s) => (
+                      <option key={s.id} value={s.title}>{s.title}</option>
+                    ))}
                   </select>
                 </div>
 
