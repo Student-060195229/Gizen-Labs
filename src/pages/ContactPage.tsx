@@ -212,7 +212,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Right Column: Project Inquiry Form */}
-          <div className="lg:col-span-7">
+          <div id="consultation-form" className="lg:col-span-7 scroll-mt-28">
             <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D8E6E8] shadow-sm">
               <h3 className="text-xl font-extrabold text-[#0F3D4E] mb-2">
                 Formulir Konsultasi Proyek
