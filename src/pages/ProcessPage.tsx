@@ -20,9 +20,9 @@ export const ProcessPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Metodologi & Alur Kerja Software Engineering | Gizen Labs"
-        description="Pelajari 5 tahap alur kerja transparan Gizen Labs: Diskusi Kebutuhan, Perancangan UI/UX, Software Engineering, Pengujian & Garansi Purna Jual."
-        keywords="Alur Kerja Software Development, Metodologi Rekayasa Perangkat Lunak, Tahapan Pembuatan Web, Development Life Cycle Gizen Labs"
+        title="Proses Kerja Jasa Pembuatan Website Terstruktur — Gizen Labs"
+        description="Alur kerja terstruktur pengerjaan jasa pembuatan website untuk bisnis & portofolio: Konsultasi, Desain UI/UX, Coding React Modern, Uji Coba, & Peluncuran."
+        keywords="Proses Pembuatan Website, Jasa Pembuatan Website, Alur Kerja Jasa Website, Jasa Website Bisnis, Gizen Labs"
         path="/process"
         schema={{
           "@context": "https://schema.org",

@@ -27,9 +27,9 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Layanan Software Engineering & Rekayasa Digital | Gizen Labs"
-        description="Layanan rekayasa sistem perangkat lunak profesional Gizen Labs: Pengembangan Aplikasi Web Custom, Sistem Informasi Enterprise, Intelijen Data, Desain UI/UX & Konsultasi Teknologi."
-        keywords="Layanan Software House, Jasa Pembuatan Website, Jasa Web App Custom, Integrasi API, UI UX Design, Konsultan IT Indonesia, Business Intelligence Solutions"
+        title="Layanan Jasa Pembuatan Website Terbaik & Murah — Gizen Labs"
+        description="Paket & layanan jasa pembuatan website terbaik dan murah untuk bisnis, UMKM, serta website portofolio profesional dari Gizen Labs. Cepat, terstruktur, & SEO-friendly."
+        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
         path="/services"
         schema={{
           "@context": "https://schema.org",

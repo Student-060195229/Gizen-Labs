@@ -29,30 +29,51 @@ export const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-16">
       <SEO
-        title="Gizen Labs — Enterprise Software Engineering & Digital Transformation"
-        description="Gizen Labs (Gizen Systems) menyediakan layanan software engineering, pengembangan website & aplikasi custom, integrasi sistem, dan intelijen data profesional untuk akselerasi bisnis Anda."
-        keywords="Gizen Labs, Gizen Systems, Software House Indonesia, Jasa Pembuatan Website, Custom Web App, Software Engineering, Konsultan Teknologi, Digital Transformation"
+        title="Jasa Pembuatan Website Terbaik & Murah untuk Bisnis & Portofolio — Gizen Labs"
+        description="Jasa Pembuatan Website Terbaik & Murah untuk Bisnis, UMKM, & Portofolio. Layanan jasa website terpercaya, cepat, responsif, & SEO-friendly dari Gizen Labs."
+        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, jasa buat website, software house indonesia, Gizen Labs"
         path="/"
         schema={{
           "@context": "https://schema.org",
-          "@type": "SoftwareHouse",
-          "name": "Gizen Labs",
-          "alternateName": "Gizen Systems",
-          "url": "https://gizenlabs.com",
-          "logo": "https://gizenlabs.com/logo.png",
-          "description": "Enterprise Software Engineering, Web & Mobile App Development, and Technology Consulting Solutions.",
+          "@type": "ProfessionalService",
+          "name": "Gizen Labs - Jasa Pembuatan Website Terbaik & Murah",
+          "url": "https://gizen.web.id",
+          "logo": "https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG",
+          "description": "Layanan Jasa Pembuatan Website Terbaik & Murah untuk Bisnis, UMKM, & Website Portofolio Profesional.",
+          "priceRange": "Rp",
+          "telephone": "+6282337729193",
           "address": {
             "@type": "PostalAddress",
+            "addressLocality": "Madiun",
+            "addressRegion": "Jawa Timur",
             "addressCountry": "ID"
           },
-          "offers": SERVICES.map(service => ({
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": service.title,
-              "description": service.shortDescription
+          "offers": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Jasa Pembuatan Website Bisnis & UMKM",
+                "description": "Jasa pembuatan website profil perusahaan, toko online, dan website usaha profesional."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Jasa Website Portofolio & Personal Branding",
+                "description": "Jasa website portofolio interaktif untuk profesional dan instansi."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Jasa Website Murah & Terjangkau",
+                "description": "Paket pembuatan website murah dengan standar kualitas tinggi."
+              }
             }
-          }))
+          ]
         }}
       />
       {/* Interactive Welcome Hero with Logo */}
@@ -97,6 +118,8 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+
 
       {/* Core Services Section */}
       <section className="py-24 bg-[#F7FAFB]">

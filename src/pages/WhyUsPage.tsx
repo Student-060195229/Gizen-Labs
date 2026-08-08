@@ -21,9 +21,9 @@ export const WhyUsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Keunggulan & Pilar Utama Layanan | Gizen Labs"
-        description="Alasan memilih Gizen Labs: Kode bersih tanpa bloatware, 100% kepemilikan hak cipta source code, estimasi harga transparan, serta komunikasi responsif."
-        keywords="Keunggulan Gizen Labs, Software House Terpercaya, Clean Code Standard, Transparansi Biaya Software, Hak Cipta Full Source Code"
+        title="Mengapa Memilih Jasa Website Terbaik dari Gizen Labs?"
+        description="Keunggulan jasa pembuatan website murah & terbaik di Gizen Labs: Kode React modern super cepat, 100% hak milik kode, SEO friendly, & bergaransi."
+        keywords="Jasa Website Terbaik, Jasa Website Murah, Jasa Website Terpercaya, keunggulan jasa pembuatan website, Gizen Labs"
         path="/why-us"
       />
       {/* Header Banner */}

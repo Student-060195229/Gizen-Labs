@@ -71,9 +71,9 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Kontak & Konsultasi Proyek Software | Gizen Labs"
-        description="Hubungi Gizen Labs untuk konsultasi gratis proyek rekayasa software, aplikasi web custom, maupun transformasi sistem informasi enterprise Anda."
-        keywords="Kontak Gizen Labs, Konsultasi Software House, Jasa IT Surabaya, Jasa Web Application Indonesia, Hubungi Gizen Systems"
+        title="Hubungi Jasa Pembuatan Website Terbaik & Murah — Gizen Labs"
+        description="Konsultasi gratis jasa pembuatan website murah, terbaik, & profesional untuk bisnis dan portofolio Anda via WhatsApp & email di Gizen Labs."
+        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
         path="/contact"
         schema={{
           "@context": "https://schema.org",

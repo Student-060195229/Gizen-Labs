@@ -22,9 +22,9 @@ export const FaqPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Pertanyaan Umum (FAQ) & Panduan Layanan | Gizen Labs"
-        description="Temukan jawaban lengkap seputar alur kerja, harga proyek, hak cipta source code, teknologi yang digunakan, serta garansi dukungan teknis di Gizen Labs."
-        keywords="FAQ Gizen Labs, Biaya Pembuatan Web, Garansi Website, Hak Cipta Kode, Jasa Software House Indonesia, Tanya Jawab IT"
+        title="FAQ Jasa Pembuatan Website Terbaik & Murah — Gizen Labs"
+        description="Jawaban lengkap seputar biaya jasa pembuatan website murah, proses jasa website untuk bisnis & portofolio, teknologi, serta garansi dari Gizen Labs."
+        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, FAQ Gizen Labs"
         path="/faq"
         schema={{
           "@context": "https://schema.org",

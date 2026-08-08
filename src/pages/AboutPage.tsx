@@ -26,9 +26,9 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Tentang Gizen Labs — Profil Mitra Rekayasa Digital"
-        description="Pelajari visi, prinsip kerja, dan komitmen Gizen Labs (Gizen Systems) dalam menghadirkan solusi software engineering berkualitas tinggi, terstruktur, dan transparan."
-        keywords="Tentang Gizen Labs, Profil Gizen Systems, Software Engineering Company Indonesia, Tim Pengembang Software, Konsultan IT Terpercaya"
+        title="Tentang Gizen Labs — Penyedia Jasa Pembuatan Website Terbaik"
+        description="Pelajari profil Gizen Labs, tim profesional di balik layanan jasa pembuatan website terbaik, murah, & terpercaya untuk bisnis, UMKM, dan portofolio."
+        keywords="Tentang Gizen Labs, Jasa Website Terbaik, Jasa Website Murah, Penyedia Jasa Website, Jasa Pembuatan Website Indonesia, Gizen Labs"
         path="/about"
         schema={{
           "@context": "https://schema.org",

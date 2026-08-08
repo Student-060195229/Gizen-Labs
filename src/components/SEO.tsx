@@ -13,7 +13,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title,
   description,
-  keywords = 'Gizen Labs, Gizen Systems, Software House Indonesia, Jasa Pembuatan Website, Aplikasi Mobile, Custom Software Engineering, Digital Transformation',
+  keywords = 'Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, jasa buat website, software house indonesia, Gizen Labs',
   path = '',
   image = 'https://lh3.googleusercontent.com/d/1t-6fwei0TZvq0F0tyNO39y1vmXpeLIb_',
   type = 'website',

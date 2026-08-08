@@ -33,9 +33,9 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Portofolio & Studi Kasus Rekayasa Perangkat Lunak | Gizen Labs"
-        description="Lihat hasil karya dan studi kasus pengembangan software, aplikasi web enterprise, landing page berkonversi tinggi, dan dashboard analitik dari Gizen Labs."
-        keywords="Portofolio Software House, Studi Kasus Web Application, Contoh Landing Page Professional, Case Study Custom Software, Enterprise Dashboard Development"
+        title="Portofolio Jasa Pembuatan Website Terbaik & Profesional — Gizen Labs"
+        description="Lihat hasil karya jasa pembuatan website untuk bisnis, UMKM, dan website portofolio profesional buatan Gizen Labs. Cepat, terstruktur, & responsif."
+        keywords="jasa website portofolio, Jasa Website Terbaik, Jasa Website, jasa pembuatan website, portofolio website bisnis, Gizen Labs"
         path="/portfolio"
         schema={{
           "@context": "https://schema.org",
