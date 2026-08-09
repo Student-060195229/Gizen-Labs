@@ -13,6 +13,8 @@ export const WelcomeInteractiveHero: React.FC = () => {
           src="https://lh3.googleusercontent.com/d/1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy" 
           alt="Gizen Labs Hero Background" 
           aria-hidden="true"
+          width={1920}
+          height={1080}
           loading="eager"
           fetchPriority="high"
           decoding="async"

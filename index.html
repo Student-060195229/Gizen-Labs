@@ -30,8 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- Preload Critical LCP Hero Background Image -->
-    <link rel="preload" as="image" href="/hero-bg-mobile.webp" media="(max-width: 767px)" type="image/webp" />
-    <link rel="preload" as="image" href="/hero-bg.webp" media="(min-width: 768px)" type="image/webp" />
+    <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy" fetchpriority="high" />
 
     <!-- Favicons & App Manifest -->
     <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1n_R6qjNqNMWinEGBH9fYSFAYUpK4SJuG" type="image/png" />
@@ -46,14 +45,18 @@
     <!-- DNS Prefetch & Preconnect for External Resources -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 
     <!-- Non-Blocking Google Fonts with display=swap -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     </noscript>
 
     <!-- OpenGraph / Social Meta -->
@@ -233,11 +236,12 @@
           script.setAttribute("domain", "www.chatbase.co");
           document.body.appendChild(script);
         };
-        if(document.readyState==="complete" || document.readyState==="interactive"){
-          onLoad();
+        if("requestIdleCallback" in window){
+          window.requestIdleCallback(onLoad, { timeout: 3500 });
+        }else if(document.readyState==="complete" || document.readyState==="interactive"){
+          setTimeout(onLoad, 2000);
         }else{
-          window.addEventListener("DOMContentLoaded", onLoad);
-          window.addEventListener("load", onLoad);
+          window.addEventListener("load", function(){ setTimeout(onLoad, 2000); });
         }
       })();
     </script>

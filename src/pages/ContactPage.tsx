@@ -211,32 +211,59 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Project Inquiry Form */}
-          <div id="consultation-form" className="lg:col-span-7 scroll-mt-28">
+          {/* Right Column: Project Order CTA & Quick Message */}
+          <div id="consultation-form" className="lg:col-span-7 scroll-mt-28 space-y-6">
+            
+            {/* Prominent Banner for Dedicated Consultation Order Page */}
+            <div className="bg-gradient-to-br from-[#0F3D4E] to-[#0B1E28] text-white p-8 sm:p-10 rounded-3xl shadow-lg border border-[#1FA6A6]/30 relative overflow-hidden">
+              <div className="absolute top-0 right-0 translate-x-8 -translate-y-8 w-40 h-40 bg-[#1FA6A6]/20 rounded-full blur-2xl pointer-events-none" />
+              <div className="relative z-10">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1FA6A6]/20 text-[#79B8B2] text-xs font-bold uppercase tracking-wider mb-3 border border-[#1FA6A6]/30">
+                  Halaman Khusus Pemesanan
+                </span>
+                <h3 className="text-2xl font-extrabold mb-3">
+                  Ingin Mengajukan Order Proyek / Konsultasi Lengkap?
+                </h3>
+                <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6 max-w-xl">
+                  Kami telah menyediakan formulir pemesanan khusus dengan opsi pilihan estimasi anggaran, tenggat waktu, serta rincian spesifikasi sistem yang lebih detail.
+                </p>
+                
+                <a
+                  href="/konsultasi-proyek"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Buka Form Order & Konsultasi Proyek</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* General Contact Message Form */}
             <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D8E6E8] shadow-sm">
               <h3 className="text-xl font-extrabold text-[#0F3D4E] mb-2">
-                Formulir Konsultasi Proyek
+                Kirim Pesan Langsung
               </h3>
               <p className="text-xs text-[#4F5B66] mb-8">
-                Isi rincian kebutuhan Anda di bawah ini untuk mengirimkan formulir konsultasi langsung ke email resmi Gizen Labs.
+                Isi rincian di bawah ini untuk mengirimkan pertanyaan umum atau pesan konsultasi singkat ke email Gizen Labs.
               </p>
 
               {submitted ? (
                 <div className="bg-[#EAF4F5] p-6 sm:p-8 rounded-2xl border border-[#1FA6A6]/30 space-y-5">
                   <div className="text-center">
                     <CheckCircle2 className="w-12 h-12 text-[#18A67E] mx-auto mb-2" />
-                    <h4 className="text-xl font-bold text-[#0F3D4E]">Formulir Konsultasi Siap Dikirim!</h4>
+                    <h4 className="text-xl font-bold text-[#0F3D4E]">Pesan Pesan Siap Dikirim!</h4>
                     <p className="text-xs text-[#4F5B66] max-w-md mx-auto mt-1">
-                      Pesan konsultasi email Anda telah dibuat secara otomatis sesuai dengan data yang Anda isi.
+                      Pesan email Anda telah dibuat secara otomatis. Klik tombol di bawah untuk membukanya di aplikasi email atau kirim via WhatsApp.
                     </p>
                   </div>
 
                   {/* Form Summary Box */}
                   <div className="bg-white p-4 rounded-xl border border-[#D8E6E8] text-xs space-y-2 text-left font-mono">
                     <div className="text-[#0F3D4E] font-bold border-b border-[#D8E6E8] pb-1 font-sans">
-                      Ringkasan Isi Email:
+                      Ringkasan Isi Pesan:
                     </div>
-                    <p><span className="text-[#0D7476] font-bold">Penerima:</span> {COMPANY_DETAILS.email} / {COMPANY_DETAILS.secondaryEmail}</p>
+                    <p><span className="text-[#0D7476] font-bold">Penerima:</span> {COMPANY_DETAILS.email}</p>
                     <p><span className="text-[#0D7476] font-bold">Pengirim:</span> {formData.name || '-'} {formData.email ? `(${formData.email})` : ''}</p>
                     <p><span className="text-[#0D7476] font-bold">No. WhatsApp:</span> {formData.phone || '-'}</p>
                     <p><span className="text-[#0D7476] font-bold">Instansi/Usaha:</span> {formData.organization || '-'}</p>
@@ -253,7 +280,17 @@ export const ContactPage: React.FC = () => {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F3D4E] text-white font-bold text-xs shadow-md hover:bg-[#1FA6A6] transition-all"
                     >
                       <Mail className="w-4 h-4 text-[#79B8B2]" />
-                      <span>Kirim via Aplikasi Email</span>
+                      <span>Kirim via Email</span>
+                    </a>
+
+                    <a
+                      href={generateWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-extrabold text-xs shadow-md hover:bg-[#79B8B2] transition-all"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      <span>Kirim via WhatsApp</span>
                     </a>
 
                     <button
@@ -262,7 +299,7 @@ export const ContactPage: React.FC = () => {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs hover:bg-[#F7FAFB] transition-all cursor-pointer"
                     >
                       {copied ? <Check className="w-4 h-4 text-[#18A67E]" /> : <Copy className="w-4 h-4 text-[#0D7476]" />}
-                      <span>{copied ? 'Teks Tersalin!' : 'Salin Teks Email'}</span>
+                      <span>{copied ? 'Tersalin!' : 'Salin Teks Email'}</span>
                     </button>
                   </div>
 
@@ -272,7 +309,7 @@ export const ContactPage: React.FC = () => {
                       onClick={() => setSubmitted(false)}
                       className="text-xs text-[#0D7476] font-bold hover:underline cursor-pointer"
                     >
-                      ← Isi Ulang Formulir
+                      ← Isi Ulang Pesan
                     </button>
                   </div>
                 </div>
@@ -346,13 +383,13 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-summary" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Ringkasan Kebutuhan Proyek</label>
+                    <label htmlFor="contact-summary" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Pesan / Ringkasan Pertanyaan</label>
                     <textarea
                       id="contact-summary"
                       rows={4}
                       value={formData.projectSummary}
                       onChange={(e) => setFormData({ ...formData, projectSummary: e.target.value })}
-                      placeholder="Jelaskan kebutuhan ringkas Anda (misal: pembuatan website profil usaha, landing page, atau aplikasi web kustom)..."
+                      placeholder="Jelaskan pertanyaan atau topik yang ingin Anda diskusikan..."
                       className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
                     />
                   </div>

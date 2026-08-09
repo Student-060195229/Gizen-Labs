@@ -14,6 +14,7 @@ const ProcessPage = lazy(() => import('./pages/ProcessPage').then(m => ({ defaul
 const WhyUsPage = lazy(() => import('./pages/WhyUsPage').then(m => ({ default: m.WhyUsPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then(m => ({ default: m.FaqPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const ConsultationPage = lazy(() => import('./pages/ConsultationPage').then(m => ({ default: m.ConsultationPage })));
 
 export function App() {
   return (
@@ -53,6 +54,9 @@ export function App() {
               <Route path="/why-us" element={<WhyUsPage />} />
               <Route path="/faq" element={<FaqPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/konsultasi-proyek" element={<ConsultationPage />} />
+              <Route path="/konsultasi" element={<ConsultationPage />} />
+              <Route path="/order" element={<ConsultationPage />} />
               {/* Fallback Catch-All Route */}
               <Route path="*" element={<HomePage />} />
             </Routes>

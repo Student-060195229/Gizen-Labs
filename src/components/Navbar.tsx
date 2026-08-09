@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, MessageSquare, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageSquare, ChevronDown, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 
 const MAIN_DESKTOP_LINKS = [
@@ -14,6 +14,7 @@ const DROPDOWN_LINKS = [
   { label: 'Portofolio', href: '/portfolio' },
   { label: 'Keunggulan', href: '/why-us' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Kontak Kami', href: '/contact' },
 ];
 
 const MOBILE_NAVIGATION_LINKS = [
@@ -24,6 +25,7 @@ const MOBILE_NAVIGATION_LINKS = [
   { label: 'Portofolio', href: '/portfolio' },
   { label: 'Keunggulan', href: '/why-us' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Kontak Kami', href: '/contact' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -167,7 +169,7 @@ export const Navbar: React.FC = () => {
           {/* Right Action CTA */}
           <div className="hidden md:flex items-center gap-3">
             <Link
-              to="/contact#consultation-form"
+              to="/konsultasi-proyek"
               className="inline-flex items-center justify-center min-h-[48px] gap-2 px-4 lg:px-5 py-2.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] whitespace-nowrap"
             >
               <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
@@ -211,15 +213,24 @@ export const Navbar: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-3 border-t border-[#D8E6E8] flex flex-col gap-2">
+          <div className="pt-3 border-t border-[#D8E6E8] flex flex-col gap-2.5">
             <Link
-              to="/contact#consultation-form"
+              to="/konsultasi-proyek"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#0F3D4E] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
             >
               <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-              <span>Konsultasi Proyek</span>
+              <span>Konsultasi Proyek (Form Order)</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" />
+            </Link>
+
+            <Link
+              to="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#EAF4F5] text-[#0F3D4E] border border-[#1FA6A6]/30 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+            >
+              <Phone className="w-4 h-4 text-[#0D7476]" />
+              <span>Hubungi Halaman Kontak</span>
             </Link>
           </div>
         </nav>
