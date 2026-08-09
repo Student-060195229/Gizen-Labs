@@ -42,21 +42,19 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://gizen.web.id/" />
 
-    <!-- DNS Prefetch & Preconnect for External Resources -->
+    <!-- DNS Prefetch & Preconnect for External Resources (Filtered to <= 2 Critical Preconnects) -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 
     <!-- Non-Blocking Google Fonts with display=swap -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
     </noscript>
 
     <!-- OpenGraph / Social Meta -->
@@ -211,37 +209,61 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- High Performance Initial SSR-style Shell for Instant FCP and Pre-Discovery of LCP Image -->
+      <section style="position:relative;padding-top:4rem;padding-bottom:5rem;background-color:#0B1E28;overflow:hidden;min-height:75vh">
+        <div style="position:absolute;inset:0;z-index:0">
+          <img src="https://lh3.googleusercontent.com/d/1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy" alt="Gizen Labs Hero Background" width="1920" height="1080" style="width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.85" fetchpriority="high" decoding="async" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(11,30,40,0.8), rgba(11,30,40,0.65), #0B1E28)"></div>
+        </div>
+        <div style="max-width:56rem;margin:0 auto;padding:0 1rem;position:relative;z-index:10;text-align:center;color:#ffffff">
+          <h1 style="font-size:2.25rem;font-weight:900;line-height:1.15;margin-bottom:1.5rem">
+            Pengembangan Website &amp; <br />
+            <span style="background:linear-gradient(to right, #2DD4BF, #38BDF8, #A7F3D0);-webkit-background-clip:text;color:transparent">Aplikasi Web Terstruktur</span>
+          </h1>
+          <p style="font-size:1rem;color:#f1f5f9;max-width:36rem;margin:0 auto;margin-bottom:2.5rem">
+            Kami merancang dan membangun website profil usaha, landing page, aplikasi web kustom, serta dashboard visualisasi data berdaya muat cepat, responsif, dan mudah dioperasikan.
+          </p>
+        </div>
+      </section>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       (function(){
-        if(!window.chatbase||window.chatbase("getState")!=="initialized"){
-          window.chatbase=(...arguments)=>{
-            if(!window.chatbase.q){window.chatbase.q=[]}
-            window.chatbase.q.push(arguments)
-          };
-          window.chatbase=new Proxy(window.chatbase,{
-            get(target,prop){
-              if(prop==="q"){return target.q}
-              return(...args)=>target(prop,...args)
-            }
-          })
-        }
-        const onLoad=function(){
-          if(document.getElementById("HnJnZuEoxVij1YY7Gmd5X")) return;
-          const script=document.createElement("script");
-          script.src="https://www.chatbase.co/embed.min.js";
-          script.id="HnJnZuEoxVij1YY7Gmd5X";
-          script.async=true;
+        var loaded = false;
+        var loadChatbase = function() {
+          if (loaded) return;
+          loaded = true;
+          if (document.getElementById("HnJnZuEoxVij1YY7Gmd5X")) return;
+          if(!window.chatbase || typeof window.chatbase !== 'function'){
+            window.chatbase = function(){
+              if(!window.chatbase.q){window.chatbase.q=[]}
+              window.chatbase.q.push(arguments);
+            };
+            window.chatbase = new Proxy(window.chatbase, {
+              get: function(target, prop){
+                if(prop === "q"){return target.q;}
+                return function(){ target(prop, ...arguments); };
+              }
+            });
+          }
+          var script = document.createElement("script");
+          script.src = "https://www.chatbase.co/embed.min.js";
+          script.id = "HnJnZuEoxVij1YY7Gmd5X";
+          script.async = true;
           script.setAttribute("domain", "www.chatbase.co");
           document.body.appendChild(script);
         };
-        if("requestIdleCallback" in window){
-          window.requestIdleCallback(onLoad, { timeout: 3500 });
-        }else if(document.readyState==="complete" || document.readyState==="interactive"){
-          setTimeout(onLoad, 2000);
-        }else{
-          window.addEventListener("load", function(){ setTimeout(onLoad, 2000); });
+        var userEvents = ["pointerdown", "touchstart", "scroll", "keydown"];
+        var trigger = function(){
+          loadChatbase();
+          userEvents.forEach(function(e){ window.removeEventListener(e, trigger); });
+        };
+        userEvents.forEach(function(e){ window.addEventListener(e, trigger, {passive: true}); });
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(function(){ setTimeout(loadChatbase, 5000); });
+        } else {
+          setTimeout(loadChatbase, 6000);
         }
       })();
     </script>
