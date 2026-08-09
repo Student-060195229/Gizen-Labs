@@ -40,11 +40,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    // Delay chatbase script loading until browser is idle to optimize FCP/LCP & TBT
-    const timer = setTimeout(() => {
-      ensureChatbaseLoaded();
-    }, 5000);
-    return () => clearTimeout(timer);
+    ensureChatbaseLoaded();
   }, [ensureChatbaseLoaded]);
 
   const handleToggleChat = () => {
