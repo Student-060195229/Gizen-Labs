@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, MessageSquare, ChevronDown, Phone } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageSquare, ChevronDown } from 'lucide-react';
 import { Logo } from './Logo';
 
 const MAIN_DESKTOP_LINKS = [
@@ -222,15 +222,6 @@ export const Navbar: React.FC = () => {
               <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
               <span>Konsultasi Proyek (Form Order)</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" />
-            </Link>
-
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#EAF4F5] text-[#0F3D4E] border border-[#1FA6A6]/30 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
-            >
-              <Phone className="w-4 h-4 text-[#0D7476]" />
-              <span>Hubungi Halaman Kontak</span>
             </Link>
           </div>
         </nav>

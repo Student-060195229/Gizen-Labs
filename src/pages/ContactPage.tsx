@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
 import { SEO } from '../components/SEO';
 import { 
@@ -228,14 +229,14 @@ export const ContactPage: React.FC = () => {
                   Kami telah menyediakan formulir pemesanan khusus dengan opsi pilihan estimasi anggaran, tenggat waktu, serta rincian spesifikasi sistem yang lebih detail.
                 </p>
                 
-                <a
-                  href="/konsultasi-proyek"
+                <Link
+                  to="/konsultasi-proyek"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs shadow-md transition-all hover:scale-[1.02] cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Buka Form Order & Konsultasi Proyek</span>
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
             </div>
 

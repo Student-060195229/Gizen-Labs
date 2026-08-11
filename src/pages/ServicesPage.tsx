@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
 import { SEO } from '../components/SEO';
 import { 
-  Globe, Code2, LineChart, Layout, Sparkles, Compass, 
+  Globe, Code2, LineChart, Layout, Sparkles, Search, Compass, 
   CheckCircle2, ArrowRight, MessageSquare, Zap 
 } from 'lucide-react';
 
@@ -16,6 +16,7 @@ export const ServicesPage: React.FC = () => {
       case 'LineChart': return <LineChart className="w-8 h-8 text-[#0D7476]" />;
       case 'Layout': return <Layout className="w-8 h-8 text-[#0D7476]" />;
       case 'Sparkles': return <Sparkles className="w-8 h-8 text-[#0D7476]" />;
+      case 'Search': return <Search className="w-8 h-8 text-[#0D7476]" />;
       default: return <Compass className="w-8 h-8 text-[#0D7476]" />;
     }
   };
@@ -27,9 +28,9 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
       <SEO
-        title="Layanan Jasa Pembuatan Website Terbaik & Murah — Gizen Labs"
-        description="Paket & layanan jasa pembuatan website terbaik dan murah untuk bisnis, UMKM, serta website portofolio profesional dari Gizen Labs. Cepat, terstruktur, & SEO-friendly."
-        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
+        title="Layanan Jasa Pembuatan Website & SEO Terbaik — Gizen Labs"
+        description="Paket & layanan jasa pembuatan website, aplikasi web, dan optimasi SEO (Search Engine Optimization) profesional dari Gizen Labs. Cepat, terstruktur, & SEO-friendly."
+        keywords="Jasa Website, Jasa SEO, Optimasi SEO Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
         path="/services"
         schema={{
           "@context": "https://schema.org",

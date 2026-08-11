@@ -154,6 +154,28 @@ export const SERVICES: ServiceItem[] = [
     ],
     techStack: ['Figma', 'Vector Design', 'Brand Guidelines', 'Digital Assets'],
     metrics: 'Identitas Visual Rapi'
+  },
+  {
+    id: 'seo-search-engine-optimization',
+    title: 'SEO (Search Engine Optimization)',
+    shortDescription: 'Optimasi mesin pencari untuk meningkatkan peringkat, visibilitas organik, dan lalu lintas calon pembeli berkualitas ke website Anda.',
+    fullDescription: 'Layanan optimasi mesin pencari (SEO) komprehensif yang dirancang untuk meningkatkan posisi website Anda di mesin pencari Google. Kami membantu riset kata kunci, perbaikan SEO On-Page & Teknis, optimasi kecepatan muat (Core Web Vitals), struktur schema markup, serta penyusunan strategi konten agar website Anda lebih mudah ditemukan oleh calon pelanggan potensial.',
+    icon: 'Search',
+    capabilities: [
+      'Audit SEO Teknis & On-Page Website',
+      'Riset Kata Kunci (Keyword Research) & Industri',
+      'Optimasi Meta Tag, Heading & Schema Markup',
+      'Optimasi Kecepatan Muat (Core Web Vitals)',
+      'Strategi Konten & Penulisan SEO Friendly',
+      'Laporan Performa Analytics & Peringkat Google'
+    ],
+    keyBenefits: [
+      'Meningkatkan visibilitas dan trafik calon pembeli organik secara berkelanjutan',
+      'Memperkuat kredibilitas website di halaman pertama mesin pencari Google',
+      'Efisiensi biaya pemasaran jangka panjang tanpa bergantung sepenuhnya pada iklan berbayar'
+    ],
+    techStack: ['Google Search Console', 'Google Analytics', 'SEO Technical Audit', 'Schema Markup', 'Core Web Vitals'],
+    metrics: 'Organik & Terukur'
   }
 ];
 

@@ -120,10 +120,3 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #0F3D4E;
 }
-
-/* Hide default Chatbase bubble button */
-#chatbase-bubble-button,
-iframe[id^="chatbase-bubble-button"],
-div[id^="chatbase-bubble-button"] {
-  display: none !important;
-}

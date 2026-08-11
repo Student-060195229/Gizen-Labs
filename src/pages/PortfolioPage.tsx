@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { COMPANY_DETAILS, PORTFOLIO_PROJECTS, getWhatsAppUrl } from '../data/gizenData';
 import { PortfolioProject } from '../types';
 import { SEO } from '../components/SEO';
@@ -9,6 +9,24 @@ import {
 export const PortfolioPage: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('Semua');
   const [activeProjectModal, setActiveProjectModal] = useState<PortfolioProject | null>(null);
+
+  useEffect(() => {
+    if (!activeProjectModal) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveProjectModal(null);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [activeProjectModal]);
 
   const categories = [
     'Semua',
@@ -180,8 +198,12 @@ export const PortfolioPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="portfolio-modal-title"
+          onClick={() => setActiveProjectModal(null)}
         >
-          <div className="bg-white rounded-3xl border border-[#D8E6E8] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative">
+          <div 
+            className="bg-white rounded-3xl border border-[#D8E6E8] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               onClick={() => setActiveProjectModal(null)}
               className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#F7FAFB] text-[#4F5B66] hover:bg-[#EAF4F5] hover:text-[#0F3D4E] transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"

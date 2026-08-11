@@ -5,7 +5,7 @@ import { WelcomeInteractiveHero } from '../components/WelcomeInteractiveHero';
 import { SEO } from '../components/SEO';
 import { 
   ArrowRight, MessageSquare, CheckCircle2, Globe, Code2, 
-  Database, LineChart, Layout, Sparkles, Compass, HelpCircle
+  Database, LineChart, Layout, Sparkles, Search, Compass, HelpCircle
 } from 'lucide-react';
 
 const TechStackSection = lazy(() => import('../components/TechStackSection').then(m => ({ default: m.TechStackSection })));
@@ -20,6 +20,7 @@ export const HomePage: React.FC = () => {
       case 'LineChart': return <LineChart className="w-6 h-6 text-[#1FA6A6]" />;
       case 'Layout': return <Layout className="w-6 h-6 text-[#1FA6A6]" />;
       case 'Sparkles': return <Sparkles className="w-6 h-6 text-[#1FA6A6]" />;
+      case 'Search': return <Search className="w-6 h-6 text-[#1FA6A6]" />;
       default: return <Compass className="w-6 h-6 text-[#1FA6A6]" />;
     }
   };
