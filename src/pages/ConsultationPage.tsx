@@ -141,91 +141,7 @@ export const ConsultationPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
-          {/* Left Column: Form Guidelines & Guarantee */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#0F3D4E] text-white p-8 rounded-3xl shadow-xl">
-              <span className="text-[#79B8B2] text-xs font-bold uppercase tracking-wider block mb-2">
-                Respon Cepat & Diskusi Gratis
-              </span>
-              <h2 className="text-2xl font-extrabold mb-4">
-                Proses Konsultasi Mudah
-              </h2>
-              <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6">
-                Setelah mengisi formulir order, tim kami akan meninjau spesifikasi kebutuhan Anda dan memberikan rekomendasi serta estimasi penawaran dalam waktu singkat.
-              </p>
-
-              <div className="space-y-4 pt-4 border-t border-[#1FA6A6]/30 text-xs">
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">1</div>
-                  <div>
-                    <span className="font-bold text-white block">Pengisian Formulir</span>
-                    <span className="text-[#D8E6E8]">Lengkapi rincian kebutuhan dan kontak Anda.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">2</div>
-                  <div>
-                    <span className="font-bold text-white block">Review Teknis Gratis</span>
-                    <span className="text-[#D8E6E8]">Tim teknis menganalisis alur kerja & kebutuhan sistem.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">3</div>
-                  <div>
-                    <span className="font-bold text-white block">Penawaran Transparan</span>
-                    <span className="text-[#D8E6E8]">Kami mengirimkan proposal estimasi biaya & timeline.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-[#1FA6A6]/30">
-                <a
-                  href={COMPANY_DETAILS.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02]"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  Atau Diskusi Langsung via WhatsApp
-                </a>
-              </div>
-            </div>
-
-            {/* Quick Guarantees Box */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D8E6E8] space-y-4">
-              <h3 className="font-bold text-sm text-[#0F3D4E] uppercase tracking-wider border-b border-[#D8E6E8] pb-3">
-                Jaminan Layanan Gizen Labs
-              </h3>
-
-              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <ShieldCheck className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Tanpa Biaya Tersembunyi</span>
-                  <span>Setiap spesifikasi dan biaya dijelaskan secara terbuka dalam kontrak kerja.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <Clock className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Pengerjaan Tepat Waktu</span>
-                  <span>Jadwal rilis disepakati dari awal dan dipantau secara berkala.</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <FileText className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Dokumentasi & Garansi</span>
-                  <span>Setiap hasil pengerjaan dilengkapi panduan penggunaan dan garansi pemeliharaan.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Order Form Card */}
+          {/* Main Column: Order Form Card (Placed at the top / first) */}
           <div className="lg:col-span-7">
             <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D8E6E8] shadow-sm">
               <div className="flex items-center justify-between mb-2">
@@ -244,7 +160,7 @@ export const ConsultationPage: React.FC = () => {
                 <div className="bg-[#EAF4F5] p-6 sm:p-8 rounded-2xl border border-[#1FA6A6]/30 space-y-5">
                   <div className="text-center">
                     <CheckCircle2 className="w-12 h-12 text-[#18A67E] mx-auto mb-2 animate-bounce" />
-                    <h4 className="text-xl font-bold text-[#0F3D4E]">Formulir Konsultasi Siap Siap Dikirim!</h4>
+                    <h4 className="text-xl font-bold text-[#0F3D4E]">Formulir Konsultasi Siap Dikirim!</h4>
                     <p className="text-xs text-[#4F5B66] max-w-md mx-auto mt-1">
                       Data order dan spesifikasi proyek Anda telah terformat dengan rapi.
                     </p>
@@ -461,6 +377,90 @@ export const ConsultationPage: React.FC = () => {
                   </div>
                 </form>
               )}
+            </div>
+          </div>
+
+          {/* Secondary Column: Form Guidelines & Guarantee */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#0F3D4E] text-white p-8 rounded-3xl shadow-xl">
+              <span className="text-[#79B8B2] text-xs font-bold uppercase tracking-wider block mb-2">
+                Respon Cepat & Diskusi Gratis
+              </span>
+              <h2 className="text-2xl font-extrabold mb-4">
+                Proses Konsultasi Mudah
+              </h2>
+              <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6">
+                Setelah mengisi formulir order, tim kami akan meninjau spesifikasi kebutuhan Anda dan memberikan rekomendasi serta estimasi penawaran dalam waktu singkat.
+              </p>
+
+              <div className="space-y-4 pt-4 border-t border-[#1FA6A6]/30 text-xs">
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">1</div>
+                  <div>
+                    <span className="font-bold text-white block">Pengisian Formulir</span>
+                    <span className="text-[#D8E6E8]">Lengkapi rincian kebutuhan dan kontak Anda.</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">2</div>
+                  <div>
+                    <span className="font-bold text-white block">Review Teknis Gratis</span>
+                    <span className="text-[#D8E6E8]">Tim teknis menganalisis alur kerja & kebutuhan sistem.</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">3</div>
+                  <div>
+                    <span className="font-bold text-white block">Penawaran Transparan</span>
+                    <span className="text-[#D8E6E8]">Kami mengirimkan proposal estimasi biaya & timeline.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-[#1FA6A6]/30">
+                <a
+                  href={COMPANY_DETAILS.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02]"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  Atau Diskusi Langsung via WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Quick Guarantees Box */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D8E6E8] space-y-4">
+              <h3 className="font-bold text-sm text-[#0F3D4E] uppercase tracking-wider border-b border-[#D8E6E8] pb-3">
+                Jaminan Layanan Gizen Labs
+              </h3>
+
+              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
+                <ShieldCheck className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Tanpa Biaya Tersembunyi</span>
+                  <span>Setiap spesifikasi dan biaya dijelaskan secara terbuka dalam kontrak kerja.</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
+                <Clock className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Pengerjaan Tepat Waktu</span>
+                  <span>Jadwal rilis disepakati dari awal dan dipantau secara berkala.</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
+                <FileText className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Dokumentasi & Garansi</span>
+                  <span>Setiap hasil pengerjaan dilengkapi panduan penggunaan dan garansi pemeliharaan.</span>
+                </div>
+              </div>
             </div>
           </div>
 
