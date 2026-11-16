@@ -24,7 +24,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A]">
       <SEO
-        title="Gizen Labs — AI & Business Solutions Partner | Make AI Work for Your Business"
+        title="Gizen Labs | AI & Business Solutions Partner | Make AI Work for Your Business"
         description="Gizen Labs membantu bisnis mengidentifikasi peluang AI, membangun workflow automation, mengelola digital marketing operations, dan menata sistem CRM secara praktis."
         keywords="AI Consulting Indonesia, AI Business Solutions, Workflow Automation, Digital Marketing Operations, CRM Solutions, Gizen Labs"
         path="/"
@@ -48,10 +48,10 @@ export const HomePage: React.FC = () => {
         }}
       />
 
-      {/* Section 1 — Hero */}
+      {/* Section 1: Hero */}
       <WelcomeInteractiveHero />
 
-      {/* Section 2 — Business Problems */}
+      {/* Section 2: Business Problems */}
       <section className="py-20 bg-white border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -63,7 +63,7 @@ export const HomePage: React.FC = () => {
                 Your Business Has Better Things to Do.
               </h2>
               <p className="text-sm text-[#4F5B66] leading-relaxed mb-6">
-                Banyak pemilik usaha menghabiskan terlalu banyak waktu untuk pekerjaan berulang, tindak lanjut manual, dan data yang tersebar—padahal fokus utama Anda seharusnya pada pelayanan pelanggan dan pertumbuhan bisnis.
+                Banyak pemilik usaha menghabiskan terlalu banyak waktu untuk pekerjaan berulang, tindak lanjut manual, dan data yang tersebar, padahal fokus utama Anda seharusnya pada pelayanan pelanggan dan pertumbuhan bisnis.
               </p>
               <Link
                 to="/konsultasi-proyek"
@@ -110,7 +110,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 3 — About Gizen */}
+      {/* Section 3: About Gizen */}
       <section className="py-20 bg-[#F7FAFB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -176,7 +176,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 4 — Core Solutions */}
+      {/* Section 4: Core Solutions */}
       <section className="py-20 bg-white border-y border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -258,7 +258,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 5 — How We Help (Hybrid Delivery Model) */}
+      {/* Section 5: How We Help (Hybrid Delivery Model) */}
       <section className="py-20 bg-[#F7FAFB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -284,10 +284,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 6 — Technology Ecosystem & Cost Transparency */}
+      {/* Section 6: Technology Ecosystem & Cost Transparency */}
       <TechEcosystemSection showCostPolicy={true} />
 
-      {/* Section 7 — Case Studies */}
+      {/* Section 7: Case Studies */}
       <section className="py-20 bg-white border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -369,7 +369,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 8 — Why Gizen Labs */}
+      {/* Section 8: Why Gizen Labs */}
       <section className="py-20 bg-[#F7FAFB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
@@ -415,7 +415,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 9 — Bottom CTA */}
+      {/* Section 9: Bottom CTA */}
       <ConsultationCtaBanner />
 
       <CaseStudyModal

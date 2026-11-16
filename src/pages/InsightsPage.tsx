@@ -18,7 +18,7 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Insights — AI, Automation, Digital Marketing & CRM Guides | Gizen Labs"
+        title="Insights | AI, Automation, Digital Marketing & CRM Guides | Gizen Labs"
         description="Pusat pengetahuan Gizen Labs berisi kerangka topik edukatif seputar AI for Business, AI Tools & Applications, Business Automation, Digital Marketing, CRM, dan Productivity."
         keywords="AI for Business Insights, Business Automation Guide, CRM Management, Digital Marketing Indonesia, Gizen Labs Insights"
         path="/insights"
@@ -42,7 +42,7 @@ export const InsightsPage: React.FC = () => {
                 Status Publikasi Editorial
               </h2>
               <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed">
-                Kurikulum artikel lengkap untuk enam kategori di bawah ini sedang dalam tahap penyusunan editorial agar setiap panduan benar-benar relevan dengan praktik bisnis di Indonesia. Halaman ini menampilkan kategori serta kerangka topik yang sedang disiapkan—tanpa tanggal publikasi atau artikel fiktif.
+                Kurikulum artikel lengkap untuk enam kategori di bawah ini sedang dalam tahap penyusunan editorial agar setiap panduan benar-benar relevan dengan praktik bisnis di Indonesia. Halaman ini menampilkan kategori serta kerangka topik yang sedang disiapkan, tanpa tanggal publikasi atau artikel fiktif.
               </p>
             </div>
           </div>

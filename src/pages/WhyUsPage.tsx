@@ -14,7 +14,7 @@ export const WhyUsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Why Gizen Labs — Business-First & Tool-Agnostic AI Partner"
+        title="Why Gizen Labs | Business-First & Tool-Agnostic AI Partner"
         description="Enam alasan bekerja sama dengan Gizen Labs: pendekatan business-first, implementasi praktis, pemilihan tools fleksibel (tool-agnostic), transparansi biaya, delivery terstruktur, dan opsi Managed Services."
         keywords="Why Gizen Labs, Tool-Agnostic AI Consultant, Transparent AI Implementation Pricing, Business-First AI"
         path="/why-us"

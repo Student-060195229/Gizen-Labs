@@ -16,7 +16,7 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="About Us — AI & Business Solutions Partner | Gizen Labs"
+        title="About Us | AI & Business Solutions Partner | Gizen Labs"
         description="Profil Gizen Labs: misi, pendekatan business-first, prinsip kerja, dan segmen bisnis yang kami bantu dalam mengadopsi AI, automasi, pemasaran digital, dan CRM."
         keywords="About Gizen Labs, AI Business Solutions Partner, Pendekatan Konsultasi AI, Madiun"
         path="/about"
@@ -165,7 +165,7 @@ export const AboutPage: React.FC = () => {
                     <ul className="space-y-1.5 text-[#4F5B66]">
                       {client.painPoints.map((p) => (
                         <li key={p} className="flex items-start gap-1.5">
-                          <span>—</span>
+                          <span>•</span>
                           <span>{p}</span>
                         </li>
                       ))}

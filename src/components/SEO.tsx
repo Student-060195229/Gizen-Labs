@@ -58,7 +58,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:image:secure_url', imageUrl);
     setMetaTag('property', 'og:image:width', '1200');
     setMetaTag('property', 'og:image:height', '630');
-    setMetaTag('property', 'og:image:alt', 'Gizen Labs — AI & Business Solutions Partner');
+    setMetaTag('property', 'og:image:alt', 'Gizen Labs | AI & Business Solutions Partner');
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:site_name', 'Gizen Labs');
     setMetaTag('property', 'og:locale', 'id_ID');

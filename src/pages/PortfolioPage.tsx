@@ -25,7 +25,7 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Case Studies — Arsitektur AI, Automasi, CRM & Sistem Pendukung | Gizen Labs"
+        title="Case Studies | Arsitektur AI, Automasi, CRM & Sistem Pendukung | Gizen Labs"
         description="Studi kasus dan demonstrasi solusi Gizen Labs: arsitektur AI workflow automation, CRM sales pipeline, digital marketing operations, serta fondasi sistem web pendukung."
         keywords="Case Studies AI Automation, CRM Pipeline Case Study, Digital Marketing Operations, Gizen Labs"
         path="/case-studies"
@@ -34,7 +34,7 @@ export const PortfolioPage: React.FC = () => {
       <PageHeader
         kicker="Case Studies & Demonstrations"
         title="Rancangan Solusi, Demonstrasi Sistem & Implementasi Pendukung."
-        description="Setiap studi kasus disusun dengan 7 komponen transparan—mulai dari Project Overview hingga Results—serta diberi label jujur untuk membedakan Concept Project, Product Demonstration, dan Supporting Digital Implementation."
+        description="Setiap studi kasus disusun dengan 7 komponen transparan (mulai dari Project Overview hingga Results) serta diberi label jujur untuk membedakan Concept Project, Product Demonstration, dan Supporting Digital Implementation."
       />
 
       {/* Transparency Notice */}

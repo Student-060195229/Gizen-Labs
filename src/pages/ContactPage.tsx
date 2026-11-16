@@ -97,7 +97,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Contact — Hubungi Gizen Labs | AI & Business Solutions Partner"
+        title="Contact | Hubungi Gizen Labs | AI & Business Solutions Partner"
         description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar AI consulting, workflow automation, digital marketing operations, dan solusi CRM melalui WhatsApp atau email."
         keywords="Kontak Gizen Labs, WhatsApp AI Consultant, Email Gizen Labs, Konsultasi AI Madiun Indonesia"
         path="/contact"
@@ -125,7 +125,7 @@ export const ContactPage: React.FC = () => {
       <PageHeader
         kicker="Contact · Direct Communication"
         title="Terhubung Langsung dengan Tim Gizen Labs."
-        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email—atau gunakan formulir Book a Consultation untuk penilaian kebutuhan awal yang lebih terstruktur."
+        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Book a Consultation untuk penilaian kebutuhan awal yang lebih terstruktur."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

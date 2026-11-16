@@ -23,7 +23,7 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Solutions — AI Consulting, Automation, Digital Marketing & CRM | Gizen Labs"
+        title="Solutions | AI Consulting, Automation, Digital Marketing & CRM | Gizen Labs"
         description="Empat solusi inti Gizen Labs: AI Consulting & Business Strategy, AI Automation & Integration, Digital Marketing & Growth Operations, serta CRM & Customer Relationship Solutions."
         keywords="AI Consulting, AI Automation & Integration, Digital Marketing Operations, CRM Solutions, Hybrid Delivery Model, Gizen Labs"
         path="/solutions"
@@ -32,7 +32,7 @@ export const ServicesPage: React.FC = () => {
       <PageHeader
         kicker="Solutions · AI & Business Operations"
         title="Empat Pilar Solusi untuk Menggerakkan Operasional & Pertumbuhan Bisnis."
-        description="Setiap layanan dirancang berangkat dari masalah bisnis aktual—lengkap dengan cakupan pekerjaan, deliverables nyata, dan pemisahan transparan antara biaya jasa Gizen Labs dan biaya platform pihak ketiga."
+        description="Setiap layanan dirancang berangkat dari masalah bisnis aktual, lengkap dengan cakupan pekerjaan, deliverables nyata, dan pemisahan transparan antara biaya jasa Gizen Labs dan biaya platform pihak ketiga."
       />
 
       {/* Interactive Filter Bar */}
@@ -71,7 +71,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Core Solutions — Hierarchical Editorial Alternating Layout */}
+      {/* Core Solutions: Hierarchical Editorial Alternating Layout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 mb-20">
         {visibleServices.map((service, index) => {
           const isHighlightBand = index % 2 === 0;
@@ -137,7 +137,7 @@ export const ServicesPage: React.FC = () => {
                           className="flex items-start gap-2.5 text-sm text-[#4F5B66]"
                         >
                           <span className="font-mono text-xs font-bold text-[#0D7476] mt-0.5">
-                            —
+                            •
                           </span>
                           <span>{prob}</span>
                         </li>

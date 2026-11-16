@@ -9,7 +9,7 @@ export const FaqPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="FAQ — Pertanyaan Seputar AI Consulting, Automation, CRM & Biaya | Gizen Labs"
+        title="FAQ | Pertanyaan Seputar AI Consulting, Automation, CRM & Biaya | Gizen Labs"
         description="Jawaban lengkap mengenai layanan AI consulting, implementasi automasi, pengelolaan pemasaran digital, setup CRM, pemisahan biaya tools pihak ketiga, kepemilikan data, dan kerja sama remote di Gizen Labs."
         keywords="FAQ Gizen Labs, Biaya AI Consulting, Kepemilikan Sistem dan Data, Remote AI Consultant Indonesia, Tools AI Bisnis"
         path="/faq"

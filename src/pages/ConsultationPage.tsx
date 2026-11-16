@@ -121,7 +121,7 @@ export const ConsultationPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Book a Consultation — AI Consulting, Automation, Marketing & CRM | Gizen Labs"
+        title="Book a Consultation | AI Consulting, Automation, Marketing & CRM | Gizen Labs"
         description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan tantangan bisnis, tools yang digunakan, dan rekomendasi solusi AI, automasi, pemasaran digital, atau CRM yang tepat."
         keywords="Book a Consultation, Konsultasi AI Bisnis, AI Readiness Assessment, Gizen Labs"
         path="/konsultasi-proyek"
@@ -130,7 +130,7 @@ export const ConsultationPage: React.FC = () => {
       <PageHeader
         kicker="Book a Consultation · Initial Assessment"
         title="Mari Memahami Kebutuhan Bisnis Anda Sebelum Menentukan Solusi."
-        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, dan tujuan bisnis Anda—agar rekomendasi AI, automasi, pemasaran digital, atau CRM benar-benar tepat guna."
+        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, dan tujuan bisnis Anda agar rekomendasi AI, automasi, pemasaran digital, atau CRM benar-benar tepat guna."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -553,7 +553,7 @@ export const ConsultationPage: React.FC = () => {
                   Bagaimana Sesi Konsultasi Berlangsung?
                 </h3>
                 <p className="text-xs text-[#D8E6E8] leading-relaxed">
-                  Konsultasi awal difokuskan pada pemetaan masalah operasional bisnis Anda—bukan penjualan paksa software tertentu.
+                  Konsultasi awal difokuskan pada pemetaan masalah operasional bisnis Anda, bukan penjualan paksa software tertentu.
                 </p>
               </div>
 

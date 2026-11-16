@@ -11,7 +11,7 @@ export const ProcessPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="How We Work — 7-Stage Consulting & Implementation Process | Gizen Labs"
+        title="How We Work | 7-Stage Consulting & Implementation Process | Gizen Labs"
         description="Pelajari alur kerja terstruktur Gizen Labs dari Discovery, Business Assessment, Solution Design, Proposal, Implementation, Training & Handover hingga Monitoring & Optimization."
         keywords="How We Work Gizen Labs, AI Consulting Process, Workflow Automation Implementation, Managed Services"
         path="/how-we-work"
@@ -20,7 +20,7 @@ export const ProcessPage: React.FC = () => {
       <PageHeader
         kicker="How We Work · Delivery & Process"
         title="Proses Kerja Terstruktur dari Pemetaan Masalah Hingga Optimasi."
-        description="Setiap proyek—baik konsultasi satu kali, implementasi sistem, maupun Managed Services—mengikuti 7 tahapan kerja yang jelas agar ruang lingkup, biaya, dan hasilnya dapat dipertanggungjawabkan."
+        description="Setiap proyek (baik konsultasi satu kali, implementasi sistem, maupun Managed Services) mengikuti 7 tahapan kerja yang jelas agar ruang lingkup, biaya, dan hasilnya dapat dipertanggungjawabkan."
       />
 
       {/* 7-Stage Process */}

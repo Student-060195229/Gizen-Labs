@@ -177,7 +177,7 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     shortDescription:
       'Membantu bisnis mengurangi pekerjaan manual dan meningkatkan efisiensi melalui automasi alur kerja serta integrasi antar aplikasi berbasis AI.',
     fullDescription:
-      'Kami merancang dan menghubungkan berbagai aplikasi yang sudah digunakan bisnis Anda—mulai dari email, formulir, spreadsheet, dokumen, hingga sistem internal—dengan dukungan AI untuk pemrosesan data, pelaporan otomatis, dan komunikasi pelanggan yang lebih responsif.',
+      'Kami merancang dan menghubungkan berbagai aplikasi yang sudah digunakan bisnis Anda (mulai dari email, formulir, spreadsheet, dokumen, hingga sistem internal) dengan dukungan AI untuk pemrosesan data, pelaporan otomatis, dan komunikasi pelanggan yang lebih responsif.',
     customerProblems: [
       'Terlalu banyak pekerjaan input data berulang antar file dan aplikasi',
       'Pembuatan laporan operasional dan rekap dokumen memakan waktu lama',
@@ -641,7 +641,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     statusLabel: 'Supporting Digital Implementation',
     isAiProject: false,
     category: 'Web & System Foundation',
-    clientContext: 'Pengalaman Implementasi Pendukung — Sistem Web & Pelaporan Internal',
+    clientContext: 'Pengalaman Implementasi Pendukung: Sistem Web & Pelaporan Internal',
     overview:
       'Pengembangan aplikasi portal web kustom dan dashboard analitik interaktif (dibangun tanpa klaim fitur AI) sebagai fondasi pencatatan operasional dan penyajian data internal yang terpusat.',
     businessChallenge:
@@ -712,7 +712,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     stage: 'Implementation',
     title: 'Konfigurasi, Integrasi & Pengujian',
     description:
-      'Membangun dan mengonfigurasi sistem—mulai dari automasi workflow, setup CRM, hingga persiapan kampanye digital—diikuti pengujian menyeluruh.',
+      'Membangun dan mengonfigurasi sistem (mulai dari automasi workflow, setup CRM, hingga persiapan kampanye digital) yang diikuti pengujian menyeluruh.',
     deliverables: ['Sistem Terkonfigurasi', 'Hasil Uji Validasi & Dokumentasi'],
     icon: 'Workflow',
   },
@@ -797,7 +797,7 @@ export const ABOUT_PROFILE = {
   introduction:
     'Gizen Labs adalah mitra solusi AI dan teknologi bisnis (AI & Business Solutions Partner) yang berfokus membantu pemilik bisnis menyederhanakan pekerjaan, menghubungkan sistem kerja, dan membangun operasional digital yang lebih teratur.',
   mission:
-    'Menjembatani kesenjangan antara pesatnya perkembangan teknologi AI dengan realitas kebutuhan operasional bisnis—melalui konsultasi yang jujur, implementasi yang praktis, dan pendampingan yang dapat diandalkan.',
+    'Menjembatani kesenjangan antara pesatnya perkembangan teknologi AI dengan realitas kebutuhan operasional bisnis melalui konsultasi yang jujur, implementasi yang praktis, dan pendampingan yang dapat diandalkan.',
   approach:
     'Kami memandang teknologi sebagai alat bantu kerja, bukan tujuan akhir. Sebelum merekomendasikan tools atau membangun automasi, kami memetakan alur kerja aktual bisnis Anda untuk memastikan solusi yang dipilih benar-benar mengurangi beban manual dan mudah dijalankan tim.',
   beliefs: [

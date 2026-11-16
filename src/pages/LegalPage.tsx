@@ -17,8 +17,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
       <SEO
         title={
           isPrivacy
-            ? 'Privacy Policy — Kebijakan Privasi & Keamanan Data | Gizen Labs'
-            : 'Terms & Conditions — Ketentuan Layanan & Pemisahan Biaya | Gizen Labs'
+            ? 'Privacy Policy | Kebijakan Privasi & Keamanan Data | Gizen Labs'
+            : 'Terms & Conditions | Ketentuan Layanan & Pemisahan Biaya | Gizen Labs'
         }
         description={
           isPrivacy
