@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-heading: "Manrope", "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Sans", monospace;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Sans", ui-monospace, monospace;
 
   --color-primary: #0F3D4E;
+  --color-navy-deep: #0B1E28;
   --color-secondary: #1FA6A6;
+  --color-teal-deep: #0D7476;
   --color-accent: #79B8B2;
   --color-bg-light: #F7FAFB;
-  --color-bg-section: #EAF4F5;
+  --color-bg-section: #EFF5F6;
   --color-text-primary: #17202A;
   --color-text-secondary: #4F5B66;
   --color-border-custom: #D8E6E8;
@@ -24,89 +26,52 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Glassmorphism & High-Precision Cards */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid #D8E6E8;
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
 }
 
-.glass-panel-dark {
-  background: rgba(15, 61, 78, 0.96);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(121, 184, 178, 0.25);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Background Patterns & Glows */
-.bg-grid-pattern {
-  background-image: radial-gradient(#1FA6A6 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
+.text-balance {
+  text-wrap: balance;
 }
 
-.bg-mesh-light {
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(31, 166, 166, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(121, 184, 178, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(234, 244, 245, 0.6) 0%, transparent 80%);
+/* Subtle architectural grid overlay */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 61, 78, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 78, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.bg-mesh-dark {
-  background: 
-    radial-gradient(circle at 20% 0%, rgba(31, 166, 166, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 80% 100%, rgba(15, 61, 78, 0.8) 0%, transparent 60%),
-    #0A2B38;
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(121, 184, 178, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(121, 184, 178, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
-/* Linear & Stripe Style Gradient Text */
-.text-gradient {
-  background: linear-gradient(135deg, #0F3D4E 0%, #1FA6A6 65%, #79B8B2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Smooth focus rings */
+:focus-visible {
+  outline: 2px solid #0D7476;
+  outline-offset: 2px;
 }
 
-.text-gradient-light {
-  background: linear-gradient(135deg, #FFFFFF 0%, #EAF4F5 50%, #79B8B2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Keyframe Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(0.5deg); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.04); }
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Custom Scrollbar */
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -114,7 +79,7 @@ html {
   background: #F7FAFB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #79B8B2;
+  background: #9CC8C3;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

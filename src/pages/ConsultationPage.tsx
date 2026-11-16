@@ -1,378 +1,540 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
+import { useSearchParams, Link } from 'react-router-dom';
+import {
+  BUSINESS_TYPE_OPTIONS,
+  COMPANY_DETAILS,
+  INTERESTED_SOLUTION_OPTIONS,
+} from '../data/gizenData';
+import {
+  ConsultationFormInput,
+  buildConsultationEmailUrl,
+  buildConsultationWhatsAppUrl,
+  formatConsultationSummary,
+  validateConsultationForm,
+} from '../utils/consultation';
+import { PageHeader } from '../components/PageHeader';
 import { SEO } from '../components/SEO';
-import { 
-  MessageSquare, Send, CheckCircle2, ArrowRight, Mail, Copy, Check, 
-  FileText, ShieldCheck, Clock, HelpCircle, Sparkles, Phone
+import {
+  MessageSquare,
+  CheckCircle2,
+  Mail,
+  Copy,
+  Check,
+  ShieldCheck,
+  Clock,
+  FileText,
+  AlertCircle,
+  ArrowUpRight,
 } from 'lucide-react';
+
+const SOLUTION_ALIAS_MAP: Record<string, (typeof INTERESTED_SOLUTION_OPTIONS)[number]> = {
+  'ai consulting & business strategy': 'AI Consulting',
+  'ai-consulting-business-strategy': 'AI Consulting',
+  'ai consulting': 'AI Consulting',
+  'ai automation & integration': 'AI Automation',
+  'ai-automation-integration': 'AI Automation',
+  'ai automation': 'AI Automation',
+  'digital marketing & growth operations': 'Digital Marketing',
+  'digital-marketing-growth-operations': 'Digital Marketing',
+  'digital marketing': 'Digital Marketing',
+  'advertising management': 'Advertising Management',
+  'crm & customer relationship solutions': 'CRM Solutions',
+  'crm-customer-relationship-solutions': 'CRM Solutions',
+  'crm solutions': 'CRM Solutions',
+  'multiple solutions': 'Multiple Solutions',
+  'not sure yet': 'Not Sure Yet',
+};
+
+const BUDGET_OPTIONS = [
+  'Menyesuaikan Hasil Assessment',
+  'Di bawah Rp 5 Juta (Consulting / Setup Dasar)',
+  'Rp 5 Juta – Rp 15 Juta (Implementasi Terintegrasi)',
+  'Di atas Rp 15 Juta (Implementasi Multi-Sistem)',
+  'Skema Bulanan (Managed Services)',
+] as const;
+
+const TIMELINE_OPTIONS = [
+  'Fleksibel',
+  'Segera (1–2 Minggu)',
+  'Terjadwal (2–4 Minggu)',
+  'Bertahap (1–3 Bulan)',
+] as const;
 
 export const ConsultationPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get('service') || SERVICES[0].title;
 
-  const [formData, setFormData] = useState({
-    name: '',
+  const resolveSolutionParam = (param: string | null): string => {
+    if (!param) return INTERESTED_SOLUTION_OPTIONS[0];
+    const normalized = param.trim().toLowerCase();
+    return SOLUTION_ALIAS_MAP[normalized] || INTERESTED_SOLUTION_OPTIONS[0];
+  };
+
+  const [formData, setFormData] = useState<ConsultationFormInput>({
+    fullName: '',
+    businessName: '',
+    businessType: BUSINESS_TYPE_OPTIONS[0],
     email: '',
-    phone: '',
-    organization: '',
-    clientType: 'UMKM & Usaha Lokal',
-    serviceInterest: initialService,
-    budget: 'Menyesuaikan Kebutuhan',
-    timeline: 'Standard (2-4 Minggu)',
-    projectSummary: ''
+    whatsapp: '',
+    mainChallenge: '',
+    interestedSolution: resolveSolutionParam(
+      searchParams.get('solution') || searchParams.get('service')
+    ),
+    currentTools: '',
+    estimatedBudget: BUDGET_OPTIONS[0],
+    expectedTimeline: TIMELINE_OPTIONS[0],
+    additionalInfo: '',
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const serviceParam = searchParams.get('service');
-    if (serviceParam) {
-      const matched = SERVICES.find(s => s.title.toLowerCase() === serviceParam.toLowerCase() || s.id === serviceParam);
-      if (matched) {
-        setFormData(prev => ({ ...prev, serviceInterest: matched.title }));
-      }
+    const param = searchParams.get('solution') || searchParams.get('service');
+    if (param) {
+      setFormData((prev) => ({
+        ...prev,
+        interestedSolution: resolveSolutionParam(param),
+      }));
     }
   }, [searchParams]);
 
-  const generateOrderSummaryText = () => {
-    let body = `Yth. Tim Gizen Labs,\n\nSaya mengajukan order / konsultasi kebutuhan proyek perangkat lunak:\n\n`;
-    body += `--- DATA PEMESAN ---\n`;
-    body += `• Nama Lengkap: ${formData.name || '-'}\n`;
-    body += `• Email Kontak: ${formData.email || '-'}\n`;
-    body += `• No. WhatsApp / Telp: ${formData.phone || '-'}\n`;
-    body += `• Usaha / Instansi: ${formData.organization || '-'}\n`;
-    body += `• Kategori Klien: ${formData.clientType}\n\n`;
-    body += `--- SPESIFIKASI PROYEK ---\n`;
-    body += `• Layanan Dibutuhkan: ${formData.serviceInterest}\n`;
-    body += `• Perkiraan Anggaran: ${formData.budget}\n`;
-    body += `• Target Tenggat Waktu: ${formData.timeline}\n\n`;
-    body += `--- RINCIAN KEBUTUHAN / INSTRUKSI PROYEK ---\n`;
-    body += `${formData.projectSummary || '(Tidak ada rincian tambahan)'}\n\n`;
-    body += `Terima kasih,\n${formData.name || 'Calon Klien'}`;
-    return body;
-  };
-
-  const generateEmailUrl = () => {
-    const subject = `[Order Proyek] ${formData.serviceInterest} - ${formData.name || 'Klien Baru'}`;
-    const body = generateOrderSummaryText();
-    return `mailto:${COMPANY_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const generateWhatsAppUrl = () => {
-    let msg = `Assalamualaikum Gizen Labs,\n\nSaya ${formData.name || 'Calon Klien'}`;
-    if (formData.organization) {
-      msg += ` dari ${formData.organization}`;
-    }
-    msg += `.\n\nSaya bermaksud mengajukan order / konsultasi proyek:`;
-    msg += `\n• Layanan: ${formData.serviceInterest}`;
-    msg += `\n• Kategori: ${formData.clientType}`;
-    if (formData.phone) {
-      msg += `\n• No. Telp/WA: ${formData.phone}`;
-    }
-    if (formData.email) {
-      msg += `\n• Email: ${formData.email}`;
-    }
-    msg += `\n• Est. Anggaran: ${formData.budget}`;
-    msg += `\n• Target Waktu: ${formData.timeline}`;
-    if (formData.projectSummary) {
-      msg += `\n\nRincian Kebutuhan:\n${formData.projectSummary}`;
-    }
-    return getWhatsAppUrl(msg);
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const result = validateConsultationForm(formData);
+    if (!result.valid) {
+      setErrors(result.errors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
-    window.location.href = generateEmailUrl();
   };
 
-  const handleCopyText = () => {
-    navigator.clipboard.writeText(generateOrderSummaryText());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopySummary = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(formatConsultationSummary(formData));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Formulir Konsultasi Proyek & Order Website — Gizen Labs"
-        description="Isi formulir order & konsultasi proyek website, aplikasi web, atau dashboard untuk mendapatkan penawaran cepat dari tim Gizen Labs."
-        keywords="Order Website, Konsultasi Proyek Website, Pembuatan Website Bisnis, Form Order Website, Gizen Labs"
+        title="Book a Consultation — AI Consulting, Automation, Marketing & CRM | Gizen Labs"
+        description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan tantangan bisnis, tools yang digunakan, dan rekomendasi solusi AI, automasi, pemasaran digital, atau CRM yang tepat."
+        keywords="Book a Consultation, Konsultasi AI Bisnis, AI Readiness Assessment, Gizen Labs"
         path="/konsultasi-proyek"
       />
 
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="bg-[#0B1E28] text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl border border-[#1FA6A6]/20">
-          <picture>
-            <source type="image/webp" srcSet="/hero-bg.webp" />
-            <img 
-              src="/hero-bg.jpg" 
-              alt="" 
-              width={1400}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/95 via-[#0B1E28]/85 to-[#0F3D4E]/90" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#1FA6A6]/20 rounded-full blur-3xl pointer-events-none" />
+      <PageHeader
+        kicker="Book a Consultation · Initial Assessment"
+        title="Mari Memahami Kebutuhan Bisnis Anda Sebelum Menentukan Solusi."
+        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, dan tujuan bisnis Anda—agar rekomendasi AI, automasi, pemasaran digital, atau CRM benar-benar tepat guna."
+      />
 
-          <div className="max-w-3xl mx-auto text-center relative z-10">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1FA6A6]/20 border border-[#1FA6A6]/40 text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Formulir Order & Konsultasi Proyek</span>
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 font-heading">
-              Mulai Konsultasi & Pemesanan Software
-            </h1>
-            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed max-w-2xl mx-auto">
-              Sampaikan ide, kebutuhan website, atau aplikasi web Anda. Tim Gizen Labs siap membantu merancang solusi tepat guna dengan estimasi biaya transparan.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Form Content */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          {/* Main Column: Order Form Card (Placed at the top / first) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Primary Column: 11-Field Consultation Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D8E6E8] shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F3D4E]">
-                  Formulir Pemesanan & Konsultasi
-                </h3>
-                <span className="text-[11px] font-mono font-bold bg-[#EAF4F5] text-[#0D7476] px-2.5 py-1 rounded-full border border-[#1FA6A6]/30">
-                  Gratis & Cepat
+            <div className="bg-white p-7 sm:p-10 rounded-2xl border border-[#D8E6E8]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#D8E6E8]">
+                <div>
+                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F3D4E]">
+                    Formulir Book a Consultation
+                  </h2>
+                  <p className="text-xs text-[#4F5B66] mt-1">
+                    Lengkapi data di bawah ini untuk menyiapkan ringkasan konsultasi terstruktur bagi tim Gizen Labs.
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-semibold text-[#0D7476]">
+                  11 Field Terstruktur
                 </span>
               </div>
-              <p className="text-xs text-[#4F5B66] mb-8">
-                Isi rincian di bawah ini. Anda dapat mengirimkan formulir via Email atau langsung terhubung ke WhatsApp kami.
-              </p>
 
               {submitted ? (
-                <div className="bg-[#EAF4F5] p-6 sm:p-8 rounded-2xl border border-[#1FA6A6]/30 space-y-5">
-                  <div className="text-center">
-                    <CheckCircle2 className="w-12 h-12 text-[#18A67E] mx-auto mb-2 animate-bounce" />
-                    <h4 className="text-xl font-bold text-[#0F3D4E]">Formulir Konsultasi Siap Dikirim!</h4>
-                    <p className="text-xs text-[#4F5B66] max-w-md mx-auto mt-1">
-                      Data order dan spesifikasi proyek Anda telah terformat dengan rapi.
-                    </p>
-                  </div>
-
-                  {/* Summary Preview */}
-                  <div className="bg-white p-5 rounded-xl border border-[#D8E6E8] text-xs space-y-2 text-left font-mono">
-                    <div className="text-[#0F3D4E] font-bold border-b border-[#D8E6E8] pb-1 font-sans flex items-center justify-between">
-                      <span>Ringkasan Order Proyek:</span>
-                      <span className="text-[10px] text-[#0D7476]">{new Date().toLocaleDateString('id-ID')}</span>
-                    </div>
-                    <p><span className="text-[#0D7476] font-bold">Pengirim:</span> {formData.name || '-'} {formData.email ? `(${formData.email})` : ''}</p>
-                    <p><span className="text-[#0D7476] font-bold">No. WA/Telp:</span> {formData.phone || '-'}</p>
-                    <p><span className="text-[#0D7476] font-bold">Usaha/Instansi:</span> {formData.organization || '-'}</p>
-                    <p><span className="text-[#0D7476] font-bold">Kategori:</span> {formData.clientType}</p>
-                    <p><span className="text-[#0D7476] font-bold">Layanan:</span> {formData.serviceInterest}</p>
-                    <p><span className="text-[#0D7476] font-bold">Anggaran:</span> {formData.budget}</p>
-                    <p><span className="text-[#0D7476] font-bold">Tenggat Waktu:</span> {formData.timeline}</p>
-                    <div className="pt-1">
-                      <span className="text-[#0D7476] font-bold block">Spesifikasi Kebutuhan:</span>
-                      <p className="whitespace-pre-line text-[#4F5B66] mt-0.5">{formData.projectSummary || '(Tidak ada rincian tambahan)'}</p>
+                <div className="bg-[#EFF5F6] p-6 sm:p-8 rounded-xl border border-[#1FA6A6]/30 space-y-5">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-[#18A67E] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-heading text-xl font-bold text-[#0F3D4E]">
+                        Ringkasan Konsultasi Siap Dikirim
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#4F5B66] mt-1 leading-relaxed">
+                        Brief konsultasi di bawah ini diformat secara lokal pada peramban Anda. Silakan kirimkan langsung via WhatsApp atau aplikasi Email untuk menjadwalkan sesi diskusi bersama tim kami.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <div className="bg-white p-5 rounded-xl border border-[#D8E6E8] text-xs font-mono whitespace-pre-line text-[#17202A]">
+                    {formatConsultationSummary(formData)}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
                     <a
-                      href={generateWhatsAppUrl()}
+                      href={buildConsultationWhatsAppUrl(formData)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-extrabold text-xs shadow-md hover:bg-[#79B8B2] transition-all"
+                      className="min-h-[46px] px-5 py-3 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors"
                     >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Kirim via Chat WhatsApp</span>
+                      <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
+                      <span>Kirim via WhatsApp</span>
                     </a>
 
                     <a
-                      href={generateEmailUrl()}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F3D4E] text-white font-bold text-xs shadow-md hover:bg-[#1FA6A6] transition-all"
+                      href={buildConsultationEmailUrl(formData)}
+                      className="min-h-[46px] px-5 py-3 rounded-lg border border-[#0F3D4E] text-[#0F3D4E] hover:bg-[#0F3D4E] hover:text-white font-bold text-xs inline-flex items-center gap-2 transition-colors"
                     >
-                      <Mail className="w-4 h-4 text-[#79B8B2]" />
+                      <Mail className="w-4 h-4" />
                       <span>Kirim via Email</span>
                     </a>
 
                     <button
                       type="button"
-                      onClick={handleCopyText}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs hover:bg-[#F7FAFB] transition-all cursor-pointer"
+                      onClick={handleCopySummary}
+                      className="min-h-[46px] px-4 py-3 rounded-lg bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs inline-flex items-center gap-2 hover:border-[#0D7476] transition-colors cursor-pointer"
                     >
-                      {copied ? <Check className="w-4 h-4 text-[#18A67E]" /> : <Copy className="w-4 h-4 text-[#0D7476]" />}
-                      <span>{copied ? 'Tersalin!' : 'Salin Ringkasan'}</span>
+                      {copied ? (
+                        <Check className="w-4 h-4 text-[#18A67E]" />
+                      ) : (
+                        <Copy className="w-4 h-4 text-[#0D7476]" />
+                      )}
+                      <span>{copied ? 'Ringkasan Tersalin' : 'Salin Ringkasan'}</span>
                     </button>
                   </div>
 
-                  <div className="text-center pt-2">
+                  <div>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="text-xs text-[#0D7476] font-bold hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#0D7476] hover:underline cursor-pointer"
                     >
-                      ← Edit / Isi Ulang Formulir
+                      ← Kembali Edit Formulir
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Row 1: Full Name & Business Name */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="order-name" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Lengkap *</label>
-                      <input
-                        id="order-name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Contoh: Budi Santoso"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="order-email" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Email Anda *</label>
-                      <input
-                        id="order-email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="nama@email.com"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="order-phone" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">No. WhatsApp / Telepon *</label>
-                      <input
-                        id="order-phone"
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="08123456789"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="order-org" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
-                      <input
-                        id="order-org"
-                        type="text"
-                        value={formData.organization}
-                        onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                        placeholder="Contoh: Toko Berkah / PT Nusa Digital"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="order-client-type" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Kategori Pemesan</label>
-                      <select
-                        id="order-client-type"
-                        value={formData.clientType}
-                        onChange={(e) => setFormData({ ...formData, clientType: e.target.value })}
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      <label
+                        htmlFor="consult-full-name"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        <option value="UMKM & Usaha Lokal">UMKM & Usaha Lokal</option>
-                        <option value="Perusahaan / Perusahaan Menengah">Perusahaan / Korporasi</option>
-                        <option value="Instansi Pendidikan / Pemerintah">Instansi Pendidikan / Pemerintah</option>
-                        <option value="Personal / Freelance / Portofolio">Personal / Portofolio Individu</option>
-                        <option value="Lainnya">Lainnya</option>
+                        1. Full Name *
+                      </label>
+                      <input
+                        id="consult-full-name"
+                        type="text"
+                        value={formData.fullName}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errors.fullName) setErrors({ ...errors, fullName: '' });
+                        }}
+                        placeholder="Nama lengkap Anda"
+                        aria-invalid={Boolean(errors.fullName)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.fullName}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="consult-business-name"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        2. Business Name *
+                      </label>
+                      <input
+                        id="consult-business-name"
+                        type="text"
+                        value={formData.businessName}
+                        onChange={(e) => {
+                          setFormData({
+                            ...formData,
+                            businessName: e.target.value,
+                          });
+                          if (errors.businessName)
+                            setErrors({ ...errors, businessName: '' });
+                        }}
+                        placeholder="Nama usaha / perusahaan / organisasi"
+                        aria-invalid={Boolean(errors.businessName)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      />
+                      {errors.businessName && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.businessName}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Business Type & Interested Solution */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="consult-business-type"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        3. Business Type
+                      </label>
+                      <select
+                        id="consult-business-type"
+                        value={formData.businessType}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            businessType: e.target.value,
+                          })
+                        }
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      >
+                        {BUSINESS_TYPE_OPTIONS.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
                     <div>
-                      <label htmlFor="order-service" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Layanan Utama *</label>
-                      <select
-                        id="order-service"
-                        value={formData.serviceInterest}
-                        onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      <label
+                        htmlFor="consult-solution"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        {SERVICES.map((s) => (
-                          <option key={s.id} value={s.title}>{s.title}</option>
+                        7. Interested Solution *
+                      </label>
+                      <select
+                        id="consult-solution"
+                        value={formData.interestedSolution}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            interestedSolution: e.target.value,
+                          })
+                        }
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      >
+                        {INTERESTED_SOLUTION_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
                         ))}
                       </select>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {/* Row 3: Email Address & WhatsApp Number */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="order-budget" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Estimasi Anggaran (Budget)</label>
-                      <select
-                        id="order-budget"
-                        value={formData.budget}
-                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      <label
+                        htmlFor="consult-email"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        <option value="Menyesuaikan Kebutuhan">Menyesuaikan Kebutuhan</option>
-                        <option value="Rp 500rb - Rp 1.5 Juta (Website Hemat)">Rp 500rb – Rp 1.5 Juta (Paket Hemat)</option>
-                        <option value="Rp 1.5 Juta - Rp 3.5 Juta (Website Bisnis)">Rp 1.5 Juta – Rp 3.5 Juta (Profil Bisnis)</option>
-                        <option value="Rp 3.5 Juta - Rp 7.5 Juta (Aplikasi Web / Dashboard)">Rp 3.5 Juta – Rp 7.5 Juta (Aplikasi Web)</option>
-                        <option value="Di atas Rp 7.5 Juta (Sistem Enterprise)">Di atas Rp 7.5 Juta (Kustom Enterprise)</option>
-                      </select>
+                        4. Email Address *
+                      </label>
+                      <input
+                        id="consult-email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: '' });
+                        }}
+                        placeholder="anda@perusahaan.com"
+                        aria-invalid={Boolean(errors.email)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.email}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label htmlFor="order-timeline" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Target Tenggat Waktu</label>
-                      <select
-                        id="order-timeline"
-                        value={formData.timeline}
-                        onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      <label
+                        htmlFor="consult-whatsapp"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        <option value="Standard (2-4 Minggu)">Standard (2–4 Minggu)</option>
-                        <option value="Cepat / Kilat (< 1-2 Minggu)">Cepat / Express (&lt; 1–2 Minggu)</option>
-                        <option value="Jangka Panjang (> 1 Bulan)">Jangka Panjang (&gt; 1 Bulan)</option>
-                        <option value="Fleksibel">Fleksibel</option>
-                      </select>
+                        5. WhatsApp Number *
+                      </label>
+                      <input
+                        id="consult-whatsapp"
+                        type="tel"
+                        value={formData.whatsapp}
+                        onChange={(e) => {
+                          setFormData({ ...formData, whatsapp: e.target.value });
+                          if (errors.whatsapp) setErrors({ ...errors, whatsapp: '' });
+                        }}
+                        placeholder="081234567890"
+                        aria-invalid={Boolean(errors.whatsapp)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      />
+                      {errors.whatsapp && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.whatsapp}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
 
+                  {/* Row 4: Main Business Challenge */}
                   <div>
-                    <label htmlFor="order-summary" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Rincian Kebutuhan & Fitur Proyek</label>
+                    <label
+                      htmlFor="consult-challenge"
+                      className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                    >
+                      6. Main Business Challenge *
+                    </label>
                     <textarea
-                      id="order-summary"
-                      rows={5}
-                      value={formData.projectSummary}
-                      onChange={(e) => setFormData({ ...formData, projectSummary: e.target.value })}
-                      placeholder="Jelaskan gambaran proyek Anda. Contoh: Pembuatan website profil bisnis toko baju dengan halaman katalog produk, tombol WhatsApp, dan desain responsif HP..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      id="consult-challenge"
+                      rows={4}
+                      value={formData.mainChallenge}
+                      onChange={(e) => {
+                        setFormData({
+                          ...formData,
+                          mainChallenge: e.target.value,
+                        });
+                        if (errors.mainChallenge)
+                          setErrors({ ...errors, mainChallenge: '' });
+                      }}
+                      placeholder="Contoh: Tim kami menghabiskan 2 jam per hari menyalin data pesanan dari WhatsApp ke spreadsheet dan sering lupa follow-up calon klien."
+                      aria-invalid={Boolean(errors.mainChallenge)}
+                      className="w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                    />
+                    {errors.mainChallenge && (
+                      <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.mainChallenge}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Row 5: Current Tools Used */}
+                  <div>
+                    <label
+                      htmlFor="consult-tools"
+                      className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                    >
+                      8. Current Tools Used
+                    </label>
+                    <input
+                      id="consult-tools"
+                      type="text"
+                      value={formData.currentTools}
+                      onChange={(e) =>
+                        setFormData({ ...formData, currentTools: e.target.value })
+                      }
+                      placeholder="Contoh: WhatsApp Business, Google Workspace, Excel, Meta Ads, belum pakai CRM"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                     />
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  {/* Row 6: Estimated Budget & Expected Timeline */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="consult-budget"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        9. Estimated Budget (Biaya Jasa)
+                      </label>
+                      <select
+                        id="consult-budget"
+                        value={formData.estimatedBudget}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            estimatedBudget: e.target.value,
+                          })
+                        }
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      >
+                        {BUDGET_OPTIONS.map((b) => (
+                          <option key={b} value={b}>
+                            {b}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="consult-timeline"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        10. Expected Timeline
+                      </label>
+                      <select
+                        id="consult-timeline"
+                        value={formData.expectedTimeline}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            expectedTimeline: e.target.value,
+                          })
+                        }
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      >
+                        {TIMELINE_OPTIONS.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Row 7: Additional Information */}
+                  <div>
+                    <label
+                      htmlFor="consult-additional"
+                      className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                    >
+                      11. Additional Information
+                    </label>
+                    <textarea
+                      id="consult-additional"
+                      rows={3}
+                      value={formData.additionalInfo}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          additionalInfo: e.target.value,
+                        })
+                      }
+                      placeholder="Jumlah anggota tim yang akan menggunakan sistem, preferensi waktu diskusi, atau catatan khusus lainnya..."
+                      className="w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+                      className="min-h-[48px] px-7 py-3 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
                     >
-                      <Mail className="w-4 h-4 text-[#79B8B2]" />
-                      <span>Kirim via Email</span>
+                      <span>Siapkan Ringkasan Konsultasi</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
                     </button>
 
                     <a
-                      href={generateWhatsAppUrl()}
+                      href={buildConsultationWhatsAppUrl(formData)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+                      className="min-h-[48px] px-6 py-3 rounded-lg border border-[#D8E6E8] hover:border-[#0D7476] text-[#0F3D4E] font-bold text-xs inline-flex items-center gap-2 transition-colors"
                     >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Kirim via WhatsApp</span>
+                      <MessageSquare className="w-4 h-4 text-[#0D7476]" />
+                      <span>Kirim Langsung via WhatsApp</span>
                     </a>
                   </div>
                 </form>
@@ -380,90 +542,126 @@ export const ConsultationPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Secondary Column: Form Guidelines & Guarantee */}
+          {/* Secondary Column: What Happens in Initial Consultation & Transparency */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#0F3D4E] text-white p-8 rounded-3xl shadow-xl">
-              <span className="text-[#79B8B2] text-xs font-bold uppercase tracking-wider block mb-2">
-                Respon Cepat & Diskusi Gratis
-              </span>
-              <h2 className="text-2xl font-extrabold mb-4">
-                Proses Konsultasi Mudah
-              </h2>
-              <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6">
-                Setelah mengisi formulir order, tim kami akan meninjau spesifikasi kebutuhan Anda dan memberikan rekomendasi serta estimasi penawaran dalam waktu singkat.
-              </p>
+            <div className="bg-[#0B1E28] text-white p-7 sm:p-8 rounded-2xl border border-[#1FA6A6]/25 space-y-6">
+              <div>
+                <p className="text-xs font-semibold text-[#79B8B2] mb-2">
+                  Alur Konsultasi Awal
+                </p>
+                <h3 className="font-heading text-xl font-extrabold mb-2">
+                  Bagaimana Sesi Konsultasi Berlangsung?
+                </h3>
+                <p className="text-xs text-[#D8E6E8] leading-relaxed">
+                  Konsultasi awal difokuskan pada pemetaan masalah operasional bisnis Anda—bukan penjualan paksa software tertentu.
+                </p>
+              </div>
 
-              <div className="space-y-4 pt-4 border-t border-[#1FA6A6]/30 text-xs">
+              <div className="space-y-4 pt-4 border-t border-white/10 text-xs">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">1</div>
+                  <span className="font-mono font-bold text-[#79B8B2] tabular-nums shrink-0 mt-0.5">
+                    01.
+                  </span>
                   <div>
-                    <span className="font-bold text-white block">Pengisian Formulir</span>
-                    <span className="text-[#D8E6E8]">Lengkapi rincian kebutuhan dan kontak Anda.</span>
+                    <span className="font-bold text-white block mb-0.5">
+                      Discovery &amp; Konteks Bisnis
+                    </span>
+                    <span className="text-[#D8E6E8]/85">
+                      Menelaah ringkasan tantangan utama dan tools yang sudah berjalan di bisnis Anda.
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">2</div>
+                  <span className="font-mono font-bold text-[#79B8B2] tabular-nums shrink-0 mt-0.5">
+                    02.
+                  </span>
                   <div>
-                    <span className="font-bold text-white block">Review Teknis Gratis</span>
-                    <span className="text-[#D8E6E8]">Tim teknis menganalisis alur kerja & kebutuhan sistem.</span>
+                    <span className="font-bold text-white block mb-0.5">
+                      Evaluasi Peluang Solusi
+                    </span>
+                    <span className="text-[#D8E6E8]/85">
+                      Menentukan apakah kebutuhan Anda paling tepat ditangani melalui AI Consulting, AI Automation, Digital Marketing, atau CRM.
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-lg bg-[#1FA6A6]/20 flex items-center justify-center text-[#79B8B2] shrink-0 font-bold">3</div>
+                  <span className="font-mono font-bold text-[#79B8B2] tabular-nums shrink-0 mt-0.5">
+                    03.
+                  </span>
                   <div>
-                    <span className="font-bold text-white block">Penawaran Transparan</span>
-                    <span className="text-[#D8E6E8]">Kami mengirimkan proposal estimasi biaya & timeline.</span>
+                    <span className="font-bold text-white block mb-0.5">
+                      Proposal Ruang Lingkup &amp; Pemisahan Biaya
+                    </span>
+                    <span className="text-[#D8E6E8]/85">
+                      Menyampaikan opsi skema kerja sama (Consulting, Implementation, atau Managed Services) secara transparan.
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#1FA6A6]/30">
+              <div className="pt-4 border-t border-white/10">
                 <a
                   href={COMPANY_DETAILS.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02]"
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Atau Diskusi Langsung via WhatsApp
+                  <span>Tanya Langsung via WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            {/* Quick Guarantees Box */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D8E6E8] space-y-4">
-              <h3 className="font-bold text-sm text-[#0F3D4E] uppercase tracking-wider border-b border-[#D8E6E8] pb-3">
-                Jaminan Layanan Gizen Labs
+            <div className="bg-white p-7 rounded-2xl border border-[#D8E6E8] space-y-4">
+              <h3 className="font-heading font-bold text-sm text-[#0F3D4E] uppercase tracking-wider border-b border-[#D8E6E8] pb-3">
+                Komitmen Transparansi Gizen Labs
               </h3>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <ShieldCheck className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Tanpa Biaya Tersembunyi</span>
-                  <span>Setiap spesifikasi dan biaya dijelaskan secara terbuka dalam kontrak kerja.</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Pemisahan Biaya yang Jelas
+                  </span>
+                  <span>
+                    Biaya jasa Gizen Labs selalu dipisahkan dari biaya langganan platform pihak ketiga, pemakaian API, hosting/domain, serta budget iklan Anda.
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <Clock className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <FileText className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Pengerjaan Tepat Waktu</span>
-                  <span>Jadwal rilis disepakati dari awal dan dipantau secara berkala.</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Kepemilikan Akun &amp; Data Pelanggan
+                  </span>
+                  <span>
+                    Pelanggan memegang kendali penuh atas akun software dan data pelanggan mereka sendiri sesuai kesepakatan ruang lingkup kerja.
+                  </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <FileText className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Dokumentasi & Garansi</span>
-                  <span>Setiap hasil pengerjaan dilengkapi panduan penggunaan dan garansi pemeliharaan.</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Layanan Remote Seluruh Indonesia
+                  </span>
+                  <span>
+                    {COMPANY_DETAILS.serviceHours} ·{' '}
+                    <Link
+                      to="/how-we-work"
+                      className="text-[#0D7476] font-semibold hover:underline"
+                    >
+                      Lihat 7 Tahap Kerja Kami
+                    </Link>
+                  </span>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </section>
     </div>

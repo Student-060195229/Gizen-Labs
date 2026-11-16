@@ -1,424 +1,504 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
+import {
+  COMPANY_DETAILS,
+  INTERESTED_SOLUTION_OPTIONS,
+} from '../data/gizenData';
+import {
+  ContactFormInput,
+  buildWhatsAppLink,
+  validateContactForm,
+} from '../utils/consultation';
+import { PageHeader } from '../components/PageHeader';
 import { SEO } from '../components/SEO';
-import { 
-  MessageSquare, MapPin, Phone, Clock, Send, CheckCircle2, ArrowRight, Mail, Copy, Check 
+import {
+  MessageSquare,
+  MapPin,
+  Phone,
+  Clock,
+  CheckCircle2,
+  ArrowUpRight,
+  Mail,
+  Copy,
+  Check,
+  AlertCircle,
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
+  const [formData, setFormData] = useState<ContactFormInput>({
+    fullName: '',
+    businessName: '',
     email: '',
-    phone: '',
-    organization: '',
-    serviceInterest: SERVICES[0].title,
-    projectSummary: ''
+    whatsapp: '',
+    interestedSolution: INTERESTED_SOLUTION_OPTIONS[0],
+    message: '',
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const generateEmailBody = () => {
-    let body = `Yth. Tim Gizen Labs,\n\nSaya ingin berkonsultasi mengenai proyek / layanan software.\n\n`;
-    body += `--- RINCIAN INFORMASI PENGIRIM ---\n`;
-    body += `• Nama Lengkap: ${formData.name || '-'}\n`;
-    body += `• Email Kontak: ${formData.email || '-'}\n`;
-    body += `• Nomor Telepon / WhatsApp: ${formData.phone || '-'}\n`;
-    body += `• Usaha / Instansi: ${formData.organization || '-'}\n`;
-    body += `• Layanan Yang Dibutuhkan: ${formData.serviceInterest || '-'}\n\n`;
-    body += `--- RINGKASAN KEBUTUHAN PROYEK ---\n`;
-    body += `${formData.projectSummary || '(Tidak ada rincian tambahan)'}\n\n`;
-    body += `Terima kasih,\n${formData.name || 'Pengunjung'}`;
-    return body;
+    return [
+      'Yth. Tim Gizen Labs,',
+      '',
+      'Saya ingin menanyakan informasi atau menjadwalkan diskusi awal terkait solusi AI dan bisnis:',
+      '',
+      '--- INFORMASI PENGIRIM ---',
+      `• Nama Lengkap: ${formData.fullName.trim() || '-'}`,
+      `• Nama Bisnis: ${formData.businessName.trim() || '-'}`,
+      `• Email: ${formData.email.trim() || '-'}`,
+      `• WhatsApp: ${formData.whatsapp.trim() || '-'}`,
+      `• Solusi Diminati: ${formData.interestedSolution}`,
+      '',
+      '--- PESAN / PERTANYAAN ---',
+      formData.message.trim() || '-',
+      '',
+      'Terima kasih,',
+      formData.fullName.trim() || 'Calon Klien',
+    ].join('\n');
   };
 
   const generateEmailUrl = () => {
-    const subject = `Konsultasi Proyek Software Gizen Labs - ${formData.name || 'Pengunjung'}`;
-    const body = generateEmailBody();
-    return `mailto:${COMPANY_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject = `[Contact Inquiry] ${formData.interestedSolution} - ${formData.businessName.trim() || formData.fullName.trim() || 'Pengunjung'}`;
+    return `mailto:${COMPANY_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(generateEmailBody())}`;
   };
 
   const generateWhatsAppUrl = () => {
-    let msg = `Assalamualaikum Gizen Labs,\n\nSaya ${formData.name || 'Pengunjung'}`;
-    if (formData.organization) {
-      msg += ` dari ${formData.organization}`;
-    }
-    msg += `.\nSaya ingin berkonsultasi mengenai layanan: ${formData.serviceInterest}.`;
-    if (formData.phone) {
-      msg += `\n• No. WA/Telp: ${formData.phone}`;
-    }
-    if (formData.email) {
-      msg += `\n• Email: ${formData.email}`;
-    }
-    if (formData.projectSummary) {
-      msg += `\n\nRingkasan Kebutuhan Proyek:\n${formData.projectSummary}`;
-    }
-    return getWhatsAppUrl(msg);
+    const lines = [
+      `Saya ${formData.fullName.trim() || 'Pengunjung'}${formData.businessName.trim() ? ` dari ${formData.businessName.trim()}` : ''}.`,
+      `Saya ingin menanyakan layanan: ${formData.interestedSolution}.`,
+    ];
+    if (formData.whatsapp.trim()) lines.push(`• WhatsApp: ${formData.whatsapp.trim()}`);
+    if (formData.email.trim()) lines.push(`• Email: ${formData.email.trim()}`);
+    if (formData.message.trim()) lines.push('', `Pesan:\n${formData.message.trim()}`);
+    return buildWhatsAppLink(lines.join('\n'));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const validation = validateContactForm(formData);
+    if (!validation.valid) {
+      setErrors(validation.errors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
-    window.location.href = generateEmailUrl();
   };
 
   const handleCopyText = () => {
-    navigator.clipboard.writeText(generateEmailBody());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(generateEmailBody());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Hubungi Jasa Pembuatan Website Terbaik & Murah — Gizen Labs"
-        description="Konsultasi gratis jasa pembuatan website murah, terbaik, & profesional untuk bisnis dan portofolio Anda via WhatsApp & email di Gizen Labs."
-        keywords="Jasa Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
+        title="Contact — Hubungi Gizen Labs | AI & Business Solutions Partner"
+        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar AI consulting, workflow automation, digital marketing operations, dan solusi CRM melalui WhatsApp atau email."
+        keywords="Kontak Gizen Labs, WhatsApp AI Consultant, Email Gizen Labs, Konsultasi AI Madiun Indonesia"
         path="/contact"
         schema={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          "name": "Kontak & Konsultasi Gizen Labs",
-          "description": "Formulir konsultasi dan kontak layanan pengembangan software Gizen Labs.",
-          "mainEntity": {
-            "@type": "Organization",
-            "name": "Gizen Labs",
-            "url": "https://gizenlabs.com",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "contactType": "customer service",
-              "availableLanguage": ["Indonesian", "English"]
-            }
-          }
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Kontak Gizen Labs',
+          description:
+            'Kanal komunikasi resmi Gizen Labs untuk konsultasi solusi AI, automasi, pemasaran digital, dan CRM.',
+          mainEntity: {
+            '@type': 'Organization',
+            name: 'Gizen Labs',
+            url: 'https://gizen.web.id/',
+            contactPoint: {
+              '@type': 'ContactPoint',
+              telephone: '+62-823-3772-9193',
+              email: 'admin.gizen@gmail.com',
+              contactType: 'customer service',
+              availableLanguage: ['Indonesian', 'English'],
+            },
+          },
         }}
       />
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="bg-[#0B1E28] text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl border border-[#1FA6A6]/20 text-center">
-          <picture>
-            <source type="image/webp" srcSet="/hero-bg.webp" />
-            <img 
-              src="/hero-bg.jpg" 
-              alt="" 
-              width={1400}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/95 via-[#0B1E28]/85 to-[#0F3D4E]/90" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#1FA6A6]/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="max-w-3xl mx-auto relative z-10">
-            <span className="text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest block mb-3">
-              Kontak & Konsultasi Proyek
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Diskusi Layanan Pengembangan Web.
-            </h1>
-            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed max-w-2xl mx-auto">
-              Hubungi Gizen Labs secara langsung untuk konsultasi kebutuhan website, aplikasi web, dashboard, atau estimasi pengerjaan.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Contact · Direct Communication"
+        title="Terhubung Langsung dengan Tim Gizen Labs."
+        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email—atau gunakan formulir Book a Consultation untuk penilaian kebutuhan awal yang lebih terstruktur."
+      />
 
-      {/* Main Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          {/* Left Column: Direct Info & Quick WhatsApp */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#0F3D4E] text-white p-8 rounded-3xl shadow-xl">
-              <span className="text-[#79B8B2] text-xs font-bold uppercase tracking-wider block mb-2">
-                Respon Langsung & Cepat
-              </span>
-              <h2 className="text-2xl font-extrabold mb-4">
-                Konsultasi WhatsApp
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Column: Direct Channels & Location */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#0B1E28] text-white p-7 sm:p-8 rounded-2xl border border-[#1FA6A6]/25">
+              <p className="text-xs font-semibold text-[#79B8B2] mb-2">
+                Kanal Respons Cepat
+              </p>
+              <h2 className="font-heading text-2xl font-extrabold mb-3">
+                Diskusi via WhatsApp
               </h2>
-              <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6">
-                Terhubung langsung dengan tim pengembang kami untuk mendiskusikan kebutuhan sistem atau website Anda.
+              <p className="text-xs sm:text-sm text-[#D8E6E8] leading-relaxed mb-6">
+                Cocok untuk pertanyaan awal seputar kecocokan layanan, ketersediaan jadwal konsultasi, atau klarifikasi ruang lingkup kerja sama.
               </p>
 
               <a
                 href={COMPANY_DETAILS.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02]"
+                className="w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                Buka Chat WhatsApp
-                <ArrowRight className="w-4 h-4" />
+                <span>Chat WhatsApp: {COMPANY_DETAILS.formattedPhone}</span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Address & Office Details */}
-            <div className="bg-white p-8 rounded-3xl border border-[#D8E6E8] space-y-6">
-              <h3 className="font-bold text-lg text-[#0F3D4E] border-b border-[#D8E6E8] pb-3">
-                Informasi Kontak
+            <div className="bg-white p-7 sm:p-8 rounded-2xl border border-[#D8E6E8] space-y-5">
+              <h3 className="font-heading font-bold text-lg text-[#0F3D4E] border-b border-[#D8E6E8] pb-3">
+                Informasi Kontak Resmi
               </h3>
 
-              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <MapPin className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-[#4F5B66]">
+                <MapPin className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Alamat Lengkap</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Lokasi Basis
+                  </span>
                   <span>{COMPANY_DETAILS.address}</span>
+                  <span className="block text-xs text-[#0D7476] mt-1">
+                    {COMPANY_DETAILS.remoteNote}
+                  </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <Phone className="w-5 h-5 text-[#0D7476] shrink-0" />
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-[#4F5B66]">
+                <Phone className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Nomor Telepon / Kontak</span>
-                  <span>{COMPANY_DETAILS.formattedPhone}</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    WhatsApp &amp; Telepon
+                  </span>
+                  <a
+                    href={COMPANY_DETAILS.whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0F3D4E] hover:text-[#0D7476] font-semibold"
+                  >
+                    {COMPANY_DETAILS.formattedPhone}
+                  </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 text-xs text-[#4F5B66]">
-                <Mail className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-[#4F5B66]">
+                <Mail className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Email Resmi</span>
-                  <div className="space-y-0.5">
-                    <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-[#0D7476] hover:underline font-bold block">
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Email Resmi
+                  </span>
+                  <div className="space-y-1">
+                    <a
+                      href={`mailto:${COMPANY_DETAILS.email}`}
+                      className="text-[#0D7476] hover:underline font-semibold block"
+                    >
                       {COMPANY_DETAILS.email}
                     </a>
-                    <a href={`mailto:${COMPANY_DETAILS.secondaryEmail}`} className="text-[#0D7476] hover:underline font-bold block">
+                    <a
+                      href={`mailto:${COMPANY_DETAILS.secondaryEmail}`}
+                      className="text-[#0D7476] hover:underline font-semibold block"
+                    >
                       {COMPANY_DETAILS.secondaryEmail}
                     </a>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <MessageSquare className="w-5 h-5 text-[#0D7476] shrink-0" />
+              <div className="flex items-start gap-3 text-xs sm:text-sm text-[#4F5B66]">
+                <Clock className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
                 <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Layanan Chat WhatsApp</span>
-                  <a href={COMPANY_DETAILS.whatsappLink} target="_blank" rel="noopener noreferrer" className="text-[#0D7476] hover:underline font-bold">
-                    Klik di sini untuk Chat WhatsApp
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 text-xs text-[#4F5B66]">
-                <Clock className="w-5 h-5 text-[#0D7476] shrink-0" />
-                <div>
-                  <span className="font-bold text-[#0F3D4E] block mb-0.5">Jam Layanan Konsultasi</span>
-                  <span>Senin – Sabtu: 08:00 – 20:00 WIB</span>
+                  <span className="font-bold text-[#0F3D4E] block mb-0.5">
+                    Jam Operasional Konsultasi
+                  </span>
+                  <span>{COMPANY_DETAILS.serviceHours}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Project Order CTA & Quick Message */}
-          <div id="consultation-form" className="lg:col-span-7 scroll-mt-28 space-y-6">
-            
-            {/* Prominent Banner for Dedicated Consultation Order Page */}
-            <div className="bg-gradient-to-br from-[#0F3D4E] to-[#0B1E28] text-white p-8 sm:p-10 rounded-3xl shadow-lg border border-[#1FA6A6]/30 relative overflow-hidden">
-              <div className="absolute top-0 right-0 translate-x-8 -translate-y-8 w-40 h-40 bg-[#1FA6A6]/20 rounded-full blur-2xl pointer-events-none" />
-              <div className="relative z-10">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1FA6A6]/20 text-[#79B8B2] text-xs font-bold uppercase tracking-wider mb-3 border border-[#1FA6A6]/30">
-                  Halaman Khusus Pemesanan
-                </span>
-                <h3 className="text-2xl font-extrabold mb-3">
-                  Ingin Mengajukan Order Proyek / Konsultasi Lengkap?
-                </h3>
-                <p className="text-xs text-[#EAF4F5] leading-relaxed mb-6 max-w-xl">
-                  Kami telah menyediakan formulir pemesanan khusus dengan opsi pilihan estimasi anggaran, tenggat waktu, serta rincian spesifikasi sistem yang lebih detail.
+          {/* Right Column: Book Consultation Shortcut + Quick Message Builder */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="bg-[#EFF5F6] p-7 sm:p-8 rounded-2xl border border-[#D8E6E8] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <p className="text-xs font-semibold text-[#0D7476] mb-1">
+                  Structured Initial Assessment
                 </p>
-                
-                <Link
-                  to="/konsultasi-proyek"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-extrabold text-xs shadow-md transition-all hover:scale-[1.02] cursor-pointer"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Buka Form Order & Konsultasi Proyek</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1.5">
+                  Ingin Mengisi Brief Konsultasi Lengkap?
+                </h2>
+                <p className="text-xs text-[#4F5B66] leading-relaxed max-w-lg">
+                  Formulir Book a Consultation mencakup tantangan utama, tools yang sedang digunakan, estimasi anggaran, dan target waktu.
+                </p>
               </div>
+              <Link
+                to="/konsultasi-proyek"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs whitespace-nowrap shrink-0 transition-colors"
+              >
+                <span>Book a Consultation</span>
+                <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
+              </Link>
             </div>
 
-            {/* General Contact Message Form */}
-            <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#D8E6E8] shadow-sm">
-              <h3 className="text-xl font-extrabold text-[#0F3D4E] mb-2">
-                Kirim Pesan Langsung
-              </h3>
-              <p className="text-xs text-[#4F5B66] mb-8">
-                Isi rincian di bawah ini untuk mengirimkan pertanyaan umum atau pesan konsultasi singkat ke email Gizen Labs.
+            <div className="bg-white p-7 sm:p-9 rounded-2xl border border-[#D8E6E8]">
+              <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1.5">
+                Kirim Pesan Singkat
+              </h2>
+              <p className="text-xs text-[#4F5B66] mb-6">
+                Lengkapi formulir di bawah ini untuk menyiapkan format pesan yang siap dikirim langsung ke WhatsApp atau Email tim Gizen Labs.
               </p>
 
               {submitted ? (
-                <div className="bg-[#EAF4F5] p-6 sm:p-8 rounded-2xl border border-[#1FA6A6]/30 space-y-5">
-                  <div className="text-center">
-                    <CheckCircle2 className="w-12 h-12 text-[#18A67E] mx-auto mb-2" />
-                    <h4 className="text-xl font-bold text-[#0F3D4E]">Pesan Pesan Siap Dikirim!</h4>
-                    <p className="text-xs text-[#4F5B66] max-w-md mx-auto mt-1">
-                      Pesan email Anda telah dibuat secara otomatis. Klik tombol di bawah untuk membukanya di aplikasi email atau kirim via WhatsApp.
-                    </p>
-                  </div>
-
-                  {/* Form Summary Box */}
-                  <div className="bg-white p-4 rounded-xl border border-[#D8E6E8] text-xs space-y-2 text-left font-mono">
-                    <div className="text-[#0F3D4E] font-bold border-b border-[#D8E6E8] pb-1 font-sans">
-                      Ringkasan Isi Pesan:
-                    </div>
-                    <p><span className="text-[#0D7476] font-bold">Penerima:</span> {COMPANY_DETAILS.email}</p>
-                    <p><span className="text-[#0D7476] font-bold">Pengirim:</span> {formData.name || '-'} {formData.email ? `(${formData.email})` : ''}</p>
-                    <p><span className="text-[#0D7476] font-bold">No. WhatsApp:</span> {formData.phone || '-'}</p>
-                    <p><span className="text-[#0D7476] font-bold">Instansi/Usaha:</span> {formData.organization || '-'}</p>
-                    <p><span className="text-[#0D7476] font-bold">Layanan:</span> {formData.serviceInterest}</p>
-                    <div className="pt-1">
-                      <span className="text-[#0D7476] font-bold block">Ringkasan Kebutuhan:</span>
-                      <p className="whitespace-pre-line text-[#4F5B66] mt-0.5">{formData.projectSummary || '(Tidak ada rincian tambahan)'}</p>
+                <div className="bg-[#EFF5F6] p-6 rounded-xl border border-[#1FA6A6]/30 space-y-5">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-[#18A67E] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-heading text-lg font-bold text-[#0F3D4E]">
+                        Ringkasan Pesan Siap Dikirim
+                      </h3>
+                      <p className="text-xs text-[#4F5B66] mt-1">
+                        Pesan disiapkan secara lokal pada perangkat Anda. Pilih salah satu kanal pengiriman di bawah ini untuk menghubungi tim kami secara langsung.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                    <a
-                      href={generateEmailUrl()}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F3D4E] text-white font-bold text-xs shadow-md hover:bg-[#1FA6A6] transition-all"
-                    >
-                      <Mail className="w-4 h-4 text-[#79B8B2]" />
-                      <span>Kirim via Email</span>
-                    </a>
+                  <div className="bg-white p-4 rounded-xl border border-[#D8E6E8] text-xs font-mono whitespace-pre-line text-[#17202A]">
+                    {generateEmailBody()}
+                  </div>
 
+                  <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={generateWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-extrabold text-xs shadow-md hover:bg-[#79B8B2] transition-all"
+                      className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors"
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
                       <span>Kirim via WhatsApp</span>
+                    </a>
+
+                    <a
+                      href={generateEmailUrl()}
+                      className="min-h-[44px] px-5 py-2.5 rounded-lg border border-[#0F3D4E] text-[#0F3D4E] hover:bg-[#0F3D4E] hover:text-white font-bold text-xs inline-flex items-center gap-2 transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Buka Aplikasi Email</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={handleCopyText}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs hover:bg-[#F7FAFB] transition-all cursor-pointer"
+                      className="min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs inline-flex items-center gap-2 hover:border-[#0D7476] transition-colors cursor-pointer"
                     >
-                      {copied ? <Check className="w-4 h-4 text-[#18A67E]" /> : <Copy className="w-4 h-4 text-[#0D7476]" />}
-                      <span>{copied ? 'Tersalin!' : 'Salin Teks Email'}</span>
+                      {copied ? (
+                        <Check className="w-4 h-4 text-[#18A67E]" />
+                      ) : (
+                        <Copy className="w-4 h-4 text-[#0D7476]" />
+                      )}
+                      <span>{copied ? 'Tersalin' : 'Salin Teks'}</span>
                     </button>
                   </div>
 
-                  <div className="text-center pt-2">
+                  <div>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="text-xs text-[#0D7476] font-bold hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#0D7476] hover:underline cursor-pointer"
                     >
-                      ← Isi Ulang Pesan
+                      ← Ubah Isi Pesan
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Lengkap *</label>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        Nama Lengkap *
+                      </label>
                       <input
                         id="contact-name"
                         type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Contoh: Budi Santoso"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                        value={formData.fullName}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errors.fullName) setErrors({ ...errors, fullName: '' });
+                        }}
+                        placeholder="Contoh: Hendra Wijaya"
+                        aria-invalid={Boolean(errors.fullName)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                       />
+                      {errors.fullName && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.fullName}</span>
+                        </p>
+                      )}
                     </div>
+
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Email Anda *</label>
+                      <label
+                        htmlFor="contact-business"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        Nama Bisnis / Organisasi
+                      </label>
                       <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="nama@email.com"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                        id="contact-business"
+                        type="text"
+                        value={formData.businessName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, businessName: e.target.value })
+                        }
+                        placeholder="Contoh: CV Maju Sejahtera"
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">No. WhatsApp / Telepon *</label>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        Email Address *
+                      </label>
                       <input
-                        id="contact-phone"
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="08123456789"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                        id="contact-email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: '' });
+                        }}
+                        placeholder="nama@bisnis.com"
+                        aria-invalid={Boolean(errors.email)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                       />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.email}</span>
+                        </p>
+                      )}
                     </div>
+
                     <div>
-                      <label htmlFor="contact-org" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Nama Usaha / Instansi</label>
+                      <label
+                        htmlFor="contact-whatsapp"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        WhatsApp Number *
+                      </label>
                       <input
-                        id="contact-org"
-                        type="text"
-                        value={formData.organization}
-                        onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                        placeholder="Contoh: Toko Berkah / PT Nusa Digital"
-                        className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                        id="contact-whatsapp"
+                        type="tel"
+                        value={formData.whatsapp}
+                        onChange={(e) => {
+                          setFormData({ ...formData, whatsapp: e.target.value });
+                          if (errors.whatsapp) setErrors({ ...errors, whatsapp: '' });
+                        }}
+                        placeholder="081234567890"
+                        aria-invalid={Boolean(errors.whatsapp)}
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                       />
+                      {errors.whatsapp && (
+                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.whatsapp}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-service" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Layanan Yang Dibutuhkan</label>
-                    <select
-                      id="contact-service"
-                      value={formData.serviceInterest}
-                      onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                    <label
+                      htmlFor="contact-solution"
+                      className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                     >
-                      {SERVICES.map((s) => (
-                        <option key={s.id} value={s.title}>{s.title}</option>
+                      Topik / Solusi yang Diminati
+                    </label>
+                    <select
+                      id="contact-solution"
+                      value={formData.interestedSolution}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          interestedSolution: e.target.value,
+                        })
+                      }
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                    >
+                      {INTERESTED_SOLUTION_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
                       ))}
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-summary" className="block text-xs font-bold text-[#0F3D4E] uppercase mb-1">Pesan / Ringkasan Pertanyaan</label>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                    >
+                      Pertanyaan atau Ringkasan Kebutuhan *
+                    </label>
                     <textarea
-                      id="contact-summary"
+                      id="contact-message"
                       rows={4}
-                      value={formData.projectSummary}
-                      onChange={(e) => setFormData({ ...formData, projectSummary: e.target.value })}
-                      placeholder="Jelaskan pertanyaan atau topik yang ingin Anda diskusikan..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs text-[#0F3D4E] focus:outline-none focus:border-[#1FA6A6] focus:ring-2 focus:ring-[#0F3D4E]/20"
+                      value={formData.message}
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value });
+                        if (errors.message) setErrors({ ...errors, message: '' });
+                      }}
+                      placeholder="Tuliskan pertanyaan Anda atau gambaran kendala operasional yang ingin didiskusikan..."
+                      aria-invalid={Boolean(errors.message)}
+                      className="w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                     />
+                    {errors.message && (
+                      <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.message}</span>
+                      </p>
+                    )}
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+                      className="min-h-[48px] px-6 py-3 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
                     >
-                      <Mail className="w-4 h-4 text-[#79B8B2]" />
-                      <span>Kirim via Email</span>
+                      <span>Siapkan Ringkasan Pesan</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
                     </button>
 
                     <a
                       href={generateWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#79B8B2] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+                      className="min-h-[48px] px-6 py-3 rounded-lg border border-[#D8E6E8] hover:border-[#0D7476] text-[#0F3D4E] font-bold text-xs inline-flex items-center gap-2 transition-colors"
                     >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Konsultasi via WhatsApp</span>
+                      <MessageSquare className="w-4 h-4 text-[#0D7476]" />
+                      <span>Langsung ke WhatsApp</span>
                     </a>
                   </div>
                 </form>
               )}
             </div>
           </div>
-
         </div>
       </section>
     </div>

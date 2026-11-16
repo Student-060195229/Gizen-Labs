@@ -1,133 +1,185 @@
 import React from 'react';
-import { COMPANY_DETAILS, TARGET_CLIENTS } from '../data/gizenData';
+import { Link } from 'react-router-dom';
+import {
+  COMPANY_DETAILS,
+  ABOUT_PROFILE,
+  WHY_US_PILLARS,
+  TARGET_CLIENTS,
+} from '../data/gizenData';
+import { PageHeader } from '../components/PageHeader';
+import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
+import { IconRenderer } from '../components/IconRenderer';
 import { SEO } from '../components/SEO';
-import { 
-  MapPin, MessageSquare, ArrowRight, 
-  Store, Building, Rocket, GraduationCap, Users, Landmark
-} from 'lucide-react';
+import { MapPin, CheckCircle2, ArrowUpRight, MessageSquare } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
-  const getClientIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Store': return <Store className="w-5 h-5 text-[#0D7476]" />;
-      case 'Building': return <Building className="w-5 h-5 text-[#0D7476]" />;
-      case 'Rocket': return <Rocket className="w-5 h-5 text-[#0D7476]" />;
-      case 'GraduationCap': return <GraduationCap className="w-5 h-5 text-[#0D7476]" />;
-      case 'Users': return <Users className="w-5 h-5 text-[#0D7476]" />;
-      default: return <Landmark className="w-5 h-5 text-[#0D7476]" />;
-    }
-  };
-
-  const brandTraits = [
-    'Terstruktur', 'Modern', 'Sederhana', 'Responsif', 
-    'Transparan', 'Jujur', 'Kode Bersih', 'Dukungan Purna Jual'
-  ];
-
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Tentang Gizen Labs — Penyedia Jasa Pembuatan Website Terbaik"
-        description="Pelajari profil Gizen Labs, tim profesional di balik layanan jasa pembuatan website terbaik, murah, & terpercaya untuk bisnis, UMKM, dan portofolio."
-        keywords="Tentang Gizen Labs, Jasa Website Terbaik, Jasa Website Murah, Penyedia Jasa Website, Jasa Pembuatan Website Indonesia, Gizen Labs"
+        title="About Us — AI & Business Solutions Partner | Gizen Labs"
+        description="Profil Gizen Labs: misi, pendekatan business-first, prinsip kerja, dan segmen bisnis yang kami bantu dalam mengadopsi AI, automasi, pemasaran digital, dan CRM."
+        keywords="About Gizen Labs, AI Business Solutions Partner, Pendekatan Konsultasi AI, Madiun"
         path="/about"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          "name": "Tentang Gizen Labs",
-          "description": "Profil perusahaan dan komitmen layanan rekayasa perangkat lunak Gizen Labs.",
-          "mainEntity": {
-            "@type": "Organization",
-            "name": "Gizen Labs",
-            "alternateName": "Gizen Systems",
-            "url": "https://gizenlabs.com",
-            "logo": "https://gizenlabs.com/logo.png"
-          }
-        }}
       />
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="bg-[#0B1E28] text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl border border-[#1FA6A6]/20">
-          <picture>
-            <source type="image/webp" srcSet="/hero-bg.webp" />
-            <img 
-              src="/hero-bg.jpg" 
-              alt="" 
-              width={1400}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1E28]/95 via-[#0B1E28]/80 to-[#0F3D4E]/80" />
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#1FA6A6]/25 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="max-w-3xl relative z-10">
-            <span className="text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest block mb-3">
-              Tentang Gizen Labs
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
-              Pengembangan Website & Aplikasi Web Terstruktur.
-            </h1>
-            <p className="text-[#EAF4F5] text-base sm:text-lg leading-relaxed">
-              {COMPANY_DETAILS.positioning}
+
+      <PageHeader
+        kicker="About Gizen Labs"
+        title="Mitra Praktis untuk Menjadikan AI dan Teknologi Bekerja bagi Bisnis Anda."
+        description={ABOUT_PROFILE.introduction}
+      />
+
+      {/* Mission & Approach Editorial Split */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-[#D8E6E8] p-8">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Mission</p>
+            <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
+              Mengubah Teknologi Kompleks Menjadi Solusi Operasional.
+            </h2>
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              {ABOUT_PROFILE.mission}
+            </p>
+          </div>
+
+          <div className="lg:col-span-6 bg-[#EFF5F6] rounded-2xl border border-[#D8E6E8] p-8">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Approach</p>
+            <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
+              Berangkat dari Proses Bisnis, Bukan Tren Tools.
+            </h2>
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              {ABOUT_PROFILE.approach}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Brand Identity & Principles */}
+      {/* What We Believe */}
+      <section className="py-16 bg-white border-y border-[#D8E6E8] mb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-4">
+              <p className="text-xs font-semibold text-[#0D7476] mb-2">
+                What We Believe
+              </p>
+              <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
+                Keyakinan Dasar dalam Setiap Kerja Sama.
+              </h2>
+            </div>
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {ABOUT_PROFILE.beliefs.map((belief, idx) => (
+                <div
+                  key={belief}
+                  className="p-6 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8]"
+                >
+                  <span className="font-mono text-xs font-bold text-[#0D7476] tabular-nums block mb-2">
+                    0{idx + 1}.
+                  </span>
+                  <p className="text-sm text-[#17202A] leading-relaxed">{belief}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Principles */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] mb-3">
-            Prinsip & Nilai Kerja Gizen Labs
-          </h2>
-          <p className="text-sm text-[#4F5B66]">
-            Kami percaya bahwa perangkat lunak yang baik adalah yang mudah digunakan, ditulis dengan rapi, dan memberikan manfaat nyata bagi operasional usaha.
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-semibold text-[#0D7476] mb-2">
+            Our Principles
           </p>
+          <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
+            Enam Prinsip Kerja Gizen Labs.
+          </h2>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
-          {brandTraits.map((trait) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {WHY_US_PILLARS.map((pillar) => (
             <div
-              key={trait}
-              className="px-5 py-3 rounded-2xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-sm shadow-xs flex items-center gap-2 hover:border-[#1FA6A6] transition-colors"
+              key={pillar.id}
+              className="bg-white rounded-2xl border border-[#D8E6E8] p-6 sm:p-7"
             >
-              <span className="w-2 h-2 rounded-full bg-[#0D7476]" />
-              {trait}
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="font-mono text-xs font-bold text-[#0D7476] tabular-nums">
+                  {pillar.number}.
+                </span>
+                <IconRenderer name={pillar.icon} className="w-5 h-5 text-[#0F3D4E]" />
+              </div>
+              <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E] mb-2">
+                {pillar.title}
+              </h3>
+              <p className="text-sm text-[#4F5B66] leading-relaxed">
+                {pillar.description}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Target Clients Breakdown */}
-      <section className="py-16 bg-[#EAF4F5]/60 border-y border-[#D8E6E8] mb-20">
+      {/* Who We Help */}
+      <section className="py-20 bg-[#EFF5F6] border-y border-[#D8E6E8] mb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
-              Siapa Yang Kami Bantu
-            </span>
-            <h2 className="text-3xl font-extrabold text-[#0F3D4E]">
-              Solusi Web Sesuai Skala Kebutuhan
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Who We Help</p>
+            <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
+              Pemilik Bisnis &amp; Profesional yang Ingin Bekerja Lebih Efektif.
             </h2>
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              Solusi kami disesuaikan dengan skala usaha, sumber daya tim, dan tantangan operasional masing-masing segmen.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TARGET_CLIENTS.map((client) => (
               <div
                 key={client.id}
-                className="bg-white p-7 rounded-3xl border border-[#D8E6E8] shadow-sm hover:border-[#1FA6A6] hover:shadow-lg transition-all"
+                className={`bg-white rounded-2xl border border-[#D8E6E8] p-7 ${
+                  client.segment === 'Secondary' ? 'md:col-span-2' : ''
+                }`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#EAF4F5] flex items-center justify-center mb-4">
-                  {getClientIcon(client.icon)}
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E]">
+                      <IconRenderer name={client.icon} className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold text-[#0D7476] block">
+                        {client.segment === 'Primary' ? 'Primary Target Market' : 'Secondary Target Market'}
+                      </span>
+                      <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E]">
+                        {client.name}
+                      </h3>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="font-bold text-lg text-[#0F3D4E] mb-2">{client.name}</h3>
-                <p className="text-xs text-[#4F5B66] leading-relaxed mb-4">{client.description}</p>
-                
-                <div className="p-3.5 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8] text-xs">
-                  <span className="font-bold text-[#0F3D4E] block mb-1">Solusi Gizen Labs:</span>
-                  <span className="text-[#4F5B66]">{client.gizenSolution}</span>
+
+                <p className="text-sm text-[#4F5B66] leading-relaxed mb-4">
+                  {client.description}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#D8E6E8]/70 text-xs">
+                  <div>
+                    <span className="font-bold text-[#0F3D4E] block mb-1.5">
+                      Hambatan Umum:
+                    </span>
+                    <ul className="space-y-1.5 text-[#4F5B66]">
+                      {client.painPoints.map((p) => (
+                        <li key={p} className="flex items-start gap-1.5">
+                          <span>—</span>
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <span className="font-bold text-[#0F3D4E] block mb-1.5">
+                      Pendekatan Solusi:
+                    </span>
+                    <p className="text-[#17202A] flex items-start gap-1.5 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#18A67E] shrink-0 mt-0.5" />
+                      <span>{client.gizenSolution}</span>
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -135,53 +187,46 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Institutional Location & Contact Card */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-[#D8E6E8] p-8 sm:p-12 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8">
-              <span className="text-[#0D7476] text-xs font-bold uppercase tracking-wider block mb-2">
-                Lokasi & Kantor Operational
+      {/* Base Location & Remote Coverage */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div className="bg-white rounded-2xl border border-[#D8E6E8] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <p className="text-xs font-semibold text-[#0D7476]">
+              Lokasi &amp; Cakupan Layanan
+            </p>
+            <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E]">
+              Berbasis di Madiun, Melayani Bisnis Secara Remote di Seluruh Indonesia.
+            </h2>
+            <div className="flex items-start gap-2.5 text-sm text-[#4F5B66]">
+              <MapPin className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
+              <span>
+                {COMPANY_DETAILS.address} · {COMPANY_DETAILS.remoteNote}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] mb-4">
-                Berlokasi di Madiun, Jawa Timur, Indonesia
-              </h2>
-              <div className="flex items-start gap-3 text-sm text-[#4F5B66] mb-6">
-                <MapPin className="w-5 h-5 text-[#0D7476] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-[#17202A] block">{COMPANY_DETAILS.address}</span>
-                  <span>Melayani kebutuhan pengembangan website dan aplikasi web bagi klien secara terorganisasi via komunikasi online.</span>
-                </div>
-              </div>
-              <p className="text-xs text-[#4F5B66] leading-relaxed">
-                Kami menyediakan saluran komunikasi WhatsApp langsung dan laporan progres bertahap agar proses pengerjaan berjalan transparan dan lancar.
-              </p>
             </div>
+          </div>
 
-            <div className="lg:col-span-4 flex flex-col gap-3">
-              <a
-                href={COMPANY_DETAILS.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
-              >
-                <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-                <span>Konsultasi via WhatsApp</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href={COMPANY_DETAILS.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[48px] py-3 px-6 rounded-xl bg-white border border-[#D8E6E8] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer hover:border-[#1FA6A6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
-              >
-                <span>Nomor Telepon: {COMPANY_DETAILS.formattedPhone}</span>
-              </a>
-            </div>
+          <div className="lg:col-span-4 flex flex-col gap-3">
+            <Link
+              to="/konsultasi-proyek"
+              className="min-h-[44px] px-5 py-3 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Book a Consultation</span>
+              <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
+            </Link>
+            <a
+              href={COMPANY_DETAILS.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] px-5 py-3 rounded-lg border border-[#D8E6E8] hover:border-[#0D7476] text-[#0F3D4E] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            >
+              <MessageSquare className="w-4 h-4 text-[#0D7476]" />
+              <span>WhatsApp: {COMPANY_DETAILS.formattedPhone}</span>
+            </a>
           </div>
         </div>
       </section>
+
+      <ConsultationCtaBanner />
     </div>
   );
 };

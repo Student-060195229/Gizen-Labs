@@ -1,140 +1,138 @@
 import React from 'react';
-import { COMPANY_DETAILS, WHY_US_PILLARS, COMPANY_STATS } from '../data/gizenData';
+import {
+  WHY_US_PILLARS,
+  THIRD_PARTY_COST_POLICY,
+  DELIVERY_MODELS,
+} from '../data/gizenData';
+import { PageHeader } from '../components/PageHeader';
+import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
+import { IconRenderer } from '../components/IconRenderer';
 import { SEO } from '../components/SEO';
-import { 
-  Target, Code, Sparkles, Unlock, MessageSquare, HeartHandshake, 
-  CheckCircle 
-} from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export const WhyUsPage: React.FC = () => {
-  const getPillarIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Target': return <Target className="w-6 h-6 text-[#0D7476]" />;
-      case 'Code': return <Code className="w-6 h-6 text-[#0D7476]" />;
-      case 'Sparkles': return <Sparkles className="w-6 h-6 text-[#0D7476]" />;
-      case 'Unlock': return <Unlock className="w-6 h-6 text-[#0D7476]" />;
-      case 'MessageSquare': return <MessageSquare className="w-6 h-6 text-[#0D7476]" />;
-      default: return <HeartHandshake className="w-6 h-6 text-[#0D7476]" />;
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Mengapa Memilih Jasa Website Terbaik dari Gizen Labs?"
-        description="Keunggulan jasa pembuatan website murah & terbaik di Gizen Labs: Kode React modern super cepat, 100% hak milik kode, SEO friendly, & bergaransi."
-        keywords="Jasa Website Terbaik, Jasa Website Murah, Jasa Website Terpercaya, keunggulan jasa pembuatan website, Gizen Labs"
+        title="Why Gizen Labs — Business-First & Tool-Agnostic AI Partner"
+        description="Enam alasan bekerja sama dengan Gizen Labs: pendekatan business-first, implementasi praktis, pemilihan tools fleksibel (tool-agnostic), transparansi biaya, delivery terstruktur, dan opsi Managed Services."
+        keywords="Why Gizen Labs, Tool-Agnostic AI Consultant, Transparent AI Implementation Pricing, Business-First AI"
         path="/why-us"
       />
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="bg-[#0B1E28] text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl border border-[#1FA6A6]/20 text-center">
-          <picture>
-            <source type="image/webp" srcSet="/hero-bg.webp" />
-            <img 
-              src="/hero-bg.jpg" 
-              alt="" 
-              width={1400}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/95 via-[#0B1E28]/85 to-[#0F3D4E]/90" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#1FA6A6]/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="max-w-3xl mx-auto relative z-10">
-            <span className="text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest block mb-3">
-              Mengapa Memilih Gizen Labs
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Kejujuran, Kualitas Kode, dan Kepemilikan Penuh.
-            </h1>
-            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed max-w-2xl mx-auto">
-              Kami mengombinasikan standar rekayasa web modern dengan nilai kerja yang transparan. Tanpa klaim berlebihan, tanpa vendor lock-in.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Why Gizen Labs · Value Pillars"
+        title="Berangkat dari Masalah Bisnis, Bebas Keterikatan Vendor."
+        description="Kami mengutamakan kejelasan ruang lingkup, solusi yang mudah dioperasikan oleh tim Anda, serta pemisahan biaya yang transparan antara jasa profesional dan langganan platform pihak ketiga."
+      />
 
-      {/* Pillars Grid */}
+      {/* 6 Why Us Pillars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {WHY_US_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className="bg-white p-8 rounded-3xl border border-[#D8E6E8] hover:border-[#1FA6A6] hover:shadow-xl transition-all flex flex-col justify-between"
+              className="bg-white p-7 rounded-2xl border border-[#D8E6E8] flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#EAF4F5] flex items-center justify-center mb-6">
-                  {getPillarIcon(pillar.icon)}
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E]">
+                    <IconRenderer name={pillar.icon} className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono text-xs font-bold text-[#0D7476] tabular-nums">
+                    {pillar.number}.
+                  </span>
                 </div>
-                <span className="text-xs font-bold text-[#0D7476] uppercase tracking-wider block mb-2">
+                <p className="text-xs font-semibold text-[#0D7476] mb-1">
                   {pillar.highlight}
-                </span>
-                <h2 className="text-xl font-bold text-[#0F3D4E] mb-3">
+                </p>
+                <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2.5">
                   {pillar.title}
                 </h2>
-                <p className="text-xs text-[#4F5B66] leading-relaxed mb-6">
+                <p className="text-sm text-[#4F5B66] leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
-
-              <div className="pt-4 border-t border-[#D8E6E8] flex items-center gap-1.5 text-xs text-[#18A67E] font-semibold">
-                <CheckCircle className="w-4 h-4" />
-                <span>Komitmen Gizen Labs</span>
+              <div className="pt-4 mt-6 border-t border-[#D8E6E8]/70 flex items-center gap-2 text-xs font-semibold text-[#18A67E]">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Prinsip Kerja Gizen Labs</span>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Performance Benchmarks */}
-      <section className="py-16 bg-[#EAF4F5]/60 border-y border-[#D8E6E8] mb-20">
+      {/* Commercial & Subscription Transparency */}
+      <section className="py-16 bg-white border-y border-[#D8E6E8] mb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] mb-3">
-              Standar Kualitas & Kinerja Pengerjaan
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">
+              Cost &amp; Ownership Clarity
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
+              Struktur Biaya &amp; Kepemilikan yang Terbuka Sejak Awal.
             </h2>
-            <p className="text-xs text-[#4F5B66]">
-              Tolak ukur pengerjaan kami memastikan website dan sistem Anda berjalan cepat, responsif, dan mudah diakses.
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              Setiap komponen biaya dibedakan dengan tegas agar pemilik bisnis mengetahui alokasi investasi teknologi dan jasa secara jelas.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {COMPANY_STATS.map((stat) => (
-              <div key={stat.label} className="bg-white p-6 rounded-2xl border border-[#D8E6E8] text-center flex flex-col items-center">
-                <div className="w-10 h-10 rounded-xl bg-[#EAF4F5] flex items-center justify-center mb-3 text-[#0D7476]">
-                  <CheckCircle className="w-5 h-5" />
-                </div>
-                <div className="font-bold text-sm text-[#0F3D4E] mb-1">{stat.label}</div>
-                <p className="text-xs text-[#4F5B66] leading-relaxed">{stat.description}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {THIRD_PARTY_COST_POLICY.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8]"
+              >
+                <p className="text-xs font-semibold text-[#0D7476] mb-1">
+                  Dibayarkan ke: {item.paidTo}
+                </p>
+                <h3 className="font-heading text-base font-bold text-[#0F3D4E] mb-2">
+                  {item.label}
+                </h3>
+                <p className="text-xs text-[#4F5B66] leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Direct CTA */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#0F3D4E] text-white p-10 rounded-3xl shadow-xl">
-          <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Ingin Berdiskusi Mengenai Proyek Anda?</h2>
-          <p className="text-xs sm:text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6">
-            Hubungi kami secara langsung melalui WhatsApp untuk konsultasi awal tanpa komitmen.
+      {/* Flexible Engagement Modes */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-semibold text-[#0D7476] mb-2">
+            Hybrid Engagement Models
           </p>
-          <a
-            href={COMPANY_DETAILS.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 rounded-xl bg-[#1FA6A6] text-white font-extrabold text-xs shadow-md hover:bg-[#188B8B] hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <MessageSquare className="w-4 h-4 text-white" />
-            <span>Konsultasi via WhatsApp</span>
-          </a>
+          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
+            Mulai dari Konsultasi Hingga Pendampingan Berkelanjutan.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {DELIVERY_MODELS.map((model) => (
+            <div
+              key={model.id}
+              className="bg-white rounded-2xl border border-[#D8E6E8] p-7"
+            >
+              <span className="font-mono text-xs font-bold text-[#0D7476] block mb-2">
+                Model {model.code} · {model.subtitle}
+              </span>
+              <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2">
+                {model.name}
+              </h3>
+              <p className="text-xs text-[#4F5B66] leading-relaxed mb-4">
+                {model.description}
+              </p>
+              <p className="text-xs font-semibold text-[#0F3D4E] pt-3 border-t border-[#D8E6E8]/70">
+                {model.engagementBasis}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
+
+      <ConsultationCtaBanner />
     </div>
   );
 };

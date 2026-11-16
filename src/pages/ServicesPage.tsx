@@ -1,232 +1,283 @@
 import React, { useState } from 'react';
-import { COMPANY_DETAILS, SERVICES, getWhatsAppUrl } from '../data/gizenData';
+import { Link } from 'react-router-dom';
+import {
+  CORE_SERVICES,
+  SUPPORTING_SERVICES,
+} from '../data/gizenData';
+import { PageHeader } from '../components/PageHeader';
+import { DeliveryModelsSection } from '../components/DeliveryModelsSection';
+import { TechEcosystemSection } from '../components/TechEcosystemSection';
+import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
+import { IconRenderer } from '../components/IconRenderer';
 import { SEO } from '../components/SEO';
-import { 
-  Globe, Code2, LineChart, Layout, Sparkles, Search, Compass, 
-  CheckCircle2, ArrowRight, MessageSquare, Zap 
-} from 'lucide-react';
+import { CheckCircle2, ArrowUpRight, Info } from 'lucide-react';
 
 export const ServicesPage: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedFilter, setSelectedFilter] = useState<string>('all');
 
-  const getServiceIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Globe': return <Globe className="w-8 h-8 text-[#0D7476]" />;
-      case 'Code2': return <Code2 className="w-8 h-8 text-[#0D7476]" />;
-      case 'LineChart': return <LineChart className="w-8 h-8 text-[#0D7476]" />;
-      case 'Layout': return <Layout className="w-8 h-8 text-[#0D7476]" />;
-      case 'Sparkles': return <Sparkles className="w-8 h-8 text-[#0D7476]" />;
-      case 'Search': return <Search className="w-8 h-8 text-[#0D7476]" />;
-      default: return <Compass className="w-8 h-8 text-[#0D7476]" />;
-    }
-  };
-
-  const filteredServices = selectedCategory === 'all' 
-    ? SERVICES 
-    : SERVICES.filter(s => s.id === selectedCategory);
+  const visibleServices =
+    selectedFilter === 'all'
+      ? CORE_SERVICES
+      : CORE_SERVICES.filter((s) => s.id === selectedFilter);
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Layanan Jasa Pembuatan Website & SEO Terbaik — Gizen Labs"
-        description="Paket & layanan jasa pembuatan website, aplikasi web, dan optimasi SEO (Search Engine Optimization) profesional dari Gizen Labs. Cepat, terstruktur, & SEO-friendly."
-        keywords="Jasa Website, Jasa SEO, Optimasi SEO Website, Jasa Website Murah, Jasa Website Terbaik, jasa website untuk bisnis, jasa website portofolio, jasa pembuatan website, Gizen Labs"
-        path="/services"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          "name": "Layanan Teknologi & Software Engineering Gizen Labs",
-          "itemListElement": SERVICES.map((service, index) => ({
-            "@type": "ListItem",
-            "position": index + 1,
-            "item": {
-              "@type": "Service",
-              "name": service.title,
-              "description": service.shortDescription,
-              "provider": {
-                "@type": "Organization",
-                "name": "Gizen Labs"
-              }
-            }
-          }))
-        }}
+        title="Solutions — AI Consulting, Automation, Digital Marketing & CRM | Gizen Labs"
+        description="Empat solusi inti Gizen Labs: AI Consulting & Business Strategy, AI Automation & Integration, Digital Marketing & Growth Operations, serta CRM & Customer Relationship Solutions."
+        keywords="AI Consulting, AI Automation & Integration, Digital Marketing Operations, CRM Solutions, Hybrid Delivery Model, Gizen Labs"
+        path="/solutions"
       />
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div className="bg-[#0B1E28] text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl border border-[#1FA6A6]/20 text-center">
-          <picture>
-            <source type="image/webp" srcSet="/hero-bg.webp" />
-            <img 
-              src="/hero-bg.jpg" 
-              alt="" 
-              width={1400}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/95 via-[#0B1E28]/85 to-[#0F3D4E]/90" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#1FA6A6]/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="max-w-3xl mx-auto relative z-10">
-            <span className="text-[#79B8B2] text-xs font-extrabold uppercase tracking-widest block mb-3">
-              Layanan Utama Gizen Labs
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Layanan Pengembangan Web & Desain.
-            </h1>
-            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed">
-              Setiap website dan aplikasi dikembangkan khusus menggunakan teknologi web modern (React, TypeScript, Tailwind CSS, Node.js) yang terstruktur, cepat, dan responsif.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Solutions · AI & Business Operations"
+        title="Empat Pilar Solusi untuk Menggerakkan Operasional & Pertumbuhan Bisnis."
+        description="Setiap layanan dirancang berangkat dari masalah bisnis aktual—lengkap dengan cakupan pekerjaan, deliverables nyata, dan pemisahan transparan antara biaya jasa Gizen Labs dan biaya platform pihak ketiga."
+      />
 
-      {/* Services Navigation Selector */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="flex flex-wrap items-center justify-center gap-2">
+      {/* Interactive Filter Bar */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter Solusi Utama"
+        >
           <button
-            onClick={() => setSelectedCategory('all')}
-            className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
-              selectedCategory === 'all'
-                ? 'bg-[#0F3D4E] text-white shadow-sm'
-                : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
+            type="button"
+            onClick={() => setSelectedFilter('all')}
+            className={`min-h-[42px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+              selectedFilter === 'all'
+                ? 'bg-[#0F3D4E] text-white'
+                : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
             }`}
           >
-            Semua Layanan ({SERVICES.length})
+            Semua Core Solutions ({CORE_SERVICES.length})
           </button>
 
-          {SERVICES.map((s) => (
+          {CORE_SERVICES.map((service) => (
             <button
-              key={s.id}
-              onClick={() => setSelectedCategory(s.id)}
-              className={`min-h-[48px] px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
-                selectedCategory === s.id
-                  ? 'bg-[#0F3D4E] text-white shadow-sm'
-                  : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:border-[#1FA6A6]'
+              key={service.id}
+              type="button"
+              onClick={() => setSelectedFilter(service.id)}
+              className={`min-h-[42px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                selectedFilter === service.id
+                  ? 'bg-[#0F3D4E] text-white'
+                  : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
               }`}
             >
-              {s.title}
+              {service.number}. {service.title}
             </button>
           ))}
         </div>
       </section>
 
-      {/* Services List Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 mb-20">
-        {filteredServices.map((service) => (
-          <div
-            key={service.id}
-            id={service.id}
-            className="bg-white rounded-3xl border border-[#D8E6E8] p-8 sm:p-12 shadow-sm hover:border-[#1FA6A6] transition-all"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column */}
-              <div className="lg:col-span-7">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-[#EAF4F5] border border-[#D8E6E8] flex items-center justify-center shrink-0">
-                    {getServiceIcon(service.icon)}
+      {/* Core Solutions — Hierarchical Editorial Alternating Layout */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 mb-20">
+        {visibleServices.map((service, index) => {
+          const isHighlightBand = index % 2 === 0;
+          return (
+            <article
+              key={service.id}
+              id={service.id}
+              className={`scroll-mt-24 rounded-2xl border p-7 sm:p-10 lg:p-12 ${
+                isHighlightBand
+                  ? 'bg-white border-[#D8E6E8]'
+                  : 'bg-[#EFF5F6] border-[#D8E6E8]'
+              }`}
+            >
+              {/* Top Header Row */}
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#D8E6E8]">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#0F3D4E] text-white flex items-center justify-center shrink-0">
+                    <IconRenderer name={service.icon} className="w-6 h-6 text-[#79B8B2]" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-bold text-[#0D7476] uppercase tracking-wider block">
-                      Lingkup Layanan
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3D4E]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
+                      <span className="font-mono tabular-nums">Service {service.number}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{service.subtitle}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{service.deliveryModes.join(' / ')}</span>
+                    </div>
+                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E]">
                       {service.title}
                     </h2>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#4F5B66] leading-relaxed mb-6">
-                  {service.fullDescription}
-                </p>
+                <Link
+                  to={`/konsultasi-proyek?solution=${encodeURIComponent(service.title)}`}
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <span>Konsultasi Layanan Ini</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
+                </Link>
+              </div>
 
-                <div className="mb-8">
-                  <h3 className="text-xs font-bold uppercase text-[#0F3D4E] tracking-wider mb-3">
-                    Fitur & Cakupan Pengerjaan
+              {/* Description & Problem -> Solution Row */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+                <div className="lg:col-span-6 space-y-5">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                      Deskripsi Layanan
+                    </h3>
+                    <p className="text-sm text-[#4F5B66] leading-relaxed">
+                      {service.fullDescription}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                      Masalah Pelanggan yang Diselesaikan
+                    </h3>
+                    <ul className="space-y-2">
+                      {service.customerProblems.map((prob) => (
+                        <li
+                          key={prob}
+                          className="flex items-start gap-2.5 text-sm text-[#4F5B66]"
+                        >
+                          <span className="font-mono text-xs font-bold text-[#0D7476] mt-0.5">
+                            —
+                          </span>
+                          <span>{prob}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 space-y-5">
+                  <div className="p-5 rounded-xl bg-white border border-[#D8E6E8]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
+                      Solusi &amp; Cara Pengerjaan
+                    </h3>
+                    <p className="text-sm text-[#17202A] leading-relaxed mb-3">
+                      {service.solutionApproach}
+                    </p>
+                    <p className="text-xs text-[#4F5B66]">
+                      <strong>Model Delivery Tersedia:</strong>{' '}
+                      {service.deliveryModes.join(', ')}
+                    </p>
+                  </div>
+
+                  {service.commercialNote && (
+                    <div className="p-4 rounded-xl bg-[#0F3D4E] text-white flex items-start gap-3 text-xs leading-relaxed">
+                      <Info className="w-4 h-4 text-[#79B8B2] shrink-0 mt-0.5" />
+                      <p>{service.commercialNote}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Capabilities & Deliverables Split */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-[#D8E6E8]">
+                <div className="lg:col-span-7">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-3">
+                    Cakupan Layanan
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {service.capabilities.map((cap) => (
-                      <div key={cap} className="flex items-center gap-2 text-xs text-[#17202A] bg-[#F7FAFB] p-2.5 rounded-xl border border-[#D8E6E8]">
-                        <CheckCircle2 className="w-4 h-4 text-[#18A67E] shrink-0" />
+                      <div
+                        key={cap}
+                        className="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#D8E6E8] text-xs font-medium text-[#17202A]"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#0D7476] shrink-0" />
                         <span>{cap}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              {/* Right Column: Key Benefits & CTA */}
-              <div className="lg:col-span-5 bg-[#F7FAFB] p-6 sm:p-8 rounded-2xl border border-[#D8E6E8] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-extrabold text-[#0F3D4E] uppercase tracking-wider">
-                      Keunggulan Layanan
-                    </h3>
-                    <span className="px-2.5 py-1 rounded-md bg-[#0F3D4E] text-white text-[11px] font-bold">
-                      {service.metrics}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-3 mb-6">
-                    {service.keyBenefits.map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-2.5 text-xs text-[#4F5B66]">
-                        <Zap className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mb-6">
-                    <h4 className="text-[11px] font-bold text-[#0F3D4E] uppercase tracking-wider mb-2">
-                      Teknologi Yang Digunakan
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.techStack.map((tech) => (
-                        <span key={tech} className="px-2.5 py-1 rounded-md bg-white border border-[#D8E6E8] text-[#0F3D4E] text-[11px] font-semibold">
-                          {tech}
-                        </span>
+                <div className="lg:col-span-5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-3">
+                    Output / Deliverables
+                  </h3>
+                  <div className="p-5 rounded-xl bg-white border border-[#D8E6E8]">
+                    <ul className="space-y-2.5">
+                      {service.deliverables.map((del) => (
+                        <li
+                          key={del}
+                          className="flex items-start gap-2.5 text-xs font-semibold text-[#0F3D4E]"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#18A67E] shrink-0 mt-0.5" />
+                          <span>{del}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
-
-                <a
-                  href={getWhatsAppUrl(`Assalamualaikum Gizen Labs, saya ingin berkonsultasi mengenai layanan ${service.title}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-                  <span>Konsultasi {service.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-80" />
-                </a>
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          );
+        })}
       </section>
 
-      {/* Direct Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#0F3D4E] text-white p-10 rounded-3xl shadow-xl">
-          <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Ingin Mendiskusikan Kebutuhan Website atau Sistem Anda?</h2>
-          <p className="text-sm text-[#EAF4F5] max-w-xl mx-auto mb-6">
-            Kami siap memberikan penjelasan teknis dan saran pengerjaan yang sesuai dengan kebutuhan dan anggaran proyek Anda.
-          </p>
-          <a
-            href={COMPANY_DETAILS.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-[48px] gap-2 px-6 py-3 rounded-xl bg-[#1FA6A6] text-[#0F3D4E] font-bold text-xs shadow-md hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Konsultasi Langsung via WhatsApp</span>
-          </a>
+      {/* Hybrid Delivery Models */}
+      <section className="py-20 bg-white border-t border-[#D8E6E8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">
+              Service Delivery Model
+            </p>
+            <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
+              Pilih Skema Kerja Sama Sesuai Kebutuhan Bisnis Anda.
+            </h2>
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              Gizen Labs menerapkan model layanan hybrid: konsultasi satu kali, implementasi berbasis scope, atau pengelolaan operasional berkelanjutan.
+            </p>
+          </div>
+          <DeliveryModelsSection />
         </div>
       </section>
+
+      {/* Supporting Services (Explicitly Secondary) */}
+      <section
+        id="supporting-services"
+        className="py-20 bg-[#F7FAFB] border-t border-[#D8E6E8] scroll-mt-24"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">
+              Supporting Services
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
+              Layanan Pendukung Saat Dibutuhkan Sistem Anda.
+            </h2>
+            <p className="text-sm text-[#4F5B66] leading-relaxed">
+              Selain empat solusi inti di atas, kami menyediakan layanan pendukung berikut apabila evaluasi kebutuhan menunjukkan relevansinya dengan tujuan bisnis Anda.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SUPPORTING_SERVICES.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-xl border border-[#D8E6E8] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-9 h-9 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E] mb-4">
+                    <IconRenderer name={item.icon} className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-heading text-base font-bold text-[#0F3D4E] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#4F5B66] leading-relaxed mb-4">
+                    {item.description}
+                  </p>
+                </div>
+                <p className="pt-3 border-t border-[#D8E6E8]/70 text-[11px] text-[#0D7476] font-medium">
+                  {item.whenRelevant}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tool-Agnostic Tech & Cost Separation Policy */}
+      <TechEcosystemSection showCostPolicy={true} />
+
+      <ConsultationCtaBanner />
     </div>
   );
 };

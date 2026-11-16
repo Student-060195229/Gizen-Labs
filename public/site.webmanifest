@@ -1,5 +1,5 @@
 {
-  "name": "Gizen Labs — Enterprise Software Engineering",
+  "name": "Gizen Labs — AI & Business Solutions Partner",
   "short_name": "Gizen Labs",
   "icons": [
     {
@@ -14,7 +14,7 @@
     }
   ],
   "theme_color": "#0F3D4E",
-  "background_color": "#0F3D4E",
+  "background_color": "#0B1E28",
   "display": "standalone",
   "start_url": "/",
   "orientation": "portrait"

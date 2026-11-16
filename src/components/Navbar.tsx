@@ -1,54 +1,26 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, MessageSquare, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
-
-const MAIN_DESKTOP_LINKS = [
-  { label: 'Beranda', href: '/' },
-  { label: 'Layanan', href: '/services' },
-  { label: 'Proses Kerja', href: '/process' },
-  { label: 'Tentang Kami', href: '/about' },
-];
-
-const DROPDOWN_LINKS = [
-  { label: 'Portofolio', href: '/portfolio' },
-  { label: 'Keunggulan', href: '/why-us' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Kontak Kami', href: '/contact' },
-];
-
-const MOBILE_NAVIGATION_LINKS = [
-  { label: 'Beranda', href: '/' },
-  { label: 'Layanan', href: '/services' },
-  { label: 'Proses Kerja', href: '/process' },
-  { label: 'Tentang Kami', href: '/about' },
-  { label: 'Portofolio', href: '/portfolio' },
-  { label: 'Keunggulan', href: '/why-us' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Kontak Kami', href: '/contact' },
-];
+import { NAVIGATION_LINKS } from '../data/gizenData';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setDropdownOpen(false);
   }, [location.pathname]);
 
-  // Lock background scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -60,168 +32,120 @@ export const Navbar: React.FC = () => {
     };
   }, [mobileMenuOpen]);
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const isDropdownActive = DROPDOWN_LINKS.some((item) => item.href === location.pathname);
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
         isScrolled
-          ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-[#D8E6E8] py-3'
-          : 'bg-[#F7FAFB]/80 backdrop-blur-sm border-b border-[#D8E6E8]/50 py-4'
+          ? 'bg-white/95 backdrop-blur-md border-b border-[#D8E6E8] shadow-xs'
+          : 'bg-[#F7FAFB]/95 backdrop-blur-sm border-b border-[#D8E6E8]/70'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group cursor-pointer">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#D8E6E8] bg-white shadow-sm group-hover:shadow-md group-hover:border-[#1FA6A6] transition-all duration-300 p-0.5 shrink-0">
-              <Logo className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <div>
-              <span className="font-extrabold text-xl tracking-tight text-[#0F3D4E] group-hover:text-[#0D7476] transition-colors">
-                Gizen<span className="text-[#0D7476]">Labs</span>
-              </span>
-              <span className="block text-[10px] font-semibold text-[#4F5B66] tracking-wider uppercase">
-                Digital Solutions
-              </span>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6 lg:gap-8">
+        {/* Zone 1: Brand Lockup with Unmodified Original Logo */}
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
+          aria-label="Gizen Labs Home"
+        >
+          <span className="w-9 h-9 rounded-lg overflow-hidden bg-white border border-[#D8E6E8] p-0.5 flex items-center justify-center shrink-0">
+            <Logo className="w-full h-full object-contain" alt="Gizen Labs Logo" />
+          </span>
+          <span className="font-heading font-extrabold text-lg tracking-tight text-[#0F3D4E] whitespace-nowrap">
+            Gizen<span className="text-[#0D7476]">Labs</span>
+          </span>
+        </Link>
+
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6 text-[13px] font-semibold"
+        >
+          {NAVIGATION_LINKS.map((link) => (
+            <NavLink
+              key={link.href}
+              to={link.href}
+              className={({ isActive }) =>
+                `relative py-2 whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  isActive
+                    ? 'text-[#0F3D4E] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#0D7476]'
+                    : 'text-[#4F5B66] hover:text-[#0F3D4E]'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Zone 3: Single Primary Action */}
+        <div className="hidden lg:flex items-center shrink-0">
+          <Link
+            to="/konsultasi-proyek"
+            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150"
+          >
+            <span>Book a Consultation</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#79B8B2]" />
           </Link>
+        </div>
 
-          {/* Desktop Navigation Links */}
-          <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-white/70 px-2 lg:px-3 py-1 lg:py-1.5 rounded-full border border-[#D8E6E8]">
-            {MAIN_DESKTOP_LINKS.map((link) => (
-              <NavLink
-                key={link.href}
-                to={link.href}
-                className={({ isActive }) =>
-                  `inline-flex items-center justify-center min-h-[40px] md:min-h-[44px] px-3 lg:px-4 py-1.5 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#0F3D4E] text-white shadow-xs'
-                      : 'text-[#334155] hover:text-[#0F3D4E] hover:bg-[#EAF4F5]'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-
-            {/* Dropdown Menu "Lainnya" */}
-            <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setDropdownOpen((prev) => !prev)}
-                className={`inline-flex items-center justify-center gap-1 min-h-[40px] md:min-h-[44px] px-3 lg:px-4 py-1.5 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] whitespace-nowrap cursor-pointer ${
-                  isDropdownActive
-                    ? 'bg-[#0F3D4E] text-white shadow-xs'
-                    : 'text-[#334155] hover:text-[#0F3D4E] hover:bg-[#EAF4F5]'
-                }`}
-                aria-expanded={dropdownOpen}
-                aria-haspopup="true"
-              >
-                <span>Lainnya</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    dropdownOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {/* Dropdown Card */}
-              {dropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 w-44 bg-white border border-[#D8E6E8] rounded-2xl shadow-xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                  {DROPDOWN_LINKS.map((item) => (
-                    <NavLink
-                      key={item.href}
-                      to={item.href}
-                      onClick={() => setDropdownOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center px-4 py-2 text-xs font-medium transition-colors ${
-                          isActive
-                            ? 'bg-[#EAF4F5] text-[#0F3D4E] font-bold'
-                            : 'text-[#334155] hover:bg-[#F7FAFB] hover:text-[#0F3D4E]'
-                        }`
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  ))}
-                </div>
-              )}
-            </div>
-          </nav>
-
-          {/* Right Action CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              to="/konsultasi-proyek"
-              className="inline-flex items-center justify-center min-h-[48px] gap-2 px-4 lg:px-5 py-2.5 rounded-xl bg-[#0F3D4E] hover:bg-[#1FA6A6] text-white text-xs font-bold transition-all duration-200 shadow-sm cursor-pointer hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] whitespace-nowrap"
-            >
-              <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-              <span>Konsultasi Proyek</span>
-              <ArrowUpRight className="w-4 h-4 opacity-80" />
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-w-[48px] min-h-[48px] flex items-center justify-center p-3 rounded-xl text-[#0F3D4E] hover:bg-[#EAF4F5] border border-[#D8E6E8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
-              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        {/* Mobile / Tablet Trigger */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#0F3D4E] bg-white border border-[#D8E6E8] hover:border-[#0D7476] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <nav aria-label="Navigasi Seluler" className="md:hidden bg-white border-b border-[#D8E6E8] shadow-xl px-4 pt-3 pb-6 animate-in slide-in-from-top-2 duration-200">
+        <nav
+          aria-label="Mobile Navigation"
+          className="lg:hidden bg-white border-b border-[#D8E6E8] shadow-lg px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto"
+        >
           <div className="flex flex-col space-y-1 mb-4">
-            {MOBILE_NAVIGATION_LINKS.map((link) => (
+            {NAVIGATION_LINKS.map((link) => (
               <NavLink
                 key={link.href}
                 to={link.href}
                 className={({ isActive }) =>
-                  `inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E] ${
+                  `inline-flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#0F3D4E] text-white'
-                      : 'text-[#1D1F23] hover:bg-[#EAF4F5]'
+                      ? 'bg-[#EFF5F6] text-[#0F3D4E]'
+                      : 'text-[#4F5B66] hover:bg-[#F7FAFB] hover:text-[#0F3D4E]'
                   }`
                 }
               >
                 {link.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/faq"
+              className={({ isActive }) =>
+                `inline-flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#EFF5F6] text-[#0F3D4E]'
+                    : 'text-[#4F5B66] hover:bg-[#F7FAFB] hover:text-[#0F3D4E]'
+                }`
+              }
+            >
+              FAQ
+            </NavLink>
           </div>
 
-          <div className="pt-3 border-t border-[#D8E6E8] flex flex-col gap-2.5">
+          <div className="pt-3 border-t border-[#D8E6E8]">
             <Link
               to="/konsultasi-proyek"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#0F3D4E] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D4E]"
+              className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-[#79B8B2]" />
-              <span>Konsultasi Proyek (Form Order)</span>
-              <ArrowUpRight className="w-4 h-4 opacity-80" />
+              <span>Book a Consultation</span>
+              <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
             </Link>
           </div>
         </nav>

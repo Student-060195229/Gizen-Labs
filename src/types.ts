@@ -1,27 +1,98 @@
-export interface ServiceItem {
-  id: string;
-  title: string;
-  shortDescription: string;
-  fullDescription: string;
-  icon: string;
-  capabilities: string[];
-  keyBenefits: string[];
-  techStack: string[];
-  metrics: string;
+export interface NavItem {
+  label: string;
+  href: string;
 }
 
-export interface PortfolioProject {
+export interface BusinessProblem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  impact: string;
+  recommendedSolution: string;
+  solutionId: string;
+}
+
+export interface CoreServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  shortDescription: string;
+  fullDescription: string;
+  customerProblems: string[];
+  solutionApproach: string;
+  capabilities: string[];
+  deliverables: string[];
+  deliveryModes: ('Consulting' | 'Implementation' | 'Managed Services')[];
+  commercialNote?: string;
+  icon: string;
+}
+
+export interface SupportingServiceItem {
   id: string;
   title: string;
-  client: string;
-  clientType: 'Small & Medium Business' | 'Enterprise' | 'Startup' | 'Government' | 'Organization';
-  category: 'Software Engineering' | 'Digital Transformation' | 'Business Intelligence' | 'Technology Consulting' | 'UI/UX & Product Design' | 'Emerging Technology';
   description: string;
-  challenge: string;
-  solution: string;
+  whenRelevant: string;
+  icon: string;
+}
+
+export interface DeliveryModel {
+  id: string;
+  code: 'A' | 'B' | 'C';
+  name: string;
+  subtitle: string;
+  description: string;
+  engagementBasis: string;
+  examples: string[];
+  icon: string;
+}
+
+export interface TechToolItem {
+  name: string;
+  role: string;
+  description: string;
+}
+
+export interface TechCategory {
+  id: string;
+  category: string;
+  icon: string;
+  summary: string;
+  tools: TechToolItem[];
+}
+
+export interface TransparencyCostItem {
+  id: string;
+  label: string;
+  paidTo: string;
+  description: string;
+}
+
+export type CaseStudyStatus =
+  | 'Concept Project'
+  | 'Product Demonstration'
+  | 'Supporting Digital Implementation';
+
+export interface CaseStudyItem {
+  id: string;
+  title: string;
+  statusLabel: CaseStudyStatus;
+  isAiProject: boolean;
+  category:
+    | 'AI Automation'
+    | 'CRM & Sales Pipeline'
+    | 'Digital Marketing Ops'
+    | 'AI Consulting'
+    | 'Web & System Foundation';
+  clientContext: string;
+  overview: string;
+  businessChallenge: string;
+  proposedSolution: string;
+  techUsed: string[];
+  implementationProcess: string[];
+  deliverables: string[];
   results: string[];
-  metricsHighlight: string;
-  techStack: string[];
   imageUrl: string;
   featured?: boolean;
 }
@@ -37,49 +108,34 @@ export interface ProcessStep {
 
 export interface WhyUsPillar {
   id: string;
+  number: string;
   title: string;
   description: string;
   highlight: string;
   icon: string;
 }
 
-export interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  organization: string;
-  clientCategory: 'Enterprise' | 'SMB' | 'Startup' | 'Government';
-  avatar: string;
-  rating: number;
-  impactMetric: string;
-}
-
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-  category: 'General' | 'Engineering' | 'Consulting' | 'Security & Compliance' | 'Process';
-}
-
-export interface StatItem {
-  label: string;
-  value: number;
-  suffix: string;
-  description: string;
-  icon: string;
-}
-
 export interface TargetClientGroup {
   id: string;
   name: string;
+  segment: 'Primary' | 'Secondary';
   description: string;
   painPoints: string[];
   gizenSolution: string;
   icon: string;
 }
 
-export interface NavItem {
-  label: string;
-  href: string;
+export interface InsightCategory {
+  id: string;
+  name: string;
+  description: string;
+  plannedTopics: string[];
+  icon: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: 'Umum' | 'Solusi & Layanan' | 'Tools & Biaya' | 'Proses & Kepemilikan';
 }

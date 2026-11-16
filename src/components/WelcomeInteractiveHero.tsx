@@ -1,85 +1,80 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/gizenData';
-import { MessageSquare, ArrowRight } from 'lucide-react';
-import { Logo } from './Logo';
+import { VISUAL_ASSETS } from '../assets/visuals';
 
 export const WelcomeInteractiveHero: React.FC = () => {
   return (
-    <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden bg-[#0B1E28]">
-      {/* High Quality Background Image with Contrast Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://lh3.googleusercontent.com/d/1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy" 
-          alt="Gizen Labs Hero Background" 
-          aria-hidden="true"
-          width={1920}
-          height={1080}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover object-center opacity-85 transition-opacity duration-300"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "https://drive.google.com/thumbnail?id=1WGu5Sx0x6glzgf312p-9IFwmh9GjupNy&sz=w1920";
-          }}
-        />
-        {/* High-Contrast Dual-Layer Scrim for Perfect Typography Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E28]/80 via-[#0B1E28]/65 to-[#0B1E28]" />
-        <div className="absolute inset-0 bg-black/25" />
-      </div>
+    <section className="relative bg-[#0B1E28] text-white pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
+      <div className="absolute inset-0 bg-architectural-grid-dark opacity-50 pointer-events-none" />
 
-      {/* Subtle Ambient Glow */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#1FA6A6]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Value Proposition & Primary Action */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            <p className="text-xs font-semibold tracking-wide text-[#9CC8C3] mb-4">
+              {COMPANY_DETAILS.name} · {COMPANY_DETAILS.category}
+            </p>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        {/* Logo Badge Header */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/85 backdrop-blur-md border border-white/20 shadow-xl mb-8">
-          <div className="w-6 h-6 rounded-md overflow-hidden bg-white p-0.5 border border-[#1FA6A6]/50 shrink-0 shadow-xs">
-            <Logo className="w-full h-full object-contain" />
+            <h1 className="font-heading font-extrabold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)] text-balance mb-5">
+              Make AI Work for{' '}
+              <span className="text-[#79B8B2]">Your Business.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed mb-3 max-w-xl">
+              {COMPANY_DETAILS.heroSubcopyId}
+            </p>
+            <p className="text-sm text-[#9CC8C3]/90 leading-relaxed mb-8 max-w-xl">
+              {COMPANY_DETAILS.heroSubcopyEn}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+              <Link
+                to="/konsultasi-proyek"
+                className="min-h-[48px] px-6 py-3.5 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150"
+              >
+                <span>Book a Consultation</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                to="/solutions"
+                className="min-h-[48px] px-6 py-3.5 rounded-lg border border-white/25 hover:border-white/50 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150"
+              >
+                <span>Explore Our Solutions</span>
+                <ArrowRight className="w-4 h-4 text-[#79B8B2]" />
+              </Link>
+            </div>
+
+            <div className="pt-6 border-t border-white/10 text-xs text-[#D8E6E8]/80 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="font-semibold text-white">Dipercaya untuk kebutuhan:</span>
+              <span>UMKM &amp; Usaha Lokal</span>
+              <span aria-hidden="true">·</span>
+              <span>E-Commerce</span>
+              <span aria-hidden="true">·</span>
+              <span>Bisnis Jasa</span>
+              <span aria-hidden="true">·</span>
+              <span>Perusahaan Berkembang</span>
+            </div>
           </div>
-          <span className="text-xs font-semibold text-white tracking-wide">
-            Membangun teknologi. Menyederhanakan bisnis.
-          </span>
-          <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse ml-0.5" />
-        </div>
 
-        {/* Main Headline */}
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] mb-6 drop-shadow-md">
-          Pengembangan Website & <br />
-          <span className="bg-gradient-to-r from-[#2DD4BF] via-[#38BDF8] to-[#A7F3D0] bg-clip-text text-transparent">
-            Aplikasi Web Terstruktur
-          </span>
-        </h1>
-
-        {/* Paragraph Description */}
-        <p className="text-base sm:text-lg text-slate-100 leading-relaxed max-w-2xl mx-auto mb-10 font-normal drop-shadow-sm">
-          Kami merancang dan membangun website profil usaha, landing page, aplikasi web kustom, serta dashboard visualisasi data berdaya muat cepat, responsif, dan mudah dioperasikan.
-        </p>
-
-        {/* Call to Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={COMPANY_DETAILS.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-[#1FA6A6] hover:bg-[#158080] text-white font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-2.5 shadow-xl shadow-[#1FA6A6]/30 cursor-pointer hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <MessageSquare className="w-4 h-4 text-white" />
-            <span>Konsultasi Langsung via WhatsApp</span>
-            <ArrowRight className="w-4 h-4 text-white" />
-          </a>
-
-          <Link
-            to="/services"
-            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-xl bg-slate-900/80 backdrop-blur-md text-white border border-white/25 hover:border-white/50 hover:bg-slate-800/90 font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <span>Lihat Semua Layanan</span>
-            <ArrowRight className="w-4 h-4 text-[#38BDF8]" />
-          </Link>
+          {/* Right Column: Clean Editorial Hero Visual */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0F2A37] shadow-2xl">
+              <img
+                src={VISUAL_ASSETS.heroConnectedWorkflows}
+                alt="Ruang konsultasi strategi bisnis dan sistem digital Gizen Labs"
+                width={1376}
+                height={768}
+                loading="eager"
+                fetchPriority="high"
+                className="w-full h-64 sm:h-80 lg:h-[420px] object-cover object-center"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
-

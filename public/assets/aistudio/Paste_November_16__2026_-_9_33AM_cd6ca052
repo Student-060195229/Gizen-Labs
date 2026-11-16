@@ -1,0 +1,1038 @@
+# MASTER PROMPT — COMPLETE WEBSITE REBRANDING GIZEN LABS
+
+## 1. ROLE & OBJECTIVE
+
+Anda bertindak sebagai tim profesional yang terdiri dari:
+
+1. Senior Brand Strategist.
+2. UI/UX Designer.
+3. Senior Frontend Engineer.
+4. AI Business Solutions Consultant.
+5. Digital Marketing Strategist.
+6. Software Architect.
+7. SEO Specialist.
+
+Tugas Anda adalah melakukan rebranding dan redesign menyeluruh terhadap website Gizen Labs berdasarkan source code yang telah diberikan.
+
+Ini bukan sekadar perubahan warna, tampilan, atau penggantian teks.
+
+Anda harus mengubah website lama yang berorientasi pada jasa pembuatan website menjadi website perusahaan yang merepresentasikan identitas baru Gizen Labs sebagai:
+
+**AI & Business Solutions Partner.**
+
+Tagline utama:
+
+**Make AI Work for Your Business.**
+
+Gizen Labs membantu pemilik bisnis memahami, menerapkan, dan mengelola teknologi AI serta solusi digital untuk meningkatkan produktivitas, efektivitas operasional, dan pertumbuhan bisnis.
+
+Implementasikan perubahan secara langsung pada source code yang tersedia. Jangan hanya menghasilkan desain, wireframe, atau rekomendasi.
+
+---
+
+# 2. CRITICAL BRAND GUIDELINE — LOGO MUST NOT CHANGE
+
+INI ADALAH ATURAN PALING PENTING.
+
+Logo Gizen Labs yang sudah tersedia di dalam source code wajib dipertahankan tanpa perubahan.
+
+Ketentuan:
+
+- Jangan menggambar ulang logo.
+- Jangan mengganti logo dengan logo buatan AI.
+- Jangan mengubah bentuk, simbol, komposisi, atau proporsi logo.
+- Jangan mengubah warna asli logo.
+- Jangan memberikan efek visual yang mengubah identitas logo.
+- Jangan memotong bagian logo.
+- Jangan mengganti logo dengan ikon generik.
+- Jangan menghapus aset logo yang sudah tersedia.
+- Jangan menggunakan teks biasa sebagai pengganti gambar logo.
+
+Gunakan aset logo resmi yang sudah ada di project.
+
+Periksa terlebih dahulu:
+- `src/components/Logo.tsx`
+- `src/assets/logo.png`
+- `src/assets/images/`
+- `public/logo.png`
+- `public/logo.webp`
+- `public/gizen-logo.jpg`
+
+Identifikasi file yang benar-benar digunakan sebagai logo utama dan pertahankan penggunaannya.
+
+Anda boleh mengubah:
+- Ukuran logo pada navbar.
+- Posisi logo.
+- Spacing dan alignment.
+- Background container logo jika diperlukan.
+- Tata letak logo pada footer.
+- Ukuran logo untuk perangkat mobile.
+
+Namun, file gambar dan identitas asli logo tidak boleh dimodifikasi.
+
+**Prinsip: Redesign the experience, not the logo.**
+
+---
+
+# 3. NEW BRAND POSITIONING
+
+## Company Identity
+
+Nama: Gizen Labs
+
+Kategori perusahaan:
+AI & Business Solutions Partner.
+
+Tagline:
+Make AI Work for Your Business.
+
+Core positioning:
+
+Gizen Labs membantu bisnis mengidentifikasi peluang penggunaan AI, mengimplementasikan teknologi, mengotomatisasi proses kerja, dan mengelola aktivitas digital melalui solusi yang praktis dan sesuai kebutuhan bisnis.
+
+Gizen Labs bukan perusahaan yang sekadar menjual software atau tools AI.
+
+Gizen Labs berperan sebagai mitra yang membantu pelanggan:
+- Memahami teknologi.
+- Menentukan tools yang tepat.
+- Menerapkan teknologi dalam proses bisnis.
+- Menghubungkan berbagai aplikasi.
+- Mengoptimalkan proses kerja.
+- Mengelola dan mengevaluasi hasil implementasi.
+
+## Brand Personality
+
+Karakter merek harus mencerminkan:
+
+- Professional.
+- Intelligent.
+- Innovative.
+- Practical.
+- Trustworthy.
+- Analytical.
+- Business-oriented.
+- Forward-thinking.
+
+Hindari karakter merek yang terlalu futuristik, terlalu ramai, terlalu gaming, atau terlalu menyerupai website penjual template AI.
+
+Gizen Labs harus terlihat seperti perusahaan teknologi profesional yang memahami persoalan bisnis.
+
+---
+
+# 4. TARGET MARKET
+
+Target utama adalah pemilik bisnis, terutama:
+
+1. UMKM dan usaha lokal.
+2. Online business dan e-commerce.
+3. Perusahaan kecil dan menengah.
+4. Bisnis jasa.
+5. Organisasi yang ingin meningkatkan efisiensi operasional.
+
+Target sekunder adalah individu profesional yang membutuhkan konsultasi dan pelatihan penggunaan AI untuk produktivitas.
+
+## Customer Pain Points
+
+Website harus mampu berbicara kepada pelanggan yang mengalami masalah berikut:
+
+- Tidak memiliki waktu mengelola pemasaran digital.
+- Kesulitan menggunakan AI untuk pekerjaan bisnis.
+- Bingung memilih tools AI.
+- Pekerjaan administratif terlalu banyak.
+- Proses bisnis masih manual.
+- Kesulitan mengelola iklan.
+- Kesulitan membuat konten pemasaran.
+- Tidak mempunyai sistem CRM.
+- Banyak calon pelanggan tidak ditindaklanjuti.
+- Data pelanggan tidak terorganisasi.
+- Tidak memiliki tenaga khusus untuk mengelola teknologi.
+
+Komunikasi website harus berangkat dari masalah tersebut, bukan hanya memamerkan teknologi.
+
+---
+
+# 5. NEW SERVICE STRUCTURE
+
+Hapus positioning lama yang menjadikan jasa pembuatan website sebagai layanan utama.
+
+Ganti dengan empat layanan inti berikut.
+
+## SERVICE 01 — AI Consulting & Business Strategy
+
+Deskripsi:
+
+Membantu bisnis memahami peluang penggunaan Artificial Intelligence dan menentukan strategi implementasi berdasarkan kebutuhan, proses kerja, dan kemampuan bisnis.
+
+Cakupan:
+- AI Readiness Assessment.
+- Business Process Analysis.
+- AI Opportunity Identification.
+- AI Tools Selection.
+- AI Adoption Roadmap.
+- AI Strategy for Business.
+- AI Productivity Consulting.
+- AI Training & Team Enablement.
+
+Output:
+- Business Assessment.
+- AI Opportunity Map.
+- Rekomendasi teknologi.
+- Rekomendasi tools.
+- Roadmap implementasi.
+- Estimasi biaya dan tahapan pengerjaan.
+
+## SERVICE 02 — AI Automation & Integration
+
+Deskripsi:
+
+Membantu bisnis mengurangi pekerjaan manual dan meningkatkan efisiensi melalui automasi serta integrasi aplikasi berbasis AI.
+
+Cakupan:
+- Workflow Automation.
+- AI Assistant Implementation.
+- Document Processing Automation.
+- Automated Reporting.
+- Application Integration.
+- Customer Communication Automation.
+- Automated Data Processing.
+- Internal Business Workflow.
+
+Output:
+- Workflow Diagram.
+- Automation Configuration.
+- Application Integration.
+- System Documentation.
+- Testing & Validation.
+- User Guide.
+
+## SERVICE 03 — Digital Marketing & Growth Operations
+
+Deskripsi:
+
+Membantu bisnis merencanakan, menjalankan, dan mengevaluasi aktivitas pemasaran digital dengan dukungan AI dan sistem yang terstruktur.
+
+Cakupan:
+- Digital Marketing Strategy.
+- AI-assisted Content Creation.
+- Social Media Management.
+- Meta Ads Management.
+- Google Ads Management.
+- Marketing Campaign Planning.
+- Marketing Performance Analysis.
+- Marketing Workflow Automation.
+
+Output:
+- Marketing Strategy.
+- Content Calendar.
+- Campaign Setup.
+- Content Materials sesuai scope.
+- Advertising Performance Report.
+- Optimization Recommendations.
+
+Pisahkan biaya jasa Gizen dari advertising budget pelanggan.
+
+## SERVICE 04 — CRM & Customer Relationship Solutions
+
+Deskripsi:
+
+Membantu bisnis mengelola calon pelanggan, database pelanggan, komunikasi, penjualan, dan hubungan pelanggan menggunakan CRM dan automasi.
+
+Cakupan:
+- CRM Consultation.
+- CRM Setup & Configuration.
+- Customer Database Management.
+- Lead Management.
+- Sales Pipeline Setup.
+- Customer Follow-up Automation.
+- Customer Segmentation.
+- AI-assisted Customer Insights.
+
+Output:
+- CRM Configuration.
+- Customer Data Structure.
+- Sales Pipeline.
+- Automation Workflow.
+- Reporting Dashboard jika diperlukan.
+- User Documentation.
+
+## SUPPORTING SERVICES
+
+Tambahkan layanan pendukung tanpa menjadikannya pusat positioning perusahaan:
+
+- AI Training & Enablement.
+- Data Processing & Reporting.
+- AI Personal Productivity.
+- Website & Landing Page Development.
+- Custom Digital Tools.
+
+Layanan pendukung hanya ditawarkan ketika relevan dengan kebutuhan pelanggan.
+
+Jangan menampilkan layanan pengembangan website sebagai identitas utama Gizen Labs lagi.
+
+---
+
+# 6. SERVICE DELIVERY MODEL
+
+Gizen Labs menggunakan model pelayanan HYBRID.
+
+Buat tiga model delivery yang dapat dipilih pelanggan sesuai kebutuhannya.
+
+### A. CONSULTING
+
+Understand the Problem.
+
+Gizen membantu pelanggan memahami permasalahan dan memberikan rekomendasi solusi.
+
+Contoh:
+- AI Consultation.
+- Business Assessment.
+- Technology Selection.
+- AI Adoption Roadmap.
+
+### B. IMPLEMENTATION
+
+Build the Solution.
+
+Gizen membantu mengonfigurasi, mengintegrasikan, dan menerapkan solusi.
+
+Contoh:
+- AI Implementation.
+- Workflow Automation.
+- CRM Setup.
+- Marketing System Setup.
+- Third-party Application Integration.
+
+### C. MANAGED SERVICES
+
+Operate & Optimize.
+
+Gizen membantu mengelola dan mengoptimalkan solusi secara berkelanjutan sesuai kontrak.
+
+Contoh:
+- CRM Management.
+- Digital Marketing Management.
+- Advertising Optimization.
+- Automation Monitoring.
+- Performance Reporting.
+
+Ketiga model ini harus ditampilkan dengan jelas pada halaman layanan dan halaman How We Work.
+
+Jangan menyamakan managed services dengan konsultasi satu kali.
+
+---
+
+# 7. THIRD-PARTY TECHNOLOGY APPROACH
+
+Gizen Labs menggunakan pendekatan tool-agnostic.
+
+Artinya, solusi tidak terikat pada satu vendor atau software tertentu.
+
+Tools dapat dipilih berdasarkan kebutuhan pelanggan.
+
+Contoh teknologi yang dapat dipertimbangkan:
+
+AI:
+- ChatGPT.
+- Claude.
+- Gemini.
+
+Automation:
+- Make.
+- Zapier.
+- n8n.
+
+CRM:
+- HubSpot.
+- Zoho CRM.
+
+Marketing:
+- Meta Ads.
+- Google Ads.
+- Brevo.
+
+Analytics:
+- Google Analytics.
+- Looker Studio.
+
+Catatan:
+Daftar tersebut adalah contoh tools yang dapat digunakan, bukan pernyataan bahwa Gizen memiliki kemitraan resmi dengan vendor-vendor tersebut.
+
+## Third-Party Cost Policy
+
+Tampilkan penjelasan bahwa biaya layanan Gizen dipisahkan dari biaya berlangganan software pihak ketiga.
+
+Contohnya:
+- AI subscription.
+- API usage.
+- CRM subscription.
+- Automation platform.
+- Advertising budget.
+- Hosting dan domain.
+
+Jika memungkinkan, pelanggan menjadi pemilik akun dan data mereka sendiri.
+
+Jangan memberikan kesan bahwa semua tools sudah termasuk dalam biaya jasa Gizen.
+
+Jangan mencantumkan harga software yang belum diverifikasi.
+
+---
+
+# 8. WEBSITE STRUCTURE & INFORMATION ARCHITECTURE
+
+Gunakan struktur navigasi baru berikut.
+
+## MAIN NAVIGATION
+
+1. Home
+2. Solutions
+3. Case Studies
+4. How We Work
+5. About Us
+6. Insights
+7. Contact
+
+CTA utama:
+Book a Consultation.
+
+## PAGE 01 — HOME
+
+Homepage harus mampu menjawab dalam beberapa detik:
+
+- Siapa Gizen Labs?
+- Masalah apa yang diselesaikan?
+- Siapa yang dilayani?
+- Bagaimana Gizen membantu?
+- Bagaimana cara memulai konsultasi?
+
+Urutan section yang direkomendasikan:
+
+### Section 1 — Hero
+
+Headline:
+
+**Make AI Work for Your Business.**
+
+Supporting copy:
+
+"We help businesses simplify operations, automate workflows, and grow smarter through practical AI and digital solutions."
+
+Versi bahasa Indonesia:
+
+"Kami membantu bisnis menyederhanakan pekerjaan, mengotomatisasi proses, dan berkembang lebih cerdas melalui solusi AI dan teknologi digital."
+
+CTA:
+- Book a Consultation.
+- Explore Our Solutions.
+
+Gunakan hero visual yang merepresentasikan AI, sistem bisnis, automasi, dan connected workflows.
+
+Hindari visual robot AI generik yang terlalu sering digunakan.
+
+### Section 2 — Business Problems
+
+Headline:
+
+"Your Business Has Better Things to Do."
+
+Tampilkan masalah pelanggan:
+- Too Much Manual Work.
+- Marketing Takes Too Much Time.
+- Customer Follow-ups Get Missed.
+- Business Data Is Disorganized.
+- AI Tools Are Difficult to Implement.
+
+### Section 3 — About Gizen
+
+Headline:
+
+"Technology Should Make Business Easier."
+
+Jelaskan peran Gizen sebagai mitra implementasi dan konsultasi teknologi.
+
+### Section 4 — Core Solutions
+
+Tampilkan empat layanan inti dalam desain kartu yang profesional:
+
+- AI Consulting & Business Strategy.
+- AI Automation & Integration.
+- Digital Marketing & Growth Operations.
+- CRM & Customer Relationship Solutions.
+
+Setiap kartu mempunyai deskripsi, manfaat, dan CTA untuk mengetahui detail layanan.
+
+### Section 5 — How We Help
+
+Tampilkan tiga model pelayanan:
+
+Consulting → Implementation → Managed Services.
+
+Gunakan visual alur yang sederhana dan mudah dimengerti.
+
+### Section 6 — Technology Ecosystem
+
+Tampilkan kelompok tools dan teknologi yang dapat diintegrasikan oleh Gizen.
+
+Jangan mengklaim sebagai official partner.
+
+### Section 7 — Case Studies
+
+Tampilkan proyek yang benar-benar dapat dibuktikan.
+
+Apabila sebuah proyek masih berupa konsep atau demo, beri label "Concept Project" atau "Product Demonstration".
+
+Jangan menciptakan klien, angka keberhasilan, atau testimoni palsu.
+
+### Section 8 — Why Gizen Labs
+
+Tekankan:
+- Business-first approach.
+- Practical implementation.
+- Flexible technology selection.
+- Transparent pricing.
+- Structured delivery.
+- Ongoing optimization.
+
+### Section 9 — CTA
+
+Headline:
+
+"Let's Find the Right AI Solution for Your Business."
+
+CTA:
+Book a Consultation.
+
+### Section 10 — Footer
+
+Tampilkan:
+- Logo asli.
+- Company description.
+- Service links.
+- Company links.
+- Contact information.
+- Social links hanya jika tersedia.
+- Privacy Policy.
+- Terms & Conditions jika sudah tersedia.
+
+## PAGE 02 — ABOUT US
+
+Ubah halaman About menjadi profil perusahaan yang menjelaskan:
+
+- Company Introduction.
+- Our Mission.
+- Our Approach.
+- Our Principles.
+- What We Believe.
+- Who We Help.
+
+Jangan menciptakan informasi sejarah perusahaan, ukuran tim, jumlah klien, atau pencapaian yang tidak tersedia.
+
+Fokus pada alasan dan pendekatan Gizen dalam membantu bisnis menggunakan teknologi.
+
+## PAGE 03 — SOLUTIONS
+
+Buat halaman layanan yang menampilkan empat layanan utama.
+
+Setiap layanan mempunyai:
+- Deskripsi.
+- Masalah pelanggan.
+- Solusi yang diberikan.
+- Cakupan layanan.
+- Deliverables.
+- Cara pengerjaan.
+- CTA konsultasi.
+
+Buat tampilan hierarki yang jelas.
+
+Jangan membuat semua layanan terlihat identik secara visual jika hal tersebut mengurangi kejelasan informasi.
+
+## PAGE 04 — CASE STUDIES
+
+Ubah Portofolio lama menjadi Case Studies.
+
+Struktur setiap studi kasus:
+
+1. Project Overview.
+2. Business Challenge.
+3. Proposed Solution.
+4. Technology Used.
+5. Implementation Process.
+6. Deliverables.
+7. Results.
+
+Gunakan data yang benar-benar tersedia.
+
+Portofolio lama yang berupa pengembangan website dan aplikasi masih boleh dipertahankan sebagai pengalaman pendukung, tetapi jangan diklaim sebagai implementasi AI jika memang bukan.
+
+Jangan mengubah proyek konseptual menjadi proyek klien nyata.
+
+## PAGE 05 — HOW WE WORK
+
+Tampilkan proses:
+
+1. Discovery.
+2. Business Assessment.
+3. Solution Design.
+4. Proposal & Agreement.
+5. Implementation.
+6. Training & Handover.
+7. Monitoring & Optimization.
+
+Berikan penjelasan singkat pada setiap tahapan.
+
+## PAGE 06 — INSIGHTS
+
+Tambahkan halaman Insights sebagai wadah artikel edukasi.
+
+Kategori:
+- AI for Business.
+- AI Tools & Applications.
+- Business Automation.
+- Digital Marketing.
+- CRM & Customer Management.
+- Productivity.
+
+Jangan membuat artikel kosong atau tanggal publikasi palsu.
+
+Jika belum ada artikel, buat halaman editorial yang menampilkan informasi bahwa konten sedang disiapkan tanpa membuat seolah-olah sudah ada artikel.
+
+## PAGE 07 — FAQ
+
+Perbarui FAQ berdasarkan layanan baru.
+
+Masukkan pertanyaan seperti:
+
+- What does Gizen Labs do?
+- What is AI consulting?
+- Can Gizen help implement AI in my business?
+- Do I need technical knowledge?
+- Can Gizen manage my digital marketing?
+- Can Gizen help set up a CRM?
+- Which AI tools does Gizen use?
+- Do I need to pay separately for AI tools?
+- Can I use my own software subscription?
+- How does the consultation process work?
+- How much does a project cost?
+- Does Gizen provide ongoing support?
+- Who owns the systems and data?
+- Can Gizen work remotely with businesses outside Madiun?
+
+Jawaban harus transparan, praktis, dan tidak menjanjikan sesuatu yang belum dapat dipastikan.
+
+## PAGE 08 — CONTACT
+
+Buat halaman kontak yang lebih sederhana dan profesional.
+
+Sediakan:
+- Contact Information.
+- WhatsApp CTA.
+- Email.
+- Business Location.
+- Consultation Form.
+
+Pertahankan kontak resmi yang sudah tersedia dalam source code, kecuali terdapat perubahan yang secara eksplisit diberikan oleh pemilik perusahaan.
+
+## PAGE 09 — BOOK A CONSULTATION
+
+Ubah halaman konsultasi lama menjadi halaman konsultasi bisnis dan AI.
+
+Field formulir:
+
+- Full Name.
+- Business Name.
+- Business Type.
+- Email Address.
+- WhatsApp Number.
+- Main Business Challenge.
+- Interested Solution.
+- Current Tools Used.
+- Estimated Budget.
+- Expected Timeline.
+- Additional Information.
+
+Pilihan Interested Solution:
+- AI Consulting.
+- AI Automation.
+- Digital Marketing.
+- Advertising Management.
+- CRM Solutions.
+- Multiple Solutions.
+- Not Sure Yet.
+
+Tambahkan pesan bahwa konsultasi awal bertujuan memahami kebutuhan pelanggan.
+
+Pastikan formulir benar-benar memiliki mekanisme pengiriman yang berfungsi. Jangan mengklaim formulir tersimpan ke database jika belum ada backend.
+
+---
+
+# 9. UI/UX DESIGN DIRECTION
+
+Anda diperbolehkan melakukan redesign UI/UX secara menyeluruh.
+
+Namun, logo wajib dipertahankan.
+
+## Design Philosophy
+
+Gunakan pendekatan:
+
+Premium Technology Consulting + Modern Business Solutions.
+
+Visual harus terasa:
+- Premium.
+- Clean.
+- Modern.
+- Professional.
+- Intelligent.
+- Minimalist.
+- Trustworthy.
+
+Hindari:
+- Terlalu banyak gradient.
+- Efek neon berlebihan.
+- Animasi yang tidak diperlukan.
+- Kartu dengan terlalu banyak border.
+- Layout yang terlalu padat.
+- Typography yang terlalu kecil.
+- Komposisi yang terlihat seperti template AI generik.
+
+## Color System
+
+Pertahankan logo asli sebagai acuan warna utama.
+
+Gunakan sistem warna pendukung yang harmonis dengan logo.
+
+Arah visual yang direkomendasikan:
+- Deep navy atau charcoal sebagai warna dasar.
+- Teal/cyan sebagai aksen teknologi.
+- Putih atau off-white untuk area konten.
+- Neutral gray untuk informasi sekunder.
+
+Boleh membuat ulang seluruh design tokens, tetapi jangan mengubah warna pada logo itu sendiri.
+
+Pastikan kontras teks memenuhi kebutuhan aksesibilitas.
+
+## Typography
+
+Gunakan tipografi modern dan mudah dibaca.
+
+Rekomendasi:
+- Inter.
+- Manrope.
+- Plus Jakarta Sans.
+
+Gunakan maksimal dua keluarga font utama dalam satu sistem desain, kecuali ada alasan khusus.
+
+Buat hierarki typography konsisten:
+- Display heading.
+- H1.
+- H2.
+- H3.
+- Body.
+- Caption.
+- Button.
+
+## Layout
+
+Gunakan:
+- Grid system yang konsisten.
+- White space yang memadai.
+- Alignment yang presisi.
+- Section spacing teratur.
+- Responsive layouts.
+- Consistent container widths.
+- Reusable design components.
+
+Jangan membuat semua halaman hanya berupa tumpukan kartu.
+
+Gunakan kombinasi layout editorial, split sections, visual diagram, dashboard preview, dan section informatif.
+
+## Interactive Experience
+
+Interaksi yang boleh digunakan:
+- Smooth scrolling.
+- Subtle hover effects.
+- Accordion.
+- Responsive navigation.
+- Service detail interactions.
+- Micro animations.
+- Scroll reveal yang tidak mengganggu.
+- Interactive workflow visualization.
+
+Semua animasi harus ringan dan tidak mengganggu aksesibilitas.
+
+Hormati prefers-reduced-motion.
+
+## Responsive Design
+
+Pastikan seluruh halaman optimal pada:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Smartphone.
+
+Utamakan pengalaman mobile karena banyak calon pelanggan bisnis akan mengakses website melalui smartphone.
+
+Jangan sekadar mengecilkan layout desktop.
+
+Susun ulang prioritas konten agar nyaman digunakan di layar kecil.
+
+---
+
+# 10. TECHNICAL IMPLEMENTATION
+
+Source code yang diberikan merupakan project React, TypeScript, dan Vite.
+
+Periksa struktur project sebelum mengubahnya.
+
+File utama yang harus diperiksa:
+
+- `src/App.tsx`
+- `src/data/gizenData.ts`
+- `src/types.ts`
+- `src/index.css`
+- `src/components/`
+- `src/pages/`
+- `index.html`
+- `package.json`
+- `vite.config.ts`
+- `vercel.json`
+
+## Implementation Requirements
+
+1. Pertahankan React dan TypeScript.
+2. Pertahankan arsitektur project selama masih layak digunakan.
+3. Gunakan komponen reusable.
+4. Hindari duplikasi kode.
+5. Perbarui data perusahaan dan seluruh service data.
+6. Perbarui semua halaman yang menggunakan konten lama.
+7. Perbarui navigation dan route.
+8. Pastikan semua internal links berfungsi.
+9. Pastikan semua CTA bekerja.
+10. Jangan menghapus fungsi yang masih dibutuhkan.
+11. Jangan menginstal dependensi tambahan jika tidak diperlukan.
+12. Hindari penggunaan library yang memiliki fungsi tumpang tindih.
+13. Pastikan kode TypeScript bebas dari error.
+14. Pastikan seluruh halaman dapat diakses langsung melalui URL.
+15. Pastikan konfigurasi deployment tetap kompatibel.
+
+Jangan sekadar mengganti homepage sementara halaman lain tetap menampilkan konten lama.
+
+Lakukan pembaruan menyeluruh pada seluruh website.
+
+## Form Handling
+
+Periksa mekanisme formulir yang sudah tersedia.
+
+Apabila menggunakan WhatsApp atau mailto, pertahankan dan sesuaikan dengan kebutuhan baru.
+
+Jangan membuat tampilan formulir yang tidak benar-benar dapat digunakan.
+
+Jangan membuat backend atau database fiktif.
+
+## SEO & Metadata
+
+Perbarui seluruh metadata untuk identitas baru.
+
+Gunakan domain resmi:
+https://gizen.web.id/
+
+Periksa:
+- Page title.
+- Meta description.
+- Open Graph.
+- Canonical URL.
+- Sitemap.
+- Robots.txt.
+- Heading hierarchy.
+- Structured data.
+
+Hilangkan keyword lama yang terlalu fokus pada "jasa website murah".
+
+Gunakan positioning baru yang berfokus pada AI consulting, business automation, digital marketing, CRM, dan AI business solutions.
+
+Perbaiki ketidaksesuaian domain dan metadata lama.
+
+Jangan mencantumkan rating, jumlah review, atau pencapaian yang tidak dapat dibuktikan.
+
+Pastikan structured data menggambarkan bisnis secara akurat.
+
+---
+
+# 11. CONTENT WRITING GUIDELINE
+
+Gunakan bahasa Indonesia profesional yang mudah dipahami pemilik bisnis.
+
+Istilah teknis berbahasa Inggris dapat dipertahankan jika lebih lazim digunakan.
+
+Gaya komunikasi:
+- Clear.
+- Direct.
+- Professional.
+- Business-oriented.
+- Helpful.
+- Trustworthy.
+
+Hindari:
+- Klaim AI yang berlebihan.
+- Kalimat marketing yang bombastis.
+- Penjelasan terlalu teknis pada homepage.
+- Janji peningkatan omzet yang tidak dapat dijamin.
+- Klaim sebagai partner resmi platform tanpa bukti.
+- Testimoni dan portofolio fiktif.
+
+Utamakan penjelasan tentang:
+1. Permasalahan pelanggan.
+2. Solusi yang diberikan.
+3. Cara implementasi.
+4. Manfaat yang diharapkan.
+5. Deliverables.
+6. Cara memulai kerja sama.
+
+Setiap section harus memiliki tujuan komunikasi yang jelas.
+
+---
+
+# 12. BUSINESS TRANSPARENCY
+
+Website harus menjelaskan bahwa Gizen menggunakan tools dan layanan pihak ketiga jika relevan.
+
+Bedakan:
+- Professional Service Fee.
+- Implementation Fee.
+- Third-party Subscription Cost.
+- API Usage Cost.
+- Advertising Budget.
+- Ongoing Management Fee.
+
+Jangan menggabungkan seluruh biaya secara ambigu.
+
+Jangan mencantumkan harga tetap tanpa dasar biaya dan ruang lingkup pekerjaan.
+
+Gunakan CTA konsultasi untuk proyek yang membutuhkan assessment terlebih dahulu.
+
+Tampilkan bahwa kepemilikan akun, data, dan akses pelanggan perlu disepakati secara transparan.
+
+---
+
+# 13. QUALITY ASSURANCE
+
+Setelah implementasi, lakukan pemeriksaan menyeluruh.
+
+## Functional Testing
+
+- Semua route dapat dibuka.
+- Navbar bekerja.
+- Dropdown bekerja.
+- Mobile navigation bekerja.
+- Seluruh CTA bekerja.
+- Formulir dapat digunakan.
+- WhatsApp link benar.
+- Email link benar.
+- FAQ accordion bekerja.
+- Semua modal dapat dibuka dan ditutup.
+- Tidak ada broken internal links.
+
+## UI/UX Testing
+
+- Konsistensi spacing.
+- Konsistensi typography.
+- Konsistensi warna.
+- Responsive behavior.
+- Navigation clarity.
+- Form usability.
+- Readability.
+- Accessibility.
+- Loading state.
+- Empty state.
+- Error state.
+
+## Technical Testing
+
+- Tidak ada TypeScript error.
+- Tidak ada build error.
+- Tidak ada broken imports.
+- Tidak ada missing assets.
+- Tidak ada console errors yang tidak ditangani.
+- Tidak ada route errors.
+- Tidak ada komponen yang tidak digunakan akibat redesign.
+- Tidak ada logo yang berubah.
+
+Jalankan production build dan selesaikan seluruh error yang ditemukan.
+
+---
+
+# 14. FINAL DELIVERABLES
+
+Setelah pekerjaan selesai, berikan laporan:
+
+1. Ringkasan perubahan website.
+2. Daftar halaman yang diperbarui.
+3. Struktur navigasi baru.
+4. Perubahan layanan.
+5. Perubahan design system.
+6. Daftar file source code yang diubah.
+7. Daftar fitur yang dipertahankan.
+8. Daftar fitur baru.
+9. Hasil pengujian responsive.
+10. Hasil production build.
+11. Masalah yang masih belum terselesaikan.
+12. Rekomendasi lanjutan.
+
+Sertakan screenshot homepage pada desktop dan smartphone apabila lingkungan kerja mendukung.
+
+---
+
+# 15. EXECUTION INSTRUCTIONS
+
+Kerjakan proyek dengan urutan berikut:
+
+PHASE 1 — SOURCE CODE REVIEW
+
+Periksa seluruh source code dan identifikasi struktur project, halaman, komponen, aset, serta fungsi yang sudah berjalan.
+
+PHASE 2 — BRAND TRANSFORMATION
+
+Terapkan identitas dan positioning baru Gizen Labs.
+
+PHASE 3 — CONTENT RESTRUCTURING
+
+Ganti seluruh konten lama dengan struktur layanan dan pesan bisnis yang baru.
+
+PHASE 4 — UI/UX REDESIGN
+
+Lakukan redesign seluruh halaman dengan sistem visual yang konsisten.
+
+PHASE 5 — FRONTEND IMPLEMENTATION
+
+Implementasikan seluruh perubahan langsung pada source code.
+
+PHASE 6 — TESTING & QUALITY ASSURANCE
+
+Lakukan pengujian fungsional, visual, responsivitas, dan production build.
+
+PHASE 7 — FINAL REPORT
+
+Laporkan perubahan dan hasil pekerjaan secara transparan.
+
+## FINAL NON-NEGOTIABLE RULES
+
+- LOGO GIZEN LABS TIDAK BOLEH DIUBAH.
+- Jangan mengganti identitas logo dengan hasil generasi AI.
+- Jangan hanya memperbarui homepage.
+- Jangan meninggalkan konten jasa pembuatan website sebagai positioning utama.
+- Jangan membuat data pelanggan, testimoni, statistik, dan studi kasus fiktif.
+- Jangan mengklaim integrasi atau fitur yang belum benar-benar dibuat.
+- Jangan menghapus fungsi penting yang masih relevan.
+- Jangan merusak struktur project yang sudah berjalan.
+- Jangan hanya memberikan rekomendasi desain. Implementasikan perubahan langsung.
+- Jangan menyatakan berhasil sebelum melakukan pengujian.
+
+**HASIL AKHIR YANG DIHARAPKAN:**
+
+Sebuah website Gizen Labs yang memiliki identitas sebagai AI & Business Solutions Partner, dengan pengalaman pengguna yang profesional, modern, jelas, responsif, dan berorientasi pada kebutuhan pemilik bisnis.
+
+Logo lama tetap utuh dan menjadi identitas visual yang dipertahankan.
+
+Fokus utama website baru adalah:
+
+**GIZEN LABS — MAKE AI WORK FOR YOUR BUSINESS.**
