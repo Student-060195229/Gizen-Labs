@@ -14,10 +14,10 @@ export const PortfolioPage: React.FC = () => {
 
   const categories = [
     'Semua',
-    'AI Automation',
+    'Otomatisasi AI',
     'CRM & Sales Pipeline',
-    'Digital Marketing Ops',
-    'Web & System Foundation',
+    'Operasional Pemasaran',
+    'Fondasi Web & Sistem',
   ];
 
   const filteredProjects = filterCaseStudies(CASE_STUDIES, selectedFilter);
@@ -25,16 +25,16 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Case Studies | Arsitektur AI, Automasi, CRM & Sistem Pendukung | Gizen Labs"
-        description="Studi kasus dan demonstrasi solusi Gizen Labs: arsitektur AI workflow automation, CRM sales pipeline, digital marketing operations, serta fondasi sistem web pendukung."
-        keywords="Case Studies AI Automation, CRM Pipeline Case Study, Digital Marketing Operations, Gizen Labs"
+        title="Studi Kasus | Arsitektur AI, Otomatisasi, Pemasaran & CRM | Gizen Labs"
+        description="Studi kasus dan demonstrasi solusi Gizen Labs: arsitektur otomatisasi alur kerja AI, CRM sales pipeline, operasional pemasaran digital, serta fondasi sistem web pendukung."
+        keywords="Studi Kasus Otomatisasi AI, Studi Kasus CRM Pipeline, Operasional Pemasaran Digital, Gizen Labs"
         path="/case-studies"
       />
 
       <PageHeader
-        kicker="Case Studies & Demonstrations"
+        kicker="Studi Kasus & Demonstrasi Solusi"
         title="Rancangan Solusi, Demonstrasi Sistem & Implementasi Pendukung."
-        description="Setiap studi kasus disusun dengan 7 komponen transparan (mulai dari Project Overview hingga Results) serta diberi label jujur untuk membedakan Concept Project, Product Demonstration, dan Supporting Digital Implementation."
+        description="Setiap studi kasus disusun dengan 7 komponen transparan (mulai dari Ringkasan Proyek hingga Nilai Operasional) serta diberi label jujur untuk membedakan Proyek Konsep, Demonstrasi Solusi, dan Implementasi Digital Pendukung."
       />
 
       {/* Transparency Notice */}
@@ -42,7 +42,7 @@ export const PortfolioPage: React.FC = () => {
         <div className="bg-white border border-[#D8E6E8] rounded-xl p-4 sm:p-5 flex items-start gap-3 text-xs text-[#4F5B66]">
           <Info className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong>Komitmen Transparansi:</strong> Gizen Labs tidak menerbitkan klaim klien fiktif maupun angka peningkatan omzet yang dibuat-buat. Proyek berlabel <em>Concept Project</em> atau <em>Product Demonstration</em> menunjukkan arsitektur sistem yang siap diimplementasikan, sedangkan proyek web/dashboard non-AI dicatat secara jujur sebagai <em>Supporting Digital Implementation</em>.
+            <strong>Komitmen Transparansi:</strong> Gizen Labs tidak menerbitkan klaim klien fiktif maupun angka peningkatan omzet yang dibuat-buat. Proyek berlabel <em>Proyek Konsep</em> atau <em>Demonstrasi Solusi</em> menunjukkan arsitektur sistem yang siap diimplementasikan, sedangkan proyek web/dashboard non-AI dicatat secara jujur sebagai <em>Implementasi Digital Pendukung</em>.
           </p>
         </div>
       </section>
@@ -111,7 +111,7 @@ export const PortfolioPage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div className="p-3.5 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8]">
                       <div className="text-[11px] font-bold uppercase text-[#0F3D4E] mb-1">
-                        Business Challenge
+                        Tantangan Bisnis
                       </div>
                       <p className="text-xs text-[#4F5B66] leading-relaxed">
                         {project.businessChallenge}
@@ -119,7 +119,7 @@ export const PortfolioPage: React.FC = () => {
                     </div>
                     <div className="p-3.5 rounded-xl bg-[#EFF5F6] border border-[#D8E6E8]">
                       <div className="text-[11px] font-bold uppercase text-[#0F3D4E] mb-1">
-                        Proposed Solution
+                        Solusi yang Diajukan
                       </div>
                       <p className="text-xs text-[#17202A] leading-relaxed">
                         {project.proposedSolution}
@@ -129,7 +129,7 @@ export const PortfolioPage: React.FC = () => {
 
                   <div className="pt-2">
                     <div className="text-[11px] font-bold uppercase text-[#0F3D4E] mb-1.5">
-                      Key Deliverables
+                      Hasil Kerja Utama
                     </div>
                     <ul className="space-y-1">
                       {project.deliverables.slice(0, 3).map((del) => (
@@ -145,14 +145,14 @@ export const PortfolioPage: React.FC = () => {
                   </div>
 
                   <p className="text-xs text-[#4F5B66] pt-1">
-                    <strong>Technology:</strong> {project.techUsed.join(' · ')}
+                    <strong>Teknologi:</strong> {project.techUsed.join(' · ')}
                   </p>
                 </div>
               </div>
 
               <div className="px-6 sm:px-8 py-4 border-t border-[#D8E6E8] bg-[#F7FAFB] flex items-center justify-between gap-4">
                 <span className="text-xs text-[#4F5B66]">
-                  7-Section Case Breakdown
+                  Rincian Studi Kasus 7 Bagian
                 </span>
                 <button
                   type="button"

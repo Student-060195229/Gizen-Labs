@@ -9,8 +9,8 @@ interface ConsultationCtaBannerProps {
 }
 
 export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
-  headline = "Let's Find the Right AI Solution for Your Business.",
-  description = 'Konsultasi awal bertujuan memahami tantangan operasional, alur kerja, dan prioritas bisnis Anda sebelum menentukan teknologi atau ruang lingkup implementasi.',
+  headline = 'Mari Temukan Solusi AI & Pemasaran yang Tepat untuk Bisnis Anda.',
+  description = 'Konsultasi awal bertujuan memahami tantangan operasional, alur kerja, pemasaran, serta pengelolaan pelanggan bisnis Anda sebelum menentukan teknologi atau ruang lingkup implementasi.',
 }) => {
   return (
     <section className="py-20 bg-[#0B1E28] text-white relative overflow-hidden">
@@ -28,7 +28,7 @@ export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
             to="/konsultasi-proyek"
             className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
           >
-            <span>Book a Consultation</span>
+            <span>Jadwalkan Konsultasi</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
 

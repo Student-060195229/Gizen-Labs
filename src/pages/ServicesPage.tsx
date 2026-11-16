@@ -23,16 +23,16 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Solutions | AI Consulting, Automation, Digital Marketing & CRM | Gizen Labs"
-        description="Empat solusi inti Gizen Labs: AI Consulting & Business Strategy, AI Automation & Integration, Digital Marketing & Growth Operations, serta CRM & Customer Relationship Solutions."
-        keywords="AI Consulting, AI Automation & Integration, Digital Marketing Operations, CRM Solutions, Hybrid Delivery Model, Gizen Labs"
+        title="Solusi Bisnis | Konsultasi AI, Otomatisasi, Pemasaran & CRM | Gizen Labs"
+        description="Empat solusi inti Gizen Labs: Konsultasi AI & Strategi Bisnis, Otomatisasi AI & Integrasi Sistem, Pemasaran Digital & Operasional Iklan, serta Solusi CRM & Hubungan Pelanggan."
+        keywords="Konsultasi AI, Otomatisasi AI, Pemasaran Digital, Pengelolaan Iklan, Solusi CRM, Gizen Labs"
         path="/solutions"
       />
 
       <PageHeader
-        kicker="Solutions · AI & Business Operations"
+        kicker="Solusi · Penerapan AI, Pemasaran & CRM Bisnis"
         title="Empat Pilar Solusi untuk Menggerakkan Operasional & Pertumbuhan Bisnis."
-        description="Setiap layanan dirancang berangkat dari masalah bisnis aktual, lengkap dengan cakupan pekerjaan, deliverables nyata, dan pemisahan transparan antara biaya jasa Gizen Labs dan biaya platform pihak ketiga."
+        description="Setiap layanan dirancang berangkat dari masalah bisnis aktual, lengkap dengan cakupan pekerjaan, hasil kerja nyata, dan pemisahan transparan antara biaya jasa Gizen Labs dan biaya platform pihak ketiga."
       />
 
       {/* Interactive Filter Bar */}
@@ -51,7 +51,7 @@ export const ServicesPage: React.FC = () => {
                 : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
             }`}
           >
-            Semua Core Solutions ({CORE_SERVICES.length})
+            Semua Solusi Utama ({CORE_SERVICES.length})
           </button>
 
           {CORE_SERVICES.map((service) => (
@@ -93,7 +93,7 @@ export const ServicesPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
-                      <span className="font-mono tabular-nums">Service {service.number}</span>
+                      <span className="font-mono tabular-nums">Layanan {service.number}</span>
                       <span aria-hidden="true">·</span>
                       <span>{service.subtitle}</span>
                       <span aria-hidden="true">·</span>
@@ -190,7 +190,7 @@ export const ServicesPage: React.FC = () => {
 
                 <div className="lg:col-span-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-3">
-                    Output / Deliverables
+                    Hasil Kerja (Deliverables)
                   </h3>
                   <div className="p-5 rounded-xl bg-white border border-[#D8E6E8]">
                     <ul className="space-y-2.5">
@@ -217,13 +217,13 @@ export const ServicesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold text-[#0D7476] mb-2">
-              Service Delivery Model
+              Skema Layanan Fleksibel
             </p>
             <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
               Pilih Skema Kerja Sama Sesuai Kebutuhan Bisnis Anda.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
-              Gizen Labs menerapkan model layanan hybrid: konsultasi satu kali, implementasi berbasis scope, atau pengelolaan operasional berkelanjutan.
+              Gizen Labs menerapkan skema layanan fleksibel: konsultasi satu kali, implementasi berbasis ruang lingkup kerja, atau pengelolaan operasional berkelanjutan.
             </p>
           </div>
           <DeliveryModelsSection />
@@ -238,7 +238,7 @@ export const ServicesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             <p className="text-xs font-semibold text-[#0D7476] mb-2">
-              Supporting Services
+              Layanan Pendukung
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
               Layanan Pendukung Saat Dibutuhkan Sistem Anda.

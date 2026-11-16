@@ -24,7 +24,7 @@ export interface CoreServiceItem {
   solutionApproach: string;
   capabilities: string[];
   deliverables: string[];
-  deliveryModes: ('Consulting' | 'Implementation' | 'Managed Services')[];
+  deliveryModes: ('Konsultasi' | 'Implementasi' | 'Layanan Terkelola')[];
   commercialNote?: string;
   icon: string;
 }
@@ -70,9 +70,9 @@ export interface TransparencyCostItem {
 }
 
 export type CaseStudyStatus =
-  | 'Concept Project'
-  | 'Product Demonstration'
-  | 'Supporting Digital Implementation';
+  | 'Proyek Konsep'
+  | 'Demonstrasi Solusi'
+  | 'Implementasi Digital Pendukung';
 
 export interface CaseStudyItem {
   id: string;
@@ -80,11 +80,11 @@ export interface CaseStudyItem {
   statusLabel: CaseStudyStatus;
   isAiProject: boolean;
   category:
-    | 'AI Automation'
+    | 'Otomatisasi AI'
     | 'CRM & Sales Pipeline'
-    | 'Digital Marketing Ops'
-    | 'AI Consulting'
-    | 'Web & System Foundation';
+    | 'Operasional Pemasaran'
+    | 'Konsultasi AI'
+    | 'Fondasi Web & Sistem';
   clientContext: string;
   overview: string;
   businessChallenge: string;
@@ -118,7 +118,7 @@ export interface WhyUsPillar {
 export interface TargetClientGroup {
   id: string;
   name: string;
-  segment: 'Primary' | 'Secondary';
+  segment: 'Utama' | 'Sekunder';
   description: string;
   painPoints: string[];
   gizenSolution: string;

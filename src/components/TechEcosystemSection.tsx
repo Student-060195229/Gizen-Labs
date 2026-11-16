@@ -28,7 +28,7 @@ export const TechEcosystemSection: React.FC<TechEcosystemSectionProps> = ({
         {/* Header */}
         <div className="max-w-3xl mb-10">
           <p className="text-xs font-semibold text-[#0D7476] mb-2">
-            Tool-Agnostic Technology Approach
+            Pendekatan Teknologi Bebas Vendor
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight text-balance mb-4">
             Teknologi Dipilih Berdasarkan Kebutuhan Bisnis Anda.
@@ -110,14 +110,14 @@ export const TechEcosystemSection: React.FC<TechEcosystemSectionProps> = ({
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Third-Party Cost &amp; Account Ownership Policy</span>
+                  <span>Kebijakan Biaya Pihak Ketiga &amp; Kepemilikan Akun</span>
                 </div>
                 <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E]">
                   Pemisahan Biaya Jasa Gizen Labs &amp; Biaya Platform Pihak Ketiga
                 </h3>
               </div>
               <p className="text-xs text-[#4F5B66] max-w-md leading-relaxed">
-                Biaya jasa Gizen Labs tidak digabungkan secara samar dengan biaya langganan software maupun budget iklan. Apabila memungkinkan, akun dan data bisnis dimiliki langsung oleh Anda.
+                Biaya jasa Gizen Labs tidak digabungkan secara samar dengan biaya langganan software maupun anggaran iklan. Apabila memungkinkan, akun dan data bisnis dimiliki langsung oleh Anda.
               </p>
             </div>
 

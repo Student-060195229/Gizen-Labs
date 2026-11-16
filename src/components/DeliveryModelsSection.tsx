@@ -21,7 +21,7 @@ export const DeliveryModelsSection: React.FC<DeliveryModelsSectionProps> = ({
             <div>
               <div className="flex items-center justify-between gap-4 mb-5">
                 <span className="font-mono text-xs font-bold text-[#0D7476] tabular-nums">
-                  Model {model.code}
+                  Skema {model.code}
                 </span>
                 <div className="w-10 h-10 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E]">
                   <IconRenderer name={model.icon} className="w-5 h-5" />
@@ -68,8 +68,8 @@ export const DeliveryModelsSection: React.FC<DeliveryModelsSectionProps> = ({
       </div>
 
       <div className="bg-[#EFF5F6] border border-[#D8E6E8] rounded-xl p-5 text-xs text-[#4F5B66] leading-relaxed">
-        <strong className="text-[#0F3D4E]">Catatan Model Layanan Hybrid:</strong>{' '}
-        Anda dapat memulai dari tahap <strong>Consulting</strong> satu kali untuk memetakan kebutuhan, melanjutkan ke <strong>Implementation</strong> berbasis scope, maupun bekerja sama secara berkelanjutan melalui <strong>Managed Services</strong> sesuai kontrak. Pengelolaan rutin (Managed Services) dipisahkan secara jelas dari konsultasi satu kali.
+        <strong className="text-[#0F3D4E]">Catatan Skema Layanan Fleksibel:</strong>{' '}
+        Anda dapat memulai dari tahap <strong>Konsultasi</strong> satu kali untuk memetakan kebutuhan, melanjutkan ke <strong>Implementasi</strong> berbasis ruang lingkup kerja, maupun bekerja sama secara berkelanjutan melalui <strong>Layanan Terkelola</strong> sesuai kontrak. Pengelolaan rutin dipisahkan secara jelas dari konsultasi satu kali.
       </div>
     </div>
   );

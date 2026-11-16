@@ -45,10 +45,10 @@ export const Navbar: React.FC = () => {
         <Link
           to="/"
           className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
-          aria-label="Gizen Labs Home"
+          aria-label="Beranda Gizen Labs"
         >
           <span className="w-9 h-9 rounded-lg overflow-hidden bg-white border border-[#D8E6E8] p-0.5 flex items-center justify-center shrink-0">
-            <Logo className="w-full h-full object-contain" alt="Gizen Labs Logo" />
+            <Logo className="w-full h-full object-contain" alt="Logo Gizen Labs" />
           </span>
           <span className="font-heading font-extrabold text-lg tracking-tight text-[#0F3D4E] whitespace-nowrap">
             Gizen<span className="text-[#0D7476]">Labs</span>
@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
 
         {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav
-          aria-label="Primary Navigation"
+          aria-label="Navigasi Utama"
           className="hidden lg:flex items-center gap-6 text-[13px] font-semibold"
         >
           {NAVIGATION_LINKS.map((link) => (
@@ -83,7 +83,7 @@ export const Navbar: React.FC = () => {
             to="/konsultasi-proyek"
             className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150"
           >
-            <span>Book a Consultation</span>
+            <span>Jadwalkan Konsultasi</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#79B8B2]" />
           </Link>
         </div>
@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
         <nav
-          aria-label="Mobile Navigation"
+          aria-label="Navigasi Seluler"
           className="lg:hidden bg-white border-b border-[#D8E6E8] shadow-lg px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           <div className="flex flex-col space-y-1 mb-4">
@@ -144,7 +144,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <span>Book a Consultation</span>
+              <span>Jadwalkan Konsultasi</span>
               <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
             </Link>
           </div>

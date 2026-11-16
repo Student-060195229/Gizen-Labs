@@ -14,14 +14,14 @@ export const WhyUsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Why Gizen Labs | Business-First & Tool-Agnostic AI Partner"
-        description="Enam alasan bekerja sama dengan Gizen Labs: pendekatan business-first, implementasi praktis, pemilihan tools fleksibel (tool-agnostic), transparansi biaya, delivery terstruktur, dan opsi Managed Services."
-        keywords="Why Gizen Labs, Tool-Agnostic AI Consultant, Transparent AI Implementation Pricing, Business-First AI"
+        title="Mengapa Gizen Labs | Mitra AI Praktis & Bebas Vendor"
+        description="Enam alasan bekerja sama dengan Gizen Labs: pendekatan berbasis kebutuhan bisnis, implementasi praktis, pilihan tools fleksibel, transparansi biaya, pengerjaan terstruktur, dan opsi Layanan Terkelola."
+        keywords="Mengapa Gizen Labs, Konsultan AI Bebas Vendor, Transparansi Biaya AI, Solusi Bisnis"
         path="/why-us"
       />
 
       <PageHeader
-        kicker="Why Gizen Labs · Value Pillars"
+        kicker="Mengapa Gizen Labs · Pilar Nilai Kami"
         title="Berangkat dari Masalah Bisnis, Bebas Keterikatan Vendor."
         description="Kami mengutamakan kejelasan ruang lingkup, solusi yang mudah dioperasikan oleh tim Anda, serta pemisahan biaya yang transparan antara jasa profesional dan langganan platform pihak ketiga."
       />
@@ -67,7 +67,7 @@ export const WhyUsPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold text-[#0D7476] mb-2">
-              Cost &amp; Ownership Clarity
+              Kejelasan Biaya &amp; Kepemilikan
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
               Struktur Biaya &amp; Kepemilikan yang Terbuka Sejak Awal.
@@ -102,7 +102,7 @@ export const WhyUsPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold text-[#0D7476] mb-2">
-            Hybrid Engagement Models
+            Skema Kerja Sama Fleksibel
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
             Mulai dari Konsultasi Hingga Pendampingan Berkelanjutan.
@@ -116,7 +116,7 @@ export const WhyUsPage: React.FC = () => {
               className="bg-white rounded-2xl border border-[#D8E6E8] p-7"
             >
               <span className="font-mono text-xs font-bold text-[#0D7476] block mb-2">
-                Model {model.code} · {model.subtitle}
+                Skema {model.code} · {model.subtitle}
               </span>
               <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2">
                 {model.name}

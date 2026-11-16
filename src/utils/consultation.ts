@@ -107,22 +107,22 @@ export function formatConsultationSummary(data: ConsultationFormInput): string {
     'Saya ingin menjadwalkan konsultasi awal untuk memahami solusi AI dan bisnis yang sesuai:',
     '',
     '--- PROFIL PEMOHON & BISNIS ---',
-    `• Full Name: ${data.fullName.trim() || '-'}`,
-    `• Business Name: ${data.businessName.trim() || '-'}`,
-    `• Business Type: ${data.businessType || '-'}`,
-    `• Email Address: ${data.email.trim() || '-'}`,
-    `• WhatsApp Number: ${data.whatsapp.trim() || '-'}`,
+    `• Nama Lengkap: ${data.fullName.trim() || '-'}`,
+    `• Nama Bisnis: ${data.businessName.trim() || '-'}`,
+    `• Jenis Bisnis: ${data.businessType || '-'}`,
+    `• Alamat Email: ${data.email.trim() || '-'}`,
+    `• Nomor WhatsApp: ${data.whatsapp.trim() || '-'}`,
     '',
     '--- KEBUTUHAN & KONTEKS ---',
-    `• Interested Solution: ${data.interestedSolution || '-'}`,
-    `• Current Tools Used: ${data.currentTools.trim() || 'Belum ada / belum terintegrasi'}`,
-    `• Estimated Budget: ${data.estimatedBudget || '-'}`,
-    `• Expected Timeline: ${data.expectedTimeline || '-'}`,
+    `• Solusi yang Diminati: ${data.interestedSolution || '-'}`,
+    `• Tools Saat Ini: ${data.currentTools.trim() || 'Belum ada / belum terintegrasi'}`,
+    `• Estimasi Anggaran: ${data.estimatedBudget || '-'}`,
+    `• Target Waktu: ${data.expectedTimeline || '-'}`,
     '',
-    '--- MAIN BUSINESS CHALLENGE ---',
+    '--- TANTANGAN BISNIS UTAMA ---',
     data.mainChallenge.trim() || '-',
     '',
-    '--- ADDITIONAL INFORMATION ---',
+    '--- INFORMASI TAMBAHAN ---',
     data.additionalInfo.trim() || '(Tidak ada catatan tambahan)',
     '',
     'Terima kasih,',
@@ -131,7 +131,7 @@ export function formatConsultationSummary(data: ConsultationFormInput): string {
 }
 
 export function buildConsultationEmailUrl(data: ConsultationFormInput): string {
-  const subject = `[Book a Consultation] ${data.interestedSolution} - ${data.businessName.trim() || data.fullName.trim() || 'Business Inquiry'}`;
+  const subject = `[Jadwalkan Konsultasi] ${data.interestedSolution} - ${data.businessName.trim() || data.fullName.trim() || 'Permintaan Konsultasi Bisnis'}`;
   const body = formatConsultationSummary(data);
   return `mailto:${GIZEN_DISPATCH_CONFIG.primaryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -174,7 +174,8 @@ export function filterFaqs(
 ): FaqItem[] {
   const query = searchQuery.toLowerCase().trim();
   return items.filter((item) => {
-    const matchesCategory = category === 'All' || item.category === category;
+    const matchesCategory =
+      category === 'All' || category === 'Semua' || item.category === category;
     if (!query) return matchesCategory;
     return (
       matchesCategory &&

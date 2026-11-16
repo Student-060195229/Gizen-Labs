@@ -17,20 +17,20 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
       <SEO
         title={
           isPrivacy
-            ? 'Privacy Policy | Kebijakan Privasi & Keamanan Data | Gizen Labs'
-            : 'Terms & Conditions | Ketentuan Layanan & Pemisahan Biaya | Gizen Labs'
+            ? 'Kebijakan Privasi & Keamanan Data | Gizen Labs'
+            : 'Syarat & Ketentuan Layanan | Pemisahan Biaya | Gizen Labs'
         }
         description={
           isPrivacy
             ? 'Kebijakan privasi Gizen Labs terkait kerahasiaan data bisnis, pengumpulan formulir konsultasi, serta kepemilikan akun dan data pelanggan.'
-            : 'Ketentuan umum layanan Gizen Labs mengenai ruang lingkup Consulting, Implementation, Managed Services, pemisahan biaya pihak ketiga, dan hak kepemilikan sistem.'
+            : 'Ketentuan umum layanan Gizen Labs mengenai ruang lingkup Konsultasi, Implementasi, Layanan Terkelola, pemisahan biaya pihak ketiga, dan hak kepemilikan sistem.'
         }
-        keywords="Privacy Policy Gizen Labs, Terms and Conditions Gizen Labs, Kepemilikan Data Pelanggan"
+        keywords="Kebijakan Privasi Gizen Labs, Syarat dan Ketentuan Gizen Labs, Kepemilikan Data Pelanggan"
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />
 
       <PageHeader
-        kicker={isPrivacy ? 'Legal · Privacy Policy' : 'Legal · Terms & Conditions'}
+        kicker={isPrivacy ? 'Legal · Kebijakan Privasi' : 'Legal · Syarat & Ketentuan'}
         title={
           isPrivacy
             ? 'Kebijakan Privasi & Kerahasiaan Data Pelanggan.'
@@ -39,7 +39,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
         description={
           isPrivacy
             ? 'Komitmen Gizen Labs dalam menjaga kerahasiaan informasi bisnis serta menegaskan kepemilikan penuh data dan akun oleh pelanggan.'
-            : 'Ringkasan ketentuan kerja sama untuk layanan Consulting, Implementation, dan Managed Services bersama Gizen Labs.'
+            : 'Ringkasan ketentuan kerja sama untuk layanan Konsultasi, Implementasi, dan Layanan Terkelola bersama Gizen Labs.'
         }
       />
 
@@ -138,7 +138,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
               to="/konsultasi-proyek"
               className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs transition-colors"
             >
-              <span>Book a Consultation</span>
+              <span>Jadwalkan Konsultasi</span>
               <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
             </Link>
           </div>

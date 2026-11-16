@@ -14,10 +14,10 @@ import { CaseStudyItem, FaqItem } from '../types';
 const SAMPLE_CASES: CaseStudyItem[] = [
   {
     id: 'c1',
-    title: 'AI Automation Concept',
-    statusLabel: 'Concept Project',
+    title: 'Konsep Otomatisasi AI',
+    statusLabel: 'Proyek Konsep',
     isAiProject: true,
-    category: 'AI Automation',
+    category: 'Otomatisasi AI',
     clientContext: 'B2B',
     overview: 'Overview',
     businessChallenge: 'Challenge',
@@ -30,10 +30,10 @@ const SAMPLE_CASES: CaseStudyItem[] = [
   },
   {
     id: 'c2',
-    title: 'Web Portal',
-    statusLabel: 'Supporting Digital Implementation',
+    title: 'Portal Web',
+    statusLabel: 'Implementasi Digital Pendukung',
     isAiProject: false,
-    category: 'Web & System Foundation',
+    category: 'Fondasi Web & Sistem',
     clientContext: 'SMB',
     overview: 'Overview',
     businessChallenge: 'Challenge',
@@ -133,12 +133,13 @@ test('formatConsultationSummary and dispatch URLs include key business fields', 
   };
 
   const summary = formatConsultationSummary(sample);
-  assert.match(summary, /Hendra Wijaya/);
-  assert.match(summary, /CV Maju Sejahtera/);
-  assert.match(summary, /AI Automation/);
+  assert.match(summary, /Nama Lengkap: Hendra Wijaya/);
+  assert.match(summary, /Nama Bisnis: CV Maju Sejahtera/);
+  assert.match(summary, /Solusi yang Diminati: AI Automation/);
 
   const mailUrl = buildConsultationEmailUrl(sample);
   assert.ok(mailUrl.startsWith('mailto:admin.gizen@gmail.com?subject='));
+  assert.match(decodeURIComponent(mailUrl), /\[Jadwalkan Konsultasi\]/);
 
   const waUrl = buildConsultationWhatsAppUrl(sample);
   assert.ok(waUrl.startsWith('https://wa.me/6282337729193?text='));
@@ -149,13 +150,13 @@ test('filterCaseStudies preserves conceptual vs supporting labels and filters ac
   const all = filterCaseStudies(SAMPLE_CASES, 'Semua');
   assert.equal(all.length, 2);
 
-  const aiOnly = filterCaseStudies(SAMPLE_CASES, 'AI Automation');
+  const aiOnly = filterCaseStudies(SAMPLE_CASES, 'Otomatisasi AI');
   assert.equal(aiOnly.length, 1);
-  assert.equal(aiOnly[0].statusLabel, 'Concept Project');
+  assert.equal(aiOnly[0].statusLabel, 'Proyek Konsep');
 });
 
 test('filterFaqs matches category and search keywords case-insensitively', () => {
-  const crmFaqs = filterFaqs(SAMPLE_FAQS, 'All', 'CRM');
+  const crmFaqs = filterFaqs(SAMPLE_FAQS, 'Semua', 'CRM');
   assert.equal(crmFaqs.length, 1);
 
   const byCategory = filterFaqs(SAMPLE_FAQS, 'Tools & Biaya', '');

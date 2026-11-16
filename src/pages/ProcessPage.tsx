@@ -11,16 +11,16 @@ export const ProcessPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="How We Work | 7-Stage Consulting & Implementation Process | Gizen Labs"
-        description="Pelajari alur kerja terstruktur Gizen Labs dari Discovery, Business Assessment, Solution Design, Proposal, Implementation, Training & Handover hingga Monitoring & Optimization."
-        keywords="How We Work Gizen Labs, AI Consulting Process, Workflow Automation Implementation, Managed Services"
+        title="Cara Kerja | 7 Tahap Konsultasi & Implementasi Bisnis | Gizen Labs"
+        description="Pelajari alur kerja terstruktur Gizen Labs dari Penemuan Masalah, Evaluasi Bisnis, Perancangan Solusi, Proposal, Implementasi, Pelatihan & Serah Terima hingga Pemantauan & Optimasi."
+        keywords="Cara Kerja Gizen Labs, Proses Konsultasi AI, Implementasi Otomatisasi Alur Kerja, Layanan Terkelola"
         path="/how-we-work"
       />
 
       <PageHeader
-        kicker="How We Work · Delivery & Process"
+        kicker="Cara Kerja · Alur & Skema Layanan"
         title="Proses Kerja Terstruktur dari Pemetaan Masalah Hingga Optimasi."
-        description="Setiap proyek (baik konsultasi satu kali, implementasi sistem, maupun Managed Services) mengikuti 7 tahapan kerja yang jelas agar ruang lingkup, biaya, dan hasilnya dapat dipertanggungjawabkan."
+        description="Setiap proyek (baik konsultasi satu kali, implementasi sistem, maupun Layanan Terkelola) mengikuti 7 tahapan kerja yang jelas agar ruang lingkup, biaya, dan hasilnya dapat dipertanggungjawabkan."
       />
 
       {/* 7-Stage Process */}
@@ -37,7 +37,7 @@ export const ProcessPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
-                    <span className="font-mono tabular-nums">Stage {step.number}</span>
+                    <span className="font-mono tabular-nums">Tahap {step.number}</span>
                     <span aria-hidden="true">·</span>
                     <span>{step.stage}</span>
                   </div>
@@ -53,7 +53,7 @@ export const ProcessPage: React.FC = () => {
               <div className="md:col-span-4 bg-[#F7FAFB] p-4 rounded-xl border border-[#D8E6E8]">
                 <div className="text-xs font-bold text-[#0F3D4E] mb-2.5 flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-[#0D7476]" />
-                  <span>Deliverables</span>
+                  <span>Hasil Kerja</span>
                 </div>
                 <ul className="space-y-2">
                   {step.deliverables.map((del) => (
@@ -77,13 +77,13 @@ export const ProcessPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold text-[#0D7476] mb-2">
-              3 Hybrid Delivery Models
+              3 Skema Layanan Fleksibel
             </p>
             <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
-              Perbedaan Consulting, Implementation &amp; Managed Services.
+              Perbedaan Konsultasi, Implementasi &amp; Layanan Terkelola.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
-              Kami memisahkan secara tegas antara layanan konsultasi satu kali, implementasi sistem sesuai scope, dan operasional berkelanjutan berbasis kontrak.
+              Kami memisahkan secara tegas antara layanan konsultasi satu kali, implementasi sistem sesuai ruang lingkup, dan operasional berkelanjutan berbasis kontrak.
             </p>
           </div>
           <DeliveryModelsSection />

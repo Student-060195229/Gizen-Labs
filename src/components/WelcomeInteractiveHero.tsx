@@ -18,15 +18,12 @@ export const WelcomeInteractiveHero: React.FC = () => {
             </p>
 
             <h1 className="font-heading font-extrabold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)] text-balance mb-5">
-              Make AI Work for{' '}
-              <span className="text-[#79B8B2]">Your Business.</span>
+              Jadikan AI Bekerja untuk{' '}
+              <span className="text-[#79B8B2]">Bisnis Anda.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed mb-3 max-w-xl">
-              {COMPANY_DETAILS.heroSubcopyId}
-            </p>
-            <p className="text-sm text-[#9CC8C3]/90 leading-relaxed mb-8 max-w-xl">
-              {COMPANY_DETAILS.heroSubcopyEn}
+            <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed mb-8 max-w-xl">
+              {COMPANY_DETAILS.heroSubcopy}
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
@@ -34,7 +31,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
                 to="/konsultasi-proyek"
                 className="min-h-[48px] px-6 py-3.5 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150"
               >
-                <span>Book a Consultation</span>
+                <span>Jadwalkan Konsultasi</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
 
@@ -42,13 +39,13 @@ export const WelcomeInteractiveHero: React.FC = () => {
                 to="/solutions"
                 className="min-h-[48px] px-6 py-3.5 rounded-lg border border-white/25 hover:border-white/50 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150"
               >
-                <span>Explore Our Solutions</span>
+                <span>Jelajahi Solusi Kami</span>
                 <ArrowRight className="w-4 h-4 text-[#79B8B2]" />
               </Link>
             </div>
 
             <div className="pt-6 border-t border-white/10 text-xs text-[#D8E6E8]/80 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="font-semibold text-white">Dipercaya untuk kebutuhan:</span>
+              <span className="font-semibold text-white">Dirancang untuk kebutuhan:</span>
               <span>UMKM &amp; Usaha Lokal</span>
               <span aria-hidden="true">·</span>
               <span>E-Commerce</span>

@@ -13,7 +13,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title,
   description,
-  keywords = 'AI Consulting Indonesia, AI Business Solutions, Workflow Automation, CRM Solutions, Digital Marketing Operations, Gizen Labs',
+  keywords = 'Konsultasi AI Indonesia, Solusi AI Bisnis, Otomatisasi Alur Kerja, Solusi CRM, Pemasaran Digital, Gizen Labs',
   path = '',
   image = 'https://lh3.googleusercontent.com/d/1t-6fwei0TZvq0F0tyNO39y1vmXpeLIb_',
   type = 'website',
@@ -58,7 +58,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:image:secure_url', imageUrl);
     setMetaTag('property', 'og:image:width', '1200');
     setMetaTag('property', 'og:image:height', '630');
-    setMetaTag('property', 'og:image:alt', 'Gizen Labs | AI & Business Solutions Partner');
+    setMetaTag('property', 'og:image:alt', 'Gizen Labs | Mitra Solusi AI & Bisnis');
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:site_name', 'Gizen Labs');
     setMetaTag('property', 'og:locale', 'id_ID');

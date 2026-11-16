@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
                   Gizen<span className="text-[#79B8B2]">Labs</span>
                 </span>
                 <span className="text-xs text-[#9CC8C3] mt-1 block">
-                  AI &amp; Business Solutions Partner
+                  {COMPANY_DETAILS.category}
                 </span>
               </div>
             </Link>
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
           {/* Service Links */}
           <div className="lg:col-span-3">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Core Solutions
+              Solusi Utama
             </h2>
             <ul className="space-y-2 text-xs">
               {CORE_SERVICES.map((service) => (
@@ -92,36 +92,36 @@ export const Footer: React.FC = () => {
                   to="/solutions#supporting-services"
                   className="text-[#9CC8C3] hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1"
                 >
-                  Supporting Services
+                  Layanan Pendukung
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Company Links */}
-          <nav aria-label="Company Navigation" className="lg:col-span-2">
+          <nav aria-label="Navigasi Perusahaan" className="lg:col-span-2">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Company
+              Perusahaan
             </h2>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link to="/about" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  About Us
+                  Tentang Kami
                 </Link>
               </li>
               <li>
                 <Link to="/how-we-work" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  How We Work
+                  Cara Kerja
                 </Link>
               </li>
               <li>
                 <Link to="/case-studies" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  Case Studies
+                  Studi Kasus
                 </Link>
               </li>
               <li>
                 <Link to="/insights" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  Insights
+                  Wawasan
                 </Link>
               </li>
               <li>
@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/contact" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  Contact
+                  Kontak
                 </Link>
               </li>
             </ul>
@@ -140,17 +140,17 @@ export const Footer: React.FC = () => {
           {/* Consultation Box */}
           <div className="lg:col-span-3">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Start a Conversation
+              Mulai Diskusi
             </h2>
             <div className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-4">
               <p className="text-xs text-[#D8E6E8]/85 leading-relaxed">
-                Jadwalkan sesi konsultasi awal untuk memetakan kebutuhan AI, automasi, pemasaran digital, atau CRM bisnis Anda.
+                Jadwalkan sesi konsultasi awal untuk memetakan kebutuhan penerapan AI, pemasaran dan iklan, atau pengelolaan pelanggan bisnis Anda.
               </p>
               <Link
                 to="/konsultasi-proyek"
                 className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
               >
-                <span>Book a Consultation</span>
+                <span>Jadwalkan Konsultasi</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <a
@@ -169,14 +169,14 @@ export const Footer: React.FC = () => {
         {/* Quiet Legal Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8E6E8]/65">
           <p>
-            © {new Date().getFullYear()} Gizen Labs. All rights reserved. · Madiun, Jawa Timur, Indonesia
+            © {new Date().getFullYear()} Gizen Labs. Hak cipta dilindungi. · Madiun, Jawa Timur, Indonesia
           </p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
+              Kebijakan Privasi
             </Link>
             <Link to="/terms" className="hover:text-white transition-colors">
-              Terms &amp; Conditions
+              Syarat &amp; Ketentuan
             </Link>
           </div>
         </div>

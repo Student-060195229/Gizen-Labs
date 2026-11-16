@@ -16,7 +16,7 @@ export const FaqPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="Frequently Asked Questions"
+        kicker="Pertanyaan Umum · FAQ"
         title="Pertanyaan yang Sering Diajukan Pemilik Bisnis."
         description="Penjelasan jujur seputar cara kerja Gizen Labs, kebutuhan latar belakang teknis, pemisahan biaya jasa dan software pihak ketiga, hingga kepemilikan akun dan data."
       />

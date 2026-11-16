@@ -97,16 +97,16 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Contact | Hubungi Gizen Labs | AI & Business Solutions Partner"
-        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar AI consulting, workflow automation, digital marketing operations, dan solusi CRM melalui WhatsApp atau email."
-        keywords="Kontak Gizen Labs, WhatsApp AI Consultant, Email Gizen Labs, Konsultasi AI Madiun Indonesia"
+        title="Kontak | Hubungi Gizen Labs | Mitra Solusi AI & Bisnis"
+        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar penerapan AI, pemasaran dan iklan, serta pengelolaan pelanggan melalui WhatsApp atau email."
+        keywords="Kontak Gizen Labs, WhatsApp Konsultan AI, Email Gizen Labs, Konsultasi AI Madiun Indonesia"
         path="/contact"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
           name: 'Kontak Gizen Labs',
           description:
-            'Kanal komunikasi resmi Gizen Labs untuk konsultasi solusi AI, automasi, pemasaran digital, dan CRM.',
+            'Kanal komunikasi resmi Gizen Labs untuk konsultasi solusi AI, otomatisasi, pemasaran digital dan iklan, serta CRM.',
           mainEntity: {
             '@type': 'Organization',
             name: 'Gizen Labs',
@@ -123,9 +123,9 @@ export const ContactPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="Contact · Direct Communication"
+        kicker="Kontak · Komunikasi Langsung"
         title="Terhubung Langsung dengan Tim Gizen Labs."
-        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Book a Consultation untuk penilaian kebutuhan awal yang lebih terstruktur."
+        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Jadwalkan Konsultasi untuk penilaian kebutuhan awal yang lebih terstruktur."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -230,20 +230,20 @@ export const ContactPage: React.FC = () => {
             <div className="bg-[#EFF5F6] p-7 sm:p-8 rounded-2xl border border-[#D8E6E8] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <p className="text-xs font-semibold text-[#0D7476] mb-1">
-                  Structured Initial Assessment
+                  Penilaian Kebutuhan Awal Terstruktur
                 </p>
                 <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1.5">
                   Ingin Mengisi Brief Konsultasi Lengkap?
                 </h2>
                 <p className="text-xs text-[#4F5B66] leading-relaxed max-w-lg">
-                  Formulir Book a Consultation mencakup tantangan utama, tools yang sedang digunakan, estimasi anggaran, dan target waktu.
+                  Formulir Jadwalkan Konsultasi mencakup tantangan utama, tools yang sedang digunakan, estimasi anggaran, dan target waktu.
                 </p>
               </div>
               <Link
                 to="/konsultasi-proyek"
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs whitespace-nowrap shrink-0 transition-colors"
               >
-                <span>Book a Consultation</span>
+                <span>Jadwalkan Konsultasi</span>
                 <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
               </Link>
             </div>
@@ -373,7 +373,7 @@ export const ContactPage: React.FC = () => {
                         htmlFor="contact-email"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        Email Address *
+                        Alamat Email *
                       </label>
                       <input
                         id="contact-email"
@@ -400,7 +400,7 @@ export const ContactPage: React.FC = () => {
                         htmlFor="contact-whatsapp"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
-                        WhatsApp Number *
+                        Nomor WhatsApp *
                       </label>
                       <input
                         id="contact-whatsapp"

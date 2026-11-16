@@ -16,14 +16,14 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="About Us | AI & Business Solutions Partner | Gizen Labs"
-        description="Profil Gizen Labs: misi, pendekatan business-first, prinsip kerja, dan segmen bisnis yang kami bantu dalam mengadopsi AI, automasi, pemasaran digital, dan CRM."
-        keywords="About Gizen Labs, AI Business Solutions Partner, Pendekatan Konsultasi AI, Madiun"
+        title="Tentang Kami | Mitra Solusi AI & Bisnis | Gizen Labs"
+        description="Profil Gizen Labs: misi, pendekatan berbasis kebutuhan bisnis, prinsip kerja, dan segmen bisnis yang kami bantu dalam menerapkan AI, pemasaran digital dan iklan, serta sistem CRM."
+        keywords="Tentang Gizen Labs, Mitra Solusi AI Bisnis, Konsultan AI Indonesia, Madiun"
         path="/about"
       />
 
       <PageHeader
-        kicker="About Gizen Labs"
+        kicker="Tentang Gizen Labs"
         title="Mitra Praktis untuk Menjadikan AI dan Teknologi Bekerja bagi Bisnis Anda."
         description={ABOUT_PROFILE.introduction}
       />
@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 bg-white rounded-2xl border border-[#D8E6E8] p-8">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Mission</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Misi Kami</p>
             <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
               Mengubah Teknologi Kompleks Menjadi Solusi Operasional.
             </h2>
@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 bg-[#EFF5F6] rounded-2xl border border-[#D8E6E8] p-8">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Approach</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Pendekatan Kami</p>
             <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
               Berangkat dari Proses Bisnis, Bukan Tren Tools.
             </h2>
@@ -59,7 +59,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                What We Believe
+                Nilai &amp; Keyakinan Kami
               </p>
               <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
                 Keyakinan Dasar dalam Setiap Kerja Sama.
@@ -86,7 +86,7 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold text-[#0D7476] mb-2">
-            Our Principles
+            Prinsip Kerja
           </p>
           <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
             Enam Prinsip Kerja Gizen Labs.
@@ -120,7 +120,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-20 bg-[#EFF5F6] border-y border-[#D8E6E8] mb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Who We Help</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Siapa yang Kami Bantu</p>
             <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
               Pemilik Bisnis &amp; Profesional yang Ingin Bekerja Lebih Efektif.
             </h2>
@@ -134,7 +134,7 @@ export const AboutPage: React.FC = () => {
               <div
                 key={client.id}
                 className={`bg-white rounded-2xl border border-[#D8E6E8] p-7 ${
-                  client.segment === 'Secondary' ? 'md:col-span-2' : ''
+                  client.segment === 'Sekunder' ? 'md:col-span-2' : ''
                 }`}
               >
                 <div className="flex items-center justify-between gap-4 mb-4">
@@ -144,7 +144,7 @@ export const AboutPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="text-[11px] font-semibold text-[#0D7476] block">
-                        {client.segment === 'Primary' ? 'Primary Target Market' : 'Secondary Target Market'}
+                        {client.segment === 'Utama' ? 'Segmen Pasar Utama' : 'Segmen Pasar Sekunder'}
                       </span>
                       <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E]">
                         {client.name}
@@ -210,7 +210,7 @@ export const AboutPage: React.FC = () => {
               to="/konsultasi-proyek"
               className="min-h-[44px] px-5 py-3 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
             >
-              <span>Book a Consultation</span>
+              <span>Jadwalkan Konsultasi</span>
               <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
             </Link>
             <a

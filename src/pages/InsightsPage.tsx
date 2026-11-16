@@ -18,14 +18,14 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Insights | AI, Automation, Digital Marketing & CRM Guides | Gizen Labs"
-        description="Pusat pengetahuan Gizen Labs berisi kerangka topik edukatif seputar AI for Business, AI Tools & Applications, Business Automation, Digital Marketing, CRM, dan Productivity."
-        keywords="AI for Business Insights, Business Automation Guide, CRM Management, Digital Marketing Indonesia, Gizen Labs Insights"
+        title="Wawasan & Panduan | AI, Otomatisasi, Pemasaran & CRM | Gizen Labs"
+        description="Pusat pengetahuan Gizen Labs berisi kerangka topik edukatif seputar penerapan AI untuk bisnis, tools AI, otomatisasi kerja, pemasaran digital dan iklan, CRM, serta produktivitas."
+        keywords="Wawasan AI Bisnis, Panduan Otomatisasi Bisnis, Manajemen CRM, Pemasaran Digital Indonesia, Gizen Labs"
         path="/insights"
       />
 
       <PageHeader
-        kicker="Insights · Knowledge Framework"
+        kicker="Wawasan · Kerangka Pengetahuan Bisnis"
         title="Panduan Praktis Seputar AI, Automasi, Pemasaran, dan CRM Bisnis."
         description="Ruang edukasi terstruktur bagi pemilik bisnis dan tim operasional yang ingin memahami penerapan teknologi tanpa istilah teknis berlebihan."
       />
