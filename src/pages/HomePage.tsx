@@ -24,9 +24,9 @@ export const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A]">
       <SEO
-        title="Gizen Labs | Mitra Solusi AI & Bisnis untuk Pertumbuhan Usaha"
-        description="Kami membantu pemilik bisnis menerapkan AI, mengelola pemasaran dan iklan, serta mengatur hubungan dengan pelanggan agar bisnis berjalan lebih efektif."
-        keywords="Konsultasi AI Indonesia, Solusi AI Bisnis, Otomatisasi Alur Kerja, Pemasaran Digital, Pengelolaan Iklan, Solusi CRM, Gizen Labs"
+        title="Gizen Labs | AI & Business Solutions Partner"
+        description={COMPANY_DETAILS.positioning}
+        keywords="Pembuatan Website, Aplikasi Web, Kustomisasi Skill AI, Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, CRM Solutions, Gizen Labs"
         path="/"
         schema={{
           '@context': 'https://schema.org',
@@ -57,10 +57,10 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                Tantangan Operasional Bisnis
+                Business Operations Challenges
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight text-balance mb-4">
-                Fokus Anda Terlalu Berharga untuk Pekerjaan Berulang.
+                Stop Spending Business Focus on Repetitive Work.
               </h2>
               <p className="text-sm text-[#4F5B66] leading-relaxed mb-6">
                 Banyak pemilik usaha menghabiskan terlalu banyak waktu untuk pekerjaan berulang, tindak lanjut manual, dan data yang tersebar, padahal fokus utama Anda seharusnya pada pelayanan pelanggan dan pertumbuhan bisnis.
@@ -116,10 +116,10 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-semibold text-[#0D7476]">
-                Mitra Konsultasi &amp; Implementasi Teknologi
+                AI &amp; Business Consulting Partner
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight text-balance">
-                Teknologi Seharusnya Mempermudah Bisnis Anda.
+                Technology Should Simplify Your Business Operations.
               </h2>
               <p className="text-sm sm:text-base text-[#4F5B66] leading-relaxed">
                 {ABOUT_PROFILE.introduction}
@@ -141,25 +141,25 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-6 bg-white rounded-2xl border border-[#D8E6E8] p-7 sm:p-9 space-y-5">
               <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E] pb-3 border-b border-[#D8E6E8]">
-                Peran Kami Sebagai Mitra Bisnis Anda
+                Our Role as Your Business Partner
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 {[
                   {
-                    title: 'Memahami Teknologi',
-                    desc: 'Menerjemahkan konsep AI dan automasi ke bahasa bisnis yang jelas dan praktis.',
+                    title: 'Understand Technology',
+                    desc: 'Menerjemahkan konsep AI dan Workflow Automation ke bahasa bisnis yang jelas dan praktis.',
                   },
                   {
-                    title: 'Menentukan Tools Tepat',
-                    desc: 'Memilih platform yang sesuai skala bisnis dan anggaran tanpa bias vendor.',
+                    title: 'Select Right Tools',
+                    desc: 'Memilih platform yang sesuai skala bisnis dan anggaran tanpa terikat satu vendor.',
                   },
                   {
-                    title: 'Menghubungkan Aplikasi',
-                    desc: 'Mengintegrasikan form, dokumen, CRM, dan kanal pemasaran agar data sinkron.',
+                    title: 'Connect Workflows',
+                    desc: 'Mengintegrasikan formulir, dokumen, CRM, dan kanal pemasaran agar data saling terhubung.',
                   },
                   {
-                    title: 'Mengelola & Mengevaluasi',
-                    desc: 'Mendampingi implementasi dan meninjau performa operasional secara berkala.',
+                    title: 'Manage & Analyze',
+                    desc: 'Mendampingi implementasi dan mengevaluasi Performance Analytics secara berkala.',
                   },
                 ].map((role) => (
                   <div
@@ -182,10 +182,10 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                4 Solusi Utama
+                6 Core Solutions
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight">
-                Solusi Praktis untuk Operasional &amp; Pertumbuhan Bisnis.
+                Practical Solutions for Business Operations &amp; Growth.
               </h2>
             </div>
 
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CORE_SERVICES.map((service) => (
               <div
                 key={service.id}
@@ -224,7 +224,7 @@ export const HomePage: React.FC = () => {
 
                   <div className="mb-6">
                     <p className="text-xs font-bold text-[#0F3D4E] mb-2.5">
-                      Cakupan &amp; Manfaat Utama:
+                      Cakupan Layanan Utama:
                     </p>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {service.capabilities.slice(0, 4).map((cap) => (
@@ -240,7 +240,7 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-5 border-t border-[#D8E6E8] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-5 border-t border-[#D8E6E8] flex flex-col items-start gap-3">
                   <span className="text-xs text-[#4F5B66]">
                     {service.deliveryModes.join(' · ')}
                   </span>
@@ -264,10 +264,10 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                Skema Layanan Fleksibel
+                Hybrid Delivery Model
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight">
-                Konsultasi → Implementasi → Layanan Terkelola.
+                Consulting → Implementation → Managed Services.
               </h2>
             </div>
 
@@ -293,13 +293,13 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                Studi Kasus &amp; Demonstrasi Solusi
+                Case Studies &amp; Solution Blueprints
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-2">
-                Gambaran Arsitektur &amp; Implementasi Solusi.
+                Architecture Blueprints &amp; Solution Demonstrations.
               </h2>
               <p className="text-sm text-[#4F5B66]">
-                Setiap studi kasus diberi label status secara jujur antara proyek konsep atau demonstrasi solusi AI dan implementasi digital pendukung.
+                Setiap studi kasus diberi label status secara jujur untuk membedakan Concept Project, Solution Demonstration, dan Supporting Digital Implementation.
               </p>
             </div>
 
@@ -374,13 +374,13 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-semibold text-[#0D7476] mb-2">
-              Mengapa Gizen Labs
+              Why Gizen Labs
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
-              Pendekatan Analitis, Praktis, dan Transparan.
+              Analytical, Practical, and Transparent Approach.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
-              Kami berfokus pada kejelasan ruang lingkup, kepemilikan penuh oleh klien, dan dampak operasional yang nyata bagi pemilik usaha.
+              Kami mengutamakan kejelasan ruang lingkup kerja, kepemilikan penuh oleh klien, serta dampak operasional yang nyata bagi pemilik usaha.
             </p>
           </div>
 

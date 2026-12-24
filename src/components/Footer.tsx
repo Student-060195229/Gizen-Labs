@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0B1E28] text-white pt-16 pb-10 border-t border-[#1FA6A6]/20 relative overflow-hidden">
+    <footer className="bg-[#0B1E28] text-white pt-16 pb-24 sm:pb-20 border-t border-[#1FA6A6]/20 relative overflow-hidden">
       <div className="absolute inset-0 bg-architectural-grid-dark opacity-40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
           {/* Service Links */}
           <div className="lg:col-span-3">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Solusi Utama
+              Core Solutions
             </h2>
             <ul className="space-y-2 text-xs">
               {CORE_SERVICES.map((service) => (
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
                   to="/solutions#supporting-services"
                   className="text-[#9CC8C3] hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1"
                 >
-                  Layanan Pendukung
+                  Supporting Services
                 </Link>
               </li>
             </ul>
@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
           {/* Company Links */}
           <nav aria-label="Navigasi Perusahaan" className="lg:col-span-2">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Perusahaan
+              Company
             </h2>
             <ul className="space-y-2 text-xs">
               <li>
@@ -120,8 +120,9 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/insights" className="text-[#D8E6E8]/80 hover:text-white transition-colors inline-flex items-center min-h-[36px] py-1">
-                  Wawasan
+                <Link to="/insights" className="text-[#D8E6E8]/70 hover:text-white transition-colors inline-flex items-center gap-1.5 min-h-[36px] py-1">
+                  <span>Wawasan</span>
+                  <span className="text-[10px] text-[#9CC8C3]/80">(Segera Hadir)</span>
                 </Link>
               </li>
               <li>
@@ -140,7 +141,7 @@ export const Footer: React.FC = () => {
           {/* Consultation Box */}
           <div className="lg:col-span-3">
             <h2 className="font-heading font-bold text-sm text-white mb-4">
-              Mulai Diskusi
+              Start a Discussion
             </h2>
             <div className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-4">
               <p className="text-xs text-[#D8E6E8]/85 leading-relaxed">
@@ -166,16 +167,16 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Quiet Legal Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8E6E8]/65">
-          <p>
+        {/* Quiet Legal Bottom Bar (padded away from floating WhatsApp button) */}
+        <div className="pt-8 pr-14 sm:pr-36 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8E6E8]/65">
+          <p className="text-center sm:text-left">
             © {new Date().getFullYear()} Gizen Labs. Hak cipta dilindungi. · Madiun, Jawa Timur, Indonesia
           </p>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+          <div className="flex items-center gap-6 shrink-0">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors whitespace-nowrap">
               Kebijakan Privasi
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors">
+            <Link to="/terms" className="hover:text-white transition-colors whitespace-nowrap">
               Syarat &amp; Ketentuan
             </Link>
           </div>

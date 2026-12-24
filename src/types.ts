@@ -24,7 +24,7 @@ export interface CoreServiceItem {
   solutionApproach: string;
   capabilities: string[];
   deliverables: string[];
-  deliveryModes: ('Konsultasi' | 'Implementasi' | 'Layanan Terkelola')[];
+  deliveryModes: ('Consulting' | 'Implementation' | 'Managed Services')[];
   commercialNote?: string;
   icon: string;
 }
@@ -70,9 +70,9 @@ export interface TransparencyCostItem {
 }
 
 export type CaseStudyStatus =
-  | 'Proyek Konsep'
-  | 'Demonstrasi Solusi'
-  | 'Implementasi Digital Pendukung';
+  | 'Concept Project'
+  | 'Solution Demonstration'
+  | 'Supporting Digital Implementation';
 
 export interface CaseStudyItem {
   id: string;
@@ -80,11 +80,11 @@ export interface CaseStudyItem {
   statusLabel: CaseStudyStatus;
   isAiProject: boolean;
   category:
-    | 'Otomatisasi AI'
+    | 'Workflow Automation'
     | 'CRM & Sales Pipeline'
-    | 'Operasional Pemasaran'
-    | 'Konsultasi AI'
-    | 'Fondasi Web & Sistem';
+    | 'Digital Marketing'
+    | 'AI Consulting'
+    | 'Web & System Foundation';
   clientContext: string;
   overview: string;
   businessChallenge: string;

@@ -16,15 +16,15 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Tentang Kami | Mitra Solusi AI & Bisnis | Gizen Labs"
-        description="Profil Gizen Labs: misi, pendekatan berbasis kebutuhan bisnis, prinsip kerja, dan segmen bisnis yang kami bantu dalam menerapkan AI, pemasaran digital dan iklan, serta sistem CRM."
-        keywords="Tentang Gizen Labs, Mitra Solusi AI Bisnis, Konsultan AI Indonesia, Madiun"
+        title="About Us | AI & Business Solutions Partner | Gizen Labs"
+        description="Profil Gizen Labs: misi, pendekatan berbasis Business Operations, prinsip kerja, dan segmen bisnis yang kami bantu dalam AI Consulting, Digital Marketing, Advertising Management, dan CRM."
+        keywords="About Gizen Labs, AI & Business Solutions Partner, AI Consulting, Business Strategy, Madiun"
         path="/about"
       />
 
       <PageHeader
-        kicker="Tentang Gizen Labs"
-        title="Mitra Praktis untuk Menjadikan AI dan Teknologi Bekerja bagi Bisnis Anda."
+        kicker="About Gizen Labs"
+        title="A Practical Partner to Make AI and Technology Work for Your Business."
         description={ABOUT_PROFILE.introduction}
       />
 
@@ -32,9 +32,9 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 bg-white rounded-2xl border border-[#D8E6E8] p-8">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Misi Kami</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Mission</p>
             <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
-              Mengubah Teknologi Kompleks Menjadi Solusi Operasional.
+              Turning Complex Technology into Practical Operations.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
               {ABOUT_PROFILE.mission}
@@ -42,9 +42,9 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 bg-[#EFF5F6] rounded-2xl border border-[#D8E6E8] p-8">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Pendekatan Kami</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Our Approach</p>
             <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E] mb-4">
-              Berangkat dari Proses Bisnis, Bukan Tren Tools.
+              Starting from Business Processes, Not Tool Trends.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
               {ABOUT_PROFILE.approach}
@@ -59,10 +59,10 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                Nilai &amp; Keyakinan Kami
+                Values &amp; Beliefs
               </p>
               <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
-                Keyakinan Dasar dalam Setiap Kerja Sama.
+                Core Principles Behind Every Engagement.
               </h2>
             </div>
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -86,10 +86,10 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold text-[#0D7476] mb-2">
-            Prinsip Kerja
+            Operating Principles
           </p>
           <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
-            Enam Prinsip Kerja Gizen Labs.
+            Six Working Principles of Gizen Labs.
           </h2>
         </div>
 
@@ -120,12 +120,12 @@ export const AboutPage: React.FC = () => {
       <section className="py-20 bg-[#EFF5F6] border-y border-[#D8E6E8] mb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold text-[#0D7476] mb-2">Siapa yang Kami Bantu</p>
+            <p className="text-xs font-semibold text-[#0D7476] mb-2">Who We Help</p>
             <h2 className="font-heading text-3xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
-              Pemilik Bisnis &amp; Profesional yang Ingin Bekerja Lebih Efektif.
+              Business Owners &amp; Professionals Seeking Effective Operations.
             </h2>
             <p className="text-sm text-[#4F5B66] leading-relaxed">
-              Solusi kami disesuaikan dengan skala usaha, sumber daya tim, dan tantangan operasional masing-masing segmen.
+              Solusi kami disesuaikan dengan skala usaha, sumber daya tim, dan tantangan Business Operations masing-masing segmen.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export const AboutPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="text-[11px] font-semibold text-[#0D7476] block">
-                        {client.segment === 'Utama' ? 'Segmen Pasar Utama' : 'Segmen Pasar Sekunder'}
+                        {client.segment === 'Utama' ? 'Primary Market Segment' : 'Secondary Segment'}
                       </span>
                       <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E]">
                         {client.name}
@@ -192,10 +192,10 @@ export const AboutPage: React.FC = () => {
         <div className="bg-white rounded-2xl border border-[#D8E6E8] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
             <p className="text-xs font-semibold text-[#0D7476]">
-              Lokasi &amp; Cakupan Layanan
+              Location &amp; Remote Coverage
             </p>
             <h2 className="font-heading text-2xl font-extrabold text-[#0F3D4E]">
-              Berbasis di Madiun, Melayani Bisnis Secara Remote di Seluruh Indonesia.
+              Based in Madiun, Serving Businesses Remotely Across Indonesia.
             </h2>
             <div className="flex items-start gap-2.5 text-sm text-[#4F5B66]">
               <MapPin className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />

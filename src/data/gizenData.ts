@@ -17,12 +17,12 @@ import { VISUAL_ASSETS } from '../assets/visuals';
 
 export const COMPANY_DETAILS = {
   name: 'Gizen Labs',
-  category: 'Mitra Solusi AI & Bisnis',
-  tagline: 'Jadikan AI Bekerja untuk Bisnis Anda.',
+  category: 'AI & Business Solutions Partner',
+  tagline: 'Make AI Work for Your Business.',
   heroSubcopy:
-    'Kami membantu pemilik bisnis menerapkan AI, mengelola pemasaran dan iklan, serta mengatur hubungan dengan pelanggan agar bisnis berjalan lebih efektif.',
+    'Kami membantu pemilik bisnis membangun website profesional, mengustomisasi skill & asisten AI sesuai kebutuhan tim, serta mengelola otomatisasi, pemasaran, dan hubungan pelanggan agar bisnis berjalan lebih efektif.',
   positioning:
-    'Kami membantu pemilik bisnis menerapkan AI, mengelola pemasaran dan iklan, serta mengatur hubungan dengan pelanggan agar bisnis berjalan lebih efektif.',
+    'Kami membantu pemilik bisnis membangun website profesional, mengustomisasi skill & asisten AI sesuai kebutuhan tim, serta mengelola otomatisasi, pemasaran, dan hubungan pelanggan agar bisnis berjalan lebih efektif.',
   partnerRoleStatement:
     'Gizen Labs bukan sekadar penjual software atau tools AI. Kami berperan sebagai mitra konsultasi dan implementasi yang membantu bisnis memahami teknologi, menentukan tools yang sesuai, menghubungkan berbagai aplikasi, serta mengevaluasi hasil penerapannya secara berkelanjutan.',
   logoDriveLink:
@@ -40,8 +40,9 @@ export const COMPANY_DETAILS = {
   secondaryEmail: 'admin@gizen.web.id',
   emails: ['admin.gizen@gmail.com', 'admin@gizen.web.id'],
   address: 'Pucanganom, Kebonsari, Madiun, Jawa Timur, Indonesia',
-  serviceHours: 'Senin – Sabtu · 08:00 – 20:00 WIB',
-  remoteNote: 'Melayani konsultasi dan implementasi secara remote untuk bisnis di seluruh Indonesia.',
+  serviceHours: 'Senin - Sabtu · 08:00 - 20:00 WIB',
+  remoteNote:
+    'Melayani konsultasi dan implementasi secara remote untuk bisnis di seluruh Indonesia.',
   domain: 'https://gizen.web.id',
   locationCoordinates: {
     city: 'Madiun',
@@ -72,7 +73,6 @@ export const NAVIGATION_LINKS: NavItem[] = [
   { label: 'Studi Kasus', href: '/case-studies' },
   { label: 'Cara Kerja', href: '/how-we-work' },
   { label: 'Tentang Kami', href: '/about' },
-  { label: 'Wawasan', href: '/insights' },
   { label: 'Kontak', href: '/contact' },
 ];
 
@@ -80,204 +80,282 @@ export const BUSINESS_PROBLEMS: BusinessProblem[] = [
   {
     id: 'manual-work',
     number: '01',
-    title: 'Terlalu Banyak Pekerjaan Manual',
+    title: 'Manual & Repetitive Tasks',
     description:
       'Pekerjaan administratif, rekap data, pemrosesan dokumen, dan input berulang menghabiskan waktu produktif pemilik bisnis dan tim setiap hari.',
-    impact: 'Beban kerja operasional tinggi dan rawan kesalahan pencatatan.',
-    recommendedSolution: 'Otomatisasi AI & Integrasi Sistem',
+    impact: 'Beban Business Operations tinggi dan rawan kesalahan pencatatan.',
+    recommendedSolution: 'Workflow Automation & AI Integration',
     solutionId: 'ai-automation-integration',
   },
   {
     id: 'marketing-time',
     number: '02',
-    title: 'Pemasaran Menyita Terlalu Banyak Waktu',
+    title: 'Time-Consuming Marketing Operations',
     description:
-      'Pemilik usaha kesulitan membagi waktu untuk menyusun konten pemasaran, menjaga konsistensi media sosial, sekaligus mengelola kampanye iklan.',
-    impact: 'Aktivitas pemasaran terhenti saat operasional bisnis sedang sibuk.',
-    recommendedSolution: 'Pemasaran Digital & Operasional Iklan',
+      'Pemilik usaha kesulitan membagi waktu untuk menyusun konten pemasaran, menjaga konsistensi media sosial, sekaligus menjalankan kampanye iklan.',
+    impact: 'Aktivitas pemasaran sering terhenti saat operasional bisnis sedang sibuk.',
+    recommendedSolution: 'Digital Marketing & Advertising Management',
     solutionId: 'digital-marketing-growth-operations',
   },
   {
     id: 'missed-followups',
     number: '03',
-    title: 'Tindak Lanjut Pelanggan Sering Terlewat',
+    title: 'Missed Lead Follow-Ups',
     description:
-      'Banyak pertanyaan calon pelanggan masuk dari berbagai kanal, namun tidak terdokumentasi atau terlambat ditindaklanjuti karena belum ada sistem CRM.',
+      'Banyak pertanyaan calon pelanggan masuk dari berbagai kanal, tetapi tidak terdokumentasi atau terlambat ditindaklanjuti karena belum memiliki sistem CRM (sistem pengelolaan data dan hubungan pelanggan).',
     impact: 'Peluang penjualan hilang sebelum sempat diproses tim.',
-    recommendedSolution: 'Solusi CRM & Hubungan Pelanggan',
+    recommendedSolution: 'Customer Relationship Management (CRM) Solutions',
     solutionId: 'crm-customer-relationship-solutions',
   },
   {
     id: 'disorganized-data',
     number: '04',
-    title: 'Data Bisnis Belum Terpusat & Rapi',
+    title: 'Website Belum Maksimal Menghasilkan Prospek',
     description:
-      'Data pelanggan, riwayat transaksi, dan laporan penjualan tersebar di berbagai file, chat, dan spreadsheet yang tidak saling terhubung.',
-    impact: 'Sulit membaca performa usaha dan mengambil keputusan dengan cepat.',
-    recommendedSolution: 'Otomatisasi AI & Solusi CRM',
-    solutionId: 'crm-customer-relationship-solutions',
+      'Calon pelanggan kesulitan memahami layanan atau menghubungi bisnis Anda karena website belum tersedia, lambat, atau tidak terhubung ke formulir dan WhatsApp/CRM.',
+    impact: 'Kepercayaan calon pelanggan berkurang dan peluang konversi online terlewat.',
+    recommendedSolution: 'Pembuatan Website & Aplikasi Web',
+    solutionId: 'website-web-app-development',
   },
   {
     id: 'ai-implementation-gap',
     number: '05',
-    title: 'Tools AI Sulit Diterapkan Sendiri',
+    title: 'AI Adoption Gap & Generic Results',
     description:
-      'Banyak pilihan tools AI di pasar, namun membingungkan untuk memilih yang tepat guna dan sulit mengintegrasikannya ke alur kerja bisnis tanpa tenaga khusus.',
-    impact: 'Berlangganan berbagai tools tanpa dampak nyata pada efisiensi kerja.',
-    recommendedSolution: 'Konsultasi AI & Strategi Bisnis',
-    solutionId: 'ai-consulting-business-strategy',
+      'Banyak pilihan tools AI tersedia, namun hasil keluaran masih terasa umum dan belum sesuai SOP, gaya bahasa brand, atau alur kerja tim sehari-hari.',
+    impact: 'Berlangganan berbagai tools AI tanpa instruksi khusus yang membantu operasional.',
+    recommendedSolution: 'Kustomisasi Skill & Asisten AI',
+    solutionId: 'ai-skill-customization',
   },
 ];
 
 export const CORE_SERVICES: CoreServiceItem[] = [
   {
-    id: 'ai-consulting-business-strategy',
+    id: 'website-web-app-development',
     number: '01',
-    title: 'Konsultasi AI & Strategi Bisnis',
-    subtitle: 'Pahami & Rencanakan',
+    title: 'Pembuatan Website & Aplikasi Web',
+    subtitle: 'Build & Convert',
     shortDescription:
-      'Membantu bisnis memahami peluang penggunaan Artificial Intelligence dan menentukan strategi implementasi berdasarkan kebutuhan, proses kerja, dan kapasitas bisnis.',
+      'Membangun website bisnis, landing page promosi, hingga aplikasi web kustom yang cepat, responsif, SEO-friendly, dan terhubung ke WhatsApp, formulir, maupun CRM.',
     fullDescription:
-      'Layanan konsultasi strategis untuk pemilik usaha dan tim manajemen yang ingin memanfaatkan AI secara realistis tanpa pemborosan. Kami memetakan alur kerja yang ada, mengevaluasi kesiapan tim serta data, memilih tools yang sesuai anggaran, dan menyusun peta jalan penerapan bertahap.',
+      'Layanan pembuatan website menyeluruh mulai dari company profile profesional, landing page untuk kampanye iklan, katalog produk/layanan, hingga aplikasi web atau dashboard internal kustom. Dirancang dengan tampilan modern, ringan di ponsel, ramah mesin pencari, dan mudah dihubungkan dengan sistem pemasaran maupun CRM Anda.',
+    customerProblems: [
+      'Belum memiliki website profesional yang meyakinkan calon pelanggan',
+      'Website lama lambat, kurang rapi di ponsel, atau sulit menghasilkan prospek',
+      'Membutuhkan aplikasi web khusus atau dashboard internal sesuai alur kerja unik bisnis',
+    ],
+    solutionApproach:
+      'Memetakan tujuan konversi dan alur pengguna terlebih dahulu, merancang antarmuka yang bersih dan mudah dipahami, lalu membangun website atau aplikasi web yang terintegrasi langsung dengan jalur kontak WhatsApp, formulir prospek, maupun sistem CRM.',
+    capabilities: [
+      'Website Bisnis & Company Profile',
+      'Landing Page Kampanye Iklan',
+      'Aplikasi Web & Portal Internal Kustom',
+      'Dashboard Visualisasi Data Web',
+      'Desain Responsif Desktop & Seluler',
+      'Fondasi Technical SEO & Performa Cepat',
+      'Integrasi Formulir, WhatsApp & CRM',
+      'Pemeliharaan & Pengembangan Berkala',
+    ],
+    deliverables: [
+      'Website / Aplikasi Web Aktif & Responsif',
+      'Integrasi Formulir Prospek & Tombol WhatsApp',
+      'Konfigurasi Dasar SEO & Metadata',
+      'Akses Penuh Kode Sumber & Admin',
+      'Panduan Pengelolaan Konten Sederhana',
+      'Pengujian Lintas Perangkat & Peramban',
+    ],
+    deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
+    commercialNote:
+      'Biaya jasa pembuatan website dipisahkan secara transparan dari biaya domain, hosting, maupun layanan pihak ketiga yang terdaftar atas nama akun bisnis Anda.',
+    icon: 'Globe',
+  },
+  {
+    id: 'ai-skill-customization',
+    number: '02',
+    title: 'Kustomisasi Skill & Asisten AI',
+    subtitle: 'Tailor & Empower',
+    shortDescription:
+      'Merancang dan menyesuaikan skill, instruksi khusus (system prompt), alur kerja AI, dan asisten AI agar bekerja selaras dengan SOP serta gaya komunikasi bisnis Anda.',
+    fullDescription:
+      'Alih-alih menggunakan AI dengan hasil generik yang harus terus diedit ulang, kami mengustomisasi skill dan asisten AI sesuai peran di dalam tim Anda: mulai dari asisten admin & CS, penyusun penawaran, perangkum dokumen internal, hingga asisten konten pemasaran yang konsisten dengan karakter brand.',
+    customerProblems: [
+      'Jawaban atau konten dari AI terasa umum, kaku, dan tidak sesuai nada bahasa bisnis',
+      'Tim harus mengetik ulang konteks bisnis setiap kali menggunakan ChatGPT, Claude, atau Gemini',
+      'Belum ada panduan atau asisten AI khusus untuk mempercepat tugas berulang per divisi',
+    ],
+    solutionApproach:
+      'Mempelajari dokumen SOP, contoh komunikasi terbaik, dan kebutuhan tugas tim Anda, lalu membangun kumpulan instruksi khusus, basis pengetahuan ringkas, dan asisten AI siap pakai lengkap dengan pengujian skenario nyata.',
+    capabilities: [
+      'Custom GPT / Asisten AI Khusus Tim',
+      'Perancangan System Prompt & Instruksi SOP',
+      'Pustaka Skill & Template Alur Kerja AI',
+      'Kustomisasi Nada Bahasa & Brand Voice',
+      'Asisten Ringkasan Dokumen & Laporan',
+      'Asisten Draf CS, Penawaran & Admin',
+      'Pengujian Akurasi & Guardrails Keamanan',
+      'Workshop Praktis Penggunaan untuk Tim',
+    ],
+    deliverables: [
+      'Asisten AI / Konfigurasi Skill Siap Pakai',
+      'Dokumen System Prompt & Guardrails',
+      'Pustaka Template Instruksi per Peran Tim',
+      'Contoh Uji Coba Skenario Bisnis Nyata',
+      'Panduan Penggunaan Ramah Non-Teknis',
+      'Sesi Serah Terima & Pelatihan Singkat Tim',
+    ],
+    deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
+    commercialNote:
+      'Biaya jasa kustomisasi skill & asisten AI terpisah dari biaya langganan akun AI atau pemakaian token API (misalnya ChatGPT, Claude, atau Gemini) milik perusahaan Anda.',
+    icon: 'Sparkles',
+  },
+  {
+    id: 'ai-consulting-business-strategy',
+    number: '03',
+    title: 'AI Consulting & Business Strategy',
+    subtitle: 'Understand & Plan',
+    shortDescription:
+      'Membantu pemilik bisnis memahami peluang penerapan AI dan menyusun Business Strategy yang realistis berdasarkan proses kerja serta kapasitas usaha.',
+    fullDescription:
+      'Layanan AI Consulting dan Business Strategy bagi pemilik usaha yang ingin mengadopsi teknologi secara terarah tanpa pemborosan. Kami memetakan alur kerja yang berjalan, mengevaluasi kesiapan tim dan data, merekomendasikan tools yang sesuai anggaran, serta menyusun peta jalan penerapan bertahap.',
     customerProblems: [
       'Bingung menentukan tools AI yang benar-benar relevan untuk jenis usaha',
       'Khawatir berinvestasi pada software yang akhirnya tidak terpakai oleh tim',
-      'Belum memiliki peta jalan yang jelas untuk mulai mengadopsi AI',
+      'Belum memiliki peta jalan yang jelas untuk mulai menerapkan AI secara terukur',
     ],
     solutionApproach:
-      'Kami memulai dari audit proses bisnis harian, bukan dari tren teknologi. Rekomendasi disusun berdasarkan prioritas dampak operasional, kemudahan adopsi tim, dan transparansi biaya.',
+      'Kami memulai dari audit Business Operations harian, bukan dari tren teknologi sesaat. Rekomendasi disusun berdasarkan prioritas dampak kerja, kemudahan adopsi tim, dan keterbukaan biaya.',
     capabilities: [
-      'Penilaian Kesiapan AI (AI Readiness)',
-      'Analisis Proses Bisnis Harian',
-      'Pemetaan Peluang Efisiensi AI',
-      'Pemilihan Tools AI yang Tepat',
-      'Peta Jalan Adopsi AI Bertahap',
-      'Strategi Penerapan AI untuk Bisnis',
-      'Konsultasi Produktivitas Tim',
-      'Pelatihan & Pendampingan Tim',
+      'AI Readiness Assessment (Evaluasi Kesiapan AI)',
+      'Business Operations Audit',
+      'AI Opportunity Mapping',
+      'AI Tools Selection & Budgeting',
+      'Phased AI Adoption Roadmap',
+      'Business Strategy Alignment',
+      'Team Productivity Advisory',
+      'AI Training & Enablement',
     ],
     deliverables: [
-      'Dokumen Evaluasi Bisnis',
-      'Peta Peluang Implementasi AI',
-      'Rekomendasi Arsitektur Teknologi',
-      'Rekomendasi Pemilihan Tools',
-      'Peta Jalan Implementasi Bertahap',
-      'Estimasi Biaya & Tahapan Pengerjaan',
+      'Business Assessment Report',
+      'AI Opportunity Map',
+      'Technology Architecture Recommendation',
+      'Vendor-Neutral Tools Selection',
+      'Phased Implementation Roadmap',
+      'Scope & Cost Estimation',
     ],
-    deliveryModes: ['Konsultasi'],
+    deliveryModes: ['Consulting'],
     icon: 'Compass',
   },
   {
     id: 'ai-automation-integration',
-    number: '02',
-    title: 'Otomatisasi AI & Integrasi Sistem',
-    subtitle: 'Otomatiskan & Hubungkan',
+    number: '04',
+    title: 'Workflow Automation & AI Integration',
+    subtitle: 'Automate & Connect',
     shortDescription:
-      'Membantu bisnis mengurangi pekerjaan manual dan meningkatkan efisiensi melalui otomatisasi alur kerja serta integrasi antar aplikasi berbasis AI.',
+      'Mengurangi pekerjaan manual dengan membangun Workflow Automation (otomatisasi alur kerja rutin) dan AI Integration antar aplikasi bisnis Anda.',
     fullDescription:
-      'Kami merancang dan menghubungkan berbagai aplikasi yang sudah digunakan bisnis Anda (mulai dari email, formulir, spreadsheet, dokumen, hingga sistem internal) dengan dukungan AI untuk pemrosesan data, pelaporan otomatis, dan komunikasi pelanggan yang lebih responsif.',
+      'Kami merancang dan menghubungkan berbagai aplikasi yang sudah digunakan bisnis Anda, seperti email, formulir, spreadsheet, dokumen, hingga sistem internal, dengan dukungan AI Integration untuk pengolahan data, pelaporan otomatis, dan komunikasi pelanggan yang lebih responsif.',
     customerProblems: [
       'Terlalu banyak pekerjaan input data berulang antar file dan aplikasi',
       'Pembuatan laporan operasional dan rekap dokumen memakan waktu lama',
       'Aplikasi bisnis berjalan terpisah sehingga alur informasi sering terhambat',
     ],
     solutionApproach:
-      'Menyusun diagram alur kerja terlebih dahulu, lalu mengonfigurasi otomatisasi menggunakan platform integrasi yang sesuai (seperti Make, Zapier, n8n, atau API kustom) disertai pengujian dan panduan pengguna.',
+      'Menyusun rancangan alur kerja terlebih dahulu, lalu mengonfigurasi Workflow Automation menggunakan platform seperti Make, Zapier, n8n, atau API khusus disertai pengujian dan panduan tim.',
     capabilities: [
-      'Otomatisasi Alur Kerja Harian',
-      'Implementasi Asisten Kerja AI',
-      'Otomatisasi Pemrosesan Dokumen',
-      'Pembuatan Laporan Otomatis',
-      'Integrasi Antar Aplikasi Bisnis',
-      'Otomatisasi Komunikasi Pelanggan',
-      'Pengolahan Data Terstruktur',
-      'Alur Kerja Internal Perusahaan',
+      'Daily Workflow Automation',
+      'AI Work Assistant Integration',
+      'Automated Document Processing',
+      'Automated Business Reporting',
+      'Cross-App System Integration',
+      'Customer Communication Automation',
+      'Structured Data Processing',
+      'Internal Operations Workflow',
     ],
     deliverables: [
-      'Diagram Alur Kerja (Workflow)',
-      'Konfigurasi Skenario Otomatisasi',
-      'Integrasi Antar Aplikasi Aktif',
-      'Dokumentasi Sistem Teknis',
-      'Laporan Uji & Validasi Alur',
-      'Panduan Penggunaan untuk Tim',
+      'Workflow Architecture Diagram',
+      'Configured Automation Scenarios',
+      'Active System & API Integration',
+      'Technical System Documentation',
+      'Validation & Testing Report',
+      'Team Operational Guide',
     ],
-    deliveryModes: ['Konsultasi', 'Implementasi', 'Layanan Terkelola'],
+    deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
     icon: 'Workflow',
   },
   {
     id: 'digital-marketing-growth-operations',
-    number: '03',
-    title: 'Pemasaran Digital & Operasional Iklan',
-    subtitle: 'Rencanakan, Jalankan & Evaluasi',
+    number: '05',
+    title: 'Digital Marketing & Advertising Management',
+    subtitle: 'Plan, Execute & Analyze',
     shortDescription:
-      'Membantu bisnis merencanakan, menjalankan, dan mengevaluasi aktivitas pemasaran digital dan iklan dengan dukungan AI serta sistem yang terstruktur.',
+      'Merencanakan, menjalankan, dan mengevaluasi Digital Marketing, Advertising Management, serta Customer Acquisition secara terstruktur dan terukur.',
     fullDescription:
-      'Solusi menyeluruh bagi pemilik bisnis yang tidak memiliki waktu atau tim khusus untuk mengelola pemasaran dan iklan digital. Kami memadukan strategi pemasaran terstruktur, produksi materi konten berbantuan AI, pengelolaan iklan berbayar, dan pelaporan kinerja yang transparan.',
+      'Solusi terpadu bagi pemilik bisnis yang tidak memiliki waktu atau tim khusus untuk mengelola Digital Marketing dan iklan berbayar. Kami menggabungkan strategi pemasaran, penyusunan materi konten berbantuan AI sesuai karakter merek, Advertising Management pada Meta Ads dan Google Ads, serta Performance Analytics yang transparan.',
     customerProblems: [
       'Tidak memiliki waktu menyusun konten dan mengelola media sosial secara konsisten',
-      'Kesulitan mengatur dan mengevaluasi iklan Meta Ads maupun Google Ads',
-      'Aktivitas marketing belum terukur dan belum terhubung ke alur penjualan',
+      'Kesulitan mengatur kampanye Meta Ads dan Google Ads agar efektif menghasilkan prospek',
+      'Aktivitas pemasaran belum memiliki Performance Analytics yang jelas menuju penjualan',
     ],
     solutionApproach:
-      'Menyusun kalender konten dan struktur kampanye yang selaras dengan target pasar, memanfaatkan AI untuk mempercepat penyusunan materi sesuai panduan merek, lalu mengevaluasi metrik kampanye secara berkala.',
+      'Menyusun kalender konten dan struktur kampanye yang selaras dengan sasaran Customer Acquisition (perolehan calon pelanggan baru), memanfaatkan AI untuk mempercepat persiapan materi, lalu mengevaluasi metrik performa secara berkala.',
     capabilities: [
-      'Strategi Pemasaran Digital',
-      'Produksi Konten Berbantuan AI',
-      'Pengelolaan Media Sosial',
-      'Pengelolaan Iklan Meta Ads',
-      'Pengelolaan Iklan Google Ads',
-      'Perencanaan Kampanye Pemasaran',
-      'Analisis Performa Pemasaran',
-      'Otomatisasi Alur Kerja Pemasaran',
+      'Digital Marketing Strategy',
+      'AI-Assisted Content Production',
+      'Social Media Operations',
+      'Meta Ads Advertising Management',
+      'Google Ads Advertising Management',
+      'Customer Acquisition Campaign Setup',
+      'Performance Analytics & Reporting',
+      'Marketing Workflow Automation',
     ],
     deliverables: [
-      'Dokumen Strategi Pemasaran',
-      'Kalender Konten Terjadwal',
-      'Pengaturan & Struktur Kampanye Iklan',
-      'Materi Konten Sesuai Ruang Lingkup',
-      'Laporan Performa Iklan Berkala',
-      'Rekomendasi Optimasi Kampanye',
+      'Digital Marketing Strategy Brief',
+      'Scheduled Content Calendar',
+      'Ad Account & Campaign Structure',
+      'Campaign Assets Within Scope',
+      'Periodic Performance Analytics Report',
+      'Campaign Optimization Recommendations',
     ],
-    deliveryModes: ['Konsultasi', 'Implementasi', 'Layanan Terkelola'],
+    deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
     commercialNote:
-      'Biaya jasa layanan Gizen Labs dipisahkan secara jelas dari anggaran iklan (biaya iklan Meta Ads / Google Ads) yang dibayarkan langsung oleh pelanggan ke platform iklan.',
+      'Biaya jasa Gizen Labs dipisahkan secara jelas dari anggaran iklan (biaya iklan Meta Ads / Google Ads) yang dibayarkan langsung oleh pelanggan ke platform iklan terkait.',
     icon: 'TrendingUp',
   },
   {
     id: 'crm-customer-relationship-solutions',
-    number: '04',
-    title: 'Solusi CRM & Hubungan Pelanggan',
-    subtitle: 'Rapikan & Pertahankan',
+    number: '06',
+    title: 'Customer Relationship Management (CRM) Solutions',
+    subtitle: 'Organize & Retain',
     shortDescription:
-      'Membantu bisnis mengatur database pelanggan, melacak proses penjualan, dan menjaga tindak lanjut komunikasi menggunakan sistem CRM serta otomatisasi.',
+      'Menata database pelanggan, mengelola Lead Management, dan membangun Sales Pipeline yang rapi melalui sistem CRM dan otomatisasi tindak lanjut.',
     fullDescription:
-      'Banyak peluang penjualan terlewat hanya karena pencatatan calon pelanggan masih tersebar di chat pribadi atau spreadsheet. Kami membantu memilih, mengonfigurasi, dan mengotomatisasi sistem CRM agar seluruh tim memiliki visibilitas penuh terhadap pipeline penjualan dan riwayat hubungan pelanggan.',
+      'Banyak peluang penjualan hilang karena pencatatan calon pelanggan masih tersebar di chat pribadi atau spreadsheet. Kami membantu memilih, mengonfigurasi, dan menghubungkan sistem Customer Relationship Management (CRM) (sistem terpusat untuk mengelola data dan interaksi pelanggan) agar Lead Management, Sales Pipeline, dan komunikasi tindak lanjut berjalan lebih efektif.',
     customerProblems: [
-      'Calon pelanggan yang sudah bertanya sering lupa ditindaklanjuti',
-      'Data pelanggan tidak terorganisasi dan sulit disegmentasi untuk penawaran ulang',
-      'Belum ada visibilitas tahapan penjualan dari prospek masuk hingga transaksi',
+      'Calon pelanggan yang sudah bertanya sering lupa ditindaklanjuti oleh tim',
+      'Database pelanggan tidak tertata dan sulit dipilah untuk penawaran ulang',
+      'Belum ada gambaran jelas mengenai tahapan penjualan dari prospek masuk hingga transaksi',
     ],
     solutionApproach:
-      'Merancang struktur data pelanggan dan tahapan pipeline sesuai proses penjualan aktual bisnis Anda, kemudian mengonfigurasi CRM serta otomatisasi pengingat tindak lanjut tanpa membebani tim operasional.',
+      'Merancang struktur data pelanggan dan tahapan Sales Pipeline (alur tahapan proses penjualan dari prospek hingga transaksi) sesuai alur kerja bisnis Anda, lalu mengonfigurasi CRM serta pengingat tindak lanjut otomatis.',
     capabilities: [
-      'Konsultasi Pemilihan Sistem CRM',
-      'Pengaturan & Konfigurasi CRM',
-      'Manajemen Database Pelanggan',
-      'Pengelolaan Prospek (Leads)',
-      'Penyusunan Sales Pipeline',
-      'Otomatisasi Tindak Lanjut Pelanggan',
-      'Segmentasi Basis Pelanggan',
-      'Ringkasan Pelanggan Berbantuan AI',
+      'CRM Platform Advisory & Selection',
+      'CRM Setup & Configuration',
+      'Customer Database Management',
+      'Lead Management System',
+      'Sales Pipeline Design',
+      'Automated Follow-Up Sequences',
+      'Customer Segmentation',
+      'AI-Assisted Customer Summary',
     ],
     deliverables: [
-      'Konfigurasi Sistem CRM Aktif',
-      'Struktur Data & Atribut Pelanggan',
-      'Tahapan Sales Pipeline Siap Pakai',
-      'Alur Otomatisasi Tindak Lanjut',
-      'Dashboard Pelaporan Jika Diperlukan',
-      'Dokumentasi Penggunaan untuk Tim',
+      'Active CRM System Configuration',
+      'Customer Data & Field Structure',
+      'Ready-to-Use Sales Pipeline Stages',
+      'Automated Follow-Up Workflow',
+      'Performance Analytics Dashboard',
+      'Team CRM Usage Guide',
     ],
-    deliveryModes: ['Konsultasi', 'Implementasi', 'Layanan Terkelola'],
+    deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
     icon: 'Users',
   },
 ];
@@ -285,43 +363,29 @@ export const CORE_SERVICES: CoreServiceItem[] = [
 export const SUPPORTING_SERVICES: SupportingServiceItem[] = [
   {
     id: 'ai-training-enablement',
-    title: 'Pelatihan & Pendampingan AI',
+    title: 'AI Training & Team Enablement',
     description:
       'Sesi pelatihan terstruktur untuk membantu pemilik bisnis dan tim menggunakan tools AI secara aman dan produktif dalam pekerjaan harian.',
-    whenRelevant: 'Ditawarkan saat tim membutuhkan peningkatan kapabilitas adopsi AI internal.',
+    whenRelevant:
+      'Relevan ketika tim internal membutuhkan pendampingan praktik langsung di luar kustomisasi skill.',
     icon: 'GraduationCap',
   },
   {
     id: 'data-processing-reporting',
-    title: 'Pengolahan Data & Pelaporan',
+    title: 'Data Processing & Performance Analytics',
     description:
-      'Penataan data operasional dan penyusunan dashboard pelaporan agar manajemen lebih mudah memantau kinerja bisnis.',
-    whenRelevant: 'Ditawarkan saat data bisnis perlu dirapikan sebagai fondasi otomatisasi atau CRM.',
+      'Penataan data operasional dan penyusunan dashboard Performance Analytics (analitik kinerja bisnis berbasis data) agar manajemen lebih mudah memantau hasil.',
+    whenRelevant:
+      'Relevan ketika data bisnis perlu dirapikan sebagai dasar otomatisasi atau pelaporan berkala.',
     icon: 'BarChart3',
   },
   {
     id: 'ai-personal-productivity',
-    title: 'Produktivitas AI Personal',
+    title: 'Personal AI Productivity',
     description:
       'Pendampingan individu profesional dalam menyusun alur kerja pribadi berbasis AI untuk riset, penulisan, dan pengelolaan tugas.',
     whenRelevant: 'Relevan bagi konsultan, manajer, atau praktisi independen.',
     icon: 'Sparkles',
-  },
-  {
-    id: 'website-landing-page-development',
-    title: 'Pembuatan Website & Landing Page',
-    description:
-      'Pengembangan website profil atau landing page kampanye yang terhubung dengan alur pengumpulan prospek, formulir, dan CRM.',
-    whenRelevant: 'Ditawarkan sebagai fondasi digital pendukung ketika bisnis belum memiliki titik konversi web yang memadai.',
-    icon: 'Globe',
-  },
-  {
-    id: 'custom-digital-tools',
-    title: 'Alat Digital & Aplikasi Kustom',
-    description:
-      'Pembuatan aplikasi web atau perangkat lunak internal khusus ketika kebutuhan alur kerja tidak dapat dipenuhi oleh software siap pakai.',
-    whenRelevant: 'Ditawarkan hanya apabila evaluasi konsultasi menunjukkan perlunya sistem kustom.',
-    icon: 'Code2',
   },
 ];
 
@@ -329,50 +393,49 @@ export const DELIVERY_MODELS: DeliveryModel[] = [
   {
     id: 'consulting',
     code: 'A',
-    name: 'Konsultasi',
-    subtitle: 'Pahami Masalah & Rancang Strategi',
+    name: 'Consulting',
+    subtitle: 'Diagnose & Strategize',
     description:
-      'Gizen Labs membantu pemilik bisnis memahami hambatan operasional, mengevaluasi kesiapan teknologi, dan menyusun rekomendasi solusi yang objektif sebelum investasi implementasi.',
-    engagementBasis: 'Sesi konsultasi & penyusunan evaluasi satu kali atau bertahap.',
+      'Gizen Labs membantu pemilik bisnis memahami hambatan Business Operations, mengevaluasi kesiapan teknologi, dan menyusun rekomendasi solusi yang objektif sebelum investasi implementasi.',
+    engagementBasis: 'Sesi konsultasi dan penyusunan evaluasi satu kali atau bertahap.',
     examples: [
-      'Konsultasi Strategi AI',
-      'Evaluasi Proses Bisnis',
-      'Pemilihan Platform & Tools',
-      'Peta Jalan Adopsi AI',
+      'AI Consulting & Business Strategy',
+      'Business Operations Assessment',
+      'Vendor-Neutral Tools Selection',
+      'AI Adoption Roadmap',
     ],
     icon: 'Compass',
   },
   {
     id: 'implementation',
     code: 'B',
-    name: 'Implementasi',
-    subtitle: 'Bangun & Hubungkan Sistem',
+    name: 'Implementation',
+    subtitle: 'Build & Connect Systems',
     description:
-      'Gizen Labs mengonfigurasi, mengintegrasikan, dan menerapkan solusi yang telah disepakati hingga siap digunakan oleh tim bisnis Anda lengkap dengan dokumentasi dan pelatihan dasar.',
-    engagementBasis: 'Proyek implementasi berbasis ruang lingkup dan hasil kerja yang disepakati.',
+      'Gizen Labs mengonfigurasi, mengintegrasikan, dan menerapkan solusi yang disepakati hingga siap digunakan oleh tim bisnis Anda lengkap dengan dokumentasi dan pelatihan dasar.',
+    engagementBasis: 'Pekerjaan berbasis ruang lingkup (scope) dan hasil kerja yang disepakati.',
     examples: [
-      'Penerapan Alur Kerja AI',
-      'Otomatisasi Proses Bisnis',
-      'Pengaturan CRM & Sales Pipeline',
-      'Pengaturan Sistem Pemasaran & Iklan',
-      'Integrasi Antar Aplikasi Bisnis',
+      'Workflow Automation & AI Integration',
+      'CRM & Sales Pipeline Setup',
+      'Digital Marketing & Ads Foundation',
+      'Cross-App System Integration',
     ],
     icon: 'Layers',
   },
   {
     id: 'managed-services',
     code: 'C',
-    name: 'Layanan Terkelola',
-    subtitle: 'Kelola & Optimalkan Berkelanjutan',
+    name: 'Managed Services',
+    subtitle: 'Operate & Optimize Continuously',
     description:
       'Berbeda dari konsultasi satu kali, layanan ini merupakan pendampingan berkelanjutan berbasis kontrak untuk mengelola, memantau, dan mengoptimalkan sistem maupun operasional digital Anda.',
-    engagementBasis: 'Kontrak pengelolaan operasional berkelanjutan (bulanan/berkala sesuai perjanjian).',
+    engagementBasis: 'Kontrak pengelolaan berkelanjutan secara berkala sesuai perjanjian.',
     examples: [
-      'Pengelolaan Sistem CRM',
-      'Operasional Pemasaran Digital',
-      'Optimasi Kampanye Iklan Berjalan',
-      'Pemantauan Sistem Otomatisasi',
-      'Pelaporan Performa Berkala',
+      'Ongoing CRM Operations',
+      'Digital Marketing Management',
+      'Advertising Management & Optimization',
+      'Automation Monitoring & Maintenance',
+      'Periodic Performance Analytics',
     ],
     icon: 'RefreshCw',
   },
@@ -381,111 +444,124 @@ export const DELIVERY_MODELS: DeliveryModel[] = [
 export const TECH_ECOSYSTEM_CATEGORIES: TechCategory[] = [
   {
     id: 'ai',
-    category: 'Platform & Model AI',
+    category: 'AI Platforms & Models',
     icon: 'BrainCircuit',
     summary:
-      'Model bahasa dan asisten AI yang dapat dievaluasi untuk penulisan, analisis dokumen, ringkasan informasi, dan asisten kerja internal.',
+      'Platform model bahasa dan asisten AI yang dapat dievaluasi untuk penulisan, analisis dokumen, ringkasan informasi, dan dukungan tugas tim.',
     tools: [
       {
         name: 'ChatGPT',
         role: 'Workspace & API AI',
-        description: 'Digunakan untuk asisten produktivitas tim, penyusunan draf konten, serta pemrosesan teks terstruktur.',
+        description:
+          'Digunakan untuk asisten produktivitas tim, penyusunan draf konten, serta pemrosesan teks terstruktur.',
       },
       {
         name: 'Claude',
-        role: 'AI Analisis & Dokumen',
-        description: 'Pertimbangan kuat untuk analisis dokumen panjang, penyusunan SOP bisnis, dan asisten kerja analitis.',
+        role: 'Document & Analytical AI',
+        description:
+          'Pilihan kuat untuk analisis dokumen panjang, penyusunan SOP bisnis, dan asisten kerja analitis.',
       },
       {
         name: 'Gemini',
-        role: 'AI Multimodal & Workspace',
-        description: 'Integrasi fleksibel untuk pengolahan data multimodal, produktivitas dokumen, dan layanan API.',
+        role: 'Multimodal & Workspace AI',
+        description:
+          'Integrasi fleksibel untuk pengolahan data multimodal, produktivitas dokumen, dan layanan API.',
       },
     ],
   },
   {
     id: 'automation',
-    category: 'Otomatisasi Alur Kerja',
+    category: 'Workflow Automation',
     icon: 'Workflow',
     summary:
-      'Platform penghubung antar aplikasi untuk mengotomatisasi perpindahan data, notifikasi, dan pemicu tugas tanpa ketergantungan manual.',
+      'Platform penghubung antar aplikasi untuk mengotomatisasi perpindahan data, notifikasi, dan pemicu tugas tanpa input manual berulang.',
     tools: [
       {
         name: 'Make',
-        role: 'Pembuat Skenario Visual',
-        description: 'Cocok untuk membangun alur kerja multi-langkah dengan visualisasi skenario yang mudah diaudit.',
+        role: 'Visual Scenario Builder',
+        description:
+          'Cocok untuk membangun alur kerja multi-langkah dengan visualisasi skenario yang mudah ditinjau.',
       },
       {
         name: 'Zapier',
-        role: 'Penghubung Antar Aplikasi',
-        description: 'Menyediakan ribuan konektor aplikasi SaaS bisnis siap pakai untuk otomatisasi cepat.',
+        role: 'SaaS App Connector',
+        description:
+          'Menyediakan ribuan konektor aplikasi SaaS bisnis siap pakai untuk integrasi yang cepat.',
       },
       {
         name: 'n8n',
-        role: 'Mesin Alur Kerja Fleksibel',
-        description: 'Alternatif otomatisasi alur kerja yang fleksibel untuk skenario integrasi AI dan kontrol data lebih mendalam.',
+        role: 'Flexible Workflow Engine',
+        description:
+          'Alternatif otomatisasi alur kerja yang fleksibel untuk skenario AI Integration dan kendali data lebih mendalam.',
       },
     ],
   },
   {
     id: 'crm',
-    category: 'CRM & Data Pelanggan',
+    category: 'CRM & Lead Management',
     icon: 'Users',
     summary:
-      'Sistem pengelolaan kontak, riwayat komunikasi, dan sales pipeline agar tidak ada prospek yang terlewat.',
+      'Sistem pengelolaan kontak, riwayat komunikasi, dan Sales Pipeline agar tidak ada calon pelanggan yang terlewat.',
     tools: [
       {
         name: 'HubSpot',
-        role: 'Platform CRM & Pipeline',
-        description: 'Pengelolaan database kontak, pelacakan alur penjualan, dan integrasi formulir pemasaran.',
+        role: 'CRM & Pipeline Platform',
+        description:
+          'Pengelolaan database kontak, pelacakan alur penjualan, dan integrasi formulir pemasaran.',
       },
       {
         name: 'Zoho CRM',
-        role: 'CRM Bisnis Terstruktur',
-        description: 'Opsi CRM terstruktur untuk pengelolaan prospek, segmentasi pelanggan, dan otomatisasi tindak lanjut.',
+        role: 'Structured Business CRM',
+        description:
+          'Opsi CRM terstruktur untuk Lead Management, segmentasi pelanggan, dan otomatisasi tindak lanjut.',
       },
     ],
   },
   {
     id: 'marketing',
-    category: 'Pemasaran & Iklan Digital',
+    category: 'Digital Marketing & Ads',
     icon: 'Target',
     summary:
-      'Kanal akuisisi berbayar dan sistem komunikasi pemasaran terarah yang dapat diintegrasikan dengan pelacakan konversi.',
+      'Kanal Customer Acquisition berbayar dan sistem komunikasi pemasaran terarah yang terhubung dengan pelacakan konversi.',
     tools: [
       {
         name: 'Meta Ads',
-        role: 'Iklan Media Sosial',
-        description: 'Pengelolaan kampanye iklan Facebook & Instagram yang terarah ke formulir prospek atau WhatsApp.',
+        role: 'Social Media Advertising',
+        description:
+          'Pengelolaan kampanye iklan Facebook dan Instagram yang terarah ke formulir prospek atau WhatsApp.',
       },
       {
         name: 'Google Ads',
-        role: 'Iklan Pencarian Google',
-        description: 'Kampanye pencarian Google untuk menjangkau calon pelanggan yang aktif mencari solusi bisnis Anda.',
+        role: 'Search Advertising',
+        description:
+          'Kampanye pencarian Google untuk menjangkau calon pelanggan yang aktif mencari solusi bisnis Anda.',
       },
       {
         name: 'Brevo',
-        role: 'Otomatisasi Email & Kampanye',
-        description: 'Pengiriman email pemasaran tersegmentasi dan otomatisasi tindak lanjut komunikasi pelanggan.',
+        role: 'Email Automation',
+        description:
+          'Pengiriman email pemasaran tersegmentasi dan otomatisasi tindak lanjut komunikasi pelanggan.',
       },
     ],
   },
   {
     id: 'analytics',
-    category: 'Analitik & Pelaporan',
+    category: 'Performance Analytics',
     icon: 'BarChart3',
     summary:
-      'Perangkat pemantauan trafik, atribusi pemasaran, dan penyajian laporan kinerja bisnis yang mudah dibaca.',
+      'Perangkat pemantauan trafik, atribusi pemasaran, dan penyajian laporan kinerja bisnis yang mudah dibaca oleh pemilik usaha.',
     tools: [
       {
         name: 'Google Analytics',
-        role: 'Pelacakan Web & Konversi',
-        description: 'Mengukur sumber kunjungan, perilaku pengguna, serta konversi dari kampanye pemasaran.',
+        role: 'Web & Conversion Tracking',
+        description:
+          'Mengukur sumber kunjungan, perilaku pengguna, serta konversi dari kampanye pemasaran.',
       },
       {
         name: 'Looker Studio',
-        role: 'Laporan Visual Eksekutif',
-        description: 'Menyatukan data pemasaran dan operasional ke dalam laporan visual yang ringkas bagi pemilik bisnis.',
+        role: 'Executive Reporting Dashboard',
+        description:
+          'Menyatukan data pemasaran dan operasional ke dalam laporan visual yang ringkas bagi pemilik bisnis.',
       },
     ],
   },
@@ -494,106 +570,112 @@ export const TECH_ECOSYSTEM_CATEGORIES: TechCategory[] = [
 export const THIRD_PARTY_COST_POLICY: TransparencyCostItem[] = [
   {
     id: 'service-fee',
-    label: 'Biaya Jasa Konsultasi',
+    label: 'Consulting Fee',
     paidTo: 'Gizen Labs',
-    description: 'Biaya jasa konsultasi, analisis proses bisnis, perancangan strategi, dan penyusunan peta jalan implementasi.',
+    description:
+      'Biaya jasa AI Consulting, analisis proses bisnis, perancangan Business Strategy, dan penyusunan peta jalan implementasi.',
   },
   {
     id: 'implementation-fee',
-    label: 'Biaya Implementasi Sistem',
+    label: 'Implementation Fee',
     paidTo: 'Gizen Labs',
-    description: 'Biaya pengerjaan teknis untuk konfigurasi CRM, pembangunan alur otomatisasi, integrasi API, dan dokumentasi.',
+    description:
+      'Biaya pengerjaan teknis untuk konfigurasi CRM, pembangunan Workflow Automation, AI Integration, dan dokumentasi sistem.',
   },
   {
     id: 'ongoing-management-fee',
-    label: 'Biaya Pengelolaan Berkelanjutan',
-    paidTo: 'Gizen Labs (Opsional / Kontrak)',
-    description: 'Biaya pengelolaan berkelanjutan untuk Layanan Terkelola seperti operasional iklan, pemantauan otomatisasi, dan manajemen CRM.',
+    label: 'Ongoing Management Fee',
+    paidTo: 'Gizen Labs (Kontrak Managed Services)',
+    description:
+      'Biaya pengelolaan berkelanjutan untuk Managed Services seperti Advertising Management, pemantauan otomatisasi, dan operasional CRM.',
   },
   {
     id: 'third-party-subscription',
-    label: 'Biaya Langganan Software Pihak Ketiga',
+    label: 'Third-Party Software Subscription',
     paidTo: 'Vendor Software (Akun Pelanggan)',
-    description: 'Biaya berlangganan platform pihak ketiga seperti langganan AI, CRM, atau platform otomatisasi dibayarkan sesuai paket vendor pilihan Anda.',
+    description:
+      'Biaya berlangganan platform pihak ketiga seperti langganan tools AI, CRM, atau platform otomatisasi dibayarkan sesuai paket vendor pilihan Anda.',
   },
   {
     id: 'api-usage',
-    label: 'Biaya Pemakaian API AI',
+    label: 'AI API & Token Usage',
     paidTo: 'Penyedia API AI',
-    description: 'Biaya pemakaian token atau API AI yang bergantung pada volume penggunaan operasional bisnis Anda secara aktual.',
+    description:
+      'Biaya pemakaian API AI yang bergantung langsung pada volume pemrosesan data operasional bisnis Anda.',
   },
   {
     id: 'ad-budget-hosting',
-    label: 'Anggaran Iklan, Hosting & Domain',
+    label: 'Advertising Budget, Hosting & Domain',
     paidTo: 'Platform Iklan / Penyedia Layanan',
-    description: 'Anggaran iklan (Meta Ads / Google Ads) serta biaya domain atau hosting tetap terpisah dan dimiliki atas nama akun bisnis Anda.',
+    description:
+      'Anggaran iklan Meta Ads atau Google Ads serta biaya domain dan hosting tetap terpisah dan dimiliki atas nama akun bisnis Anda.',
   },
 ];
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'ai-lead-routing-automation-concept',
-    title: 'Alur Otomatisasi Kualifikasi Prospek & Pencatatan CRM',
-    statusLabel: 'Proyek Konsep',
+    title: 'Automated Lead Qualification & CRM Routing Workflow',
+    statusLabel: 'Concept Project',
     isAiProject: true,
-    category: 'Otomatisasi AI',
+    category: 'Workflow Automation',
     clientContext: 'Model Arsitektur untuk Bisnis Jasa & UMKM B2B/B2C',
     overview:
       'Rancangan sistem terintegrasi yang menghubungkan formulir masuk dari website atau kanal pesan ke penyaringan awal berbantuan AI, pencatatan otomatis ke CRM, dan notifikasi tindak lanjut ke tim penjualan.',
     businessChallenge:
       'Pertanyaan calon pelanggan sering menumpuk di chat tanpa ringkasan kebutuhan, sehingga tim lambat merespons prospek yang siap bertransaksi.',
     proposedSolution:
-      'Menghubungkan form masuk dengan skenario otomatisasi alur kerja untuk merangkum kebutuhan prospek menggunakan AI, mengategorikan urgensi, membuat kontak di CRM, dan menjadwalkan pengingat tindak lanjut.',
+      'Menghubungkan formulir masuk dengan skenario Workflow Automation untuk merangkum kebutuhan prospek menggunakan AI, mengategorikan tingkat urgensi, membuat kontak di CRM, dan menjadwalkan pengingat tindak lanjut.',
     techUsed: ['Make / n8n', 'AI Text Classification API', 'HubSpot / Zoho CRM', 'Webhook'],
     implementationProcess: [
       'Pemetaan sumber masuk prospek dan format data kebutuhan pelanggan',
       'Penyusunan instruksi klasifikasi AI dan struktur kolom CRM',
-      'Konfigurasi skenario otomatisasi dan pengujian penanganan kendala',
+      'Konfigurasi skenario Workflow Automation serta pengujian penanganan kendala',
       'Penyusunan dokumentasi dan panduan pemantauan untuk tim',
     ],
     deliverables: [
-      'Diagram Arsitektur Alur Kerja',
-      'Skenario Otomatisasi Terkonfigurasi',
-      'Struktur Pipeline & Kolom CRM',
-      'Panduan Operasional & Catatan Pengujian',
+      'Workflow Architecture Diagram',
+      'Configured Automation Scenario',
+      'CRM Pipeline & Field Structure',
+      'Operational Guide & Test Notes',
     ],
     results: [
       'Menghilangkan proses salin-tempel manual data calon pelanggan dari form ke daftar prospek',
       'Menstandarkan ringkasan kebutuhan awal sebelum tim menghubungi calon klien',
-      'Memberikan visibilitas status tindak lanjut prospek dalam satu pipeline terstruktur',
+      'Memberikan visibilitas status tindak lanjut dalam satu Sales Pipeline terstruktur',
     ],
     imageUrl: VISUAL_ASSETS.caseAiAutomation,
     featured: true,
   },
   {
     id: 'crm-sales-pipeline-demo',
-    title: 'Sistem Pipeline Penjualan & Otomatisasi Tindak Lanjut Pelanggan',
-    statusLabel: 'Demonstrasi Solusi',
+    title: 'CRM Sales Pipeline & Automated Follow-Up System',
+    statusLabel: 'Solution Demonstration',
     isAiProject: true,
     category: 'CRM & Sales Pipeline',
     clientContext: 'Demonstrasi Solusi untuk Bisnis Online & Usaha Lokal Berkembang',
     overview:
-      'Demonstrasi konfigurasi CRM yang memusatkan database pelanggan, membagi tahapan penjualan secara visual, dan memicu pesan pengingat terjadwal ketika prospek belum merespons penawaran.',
+      'Demonstrasi konfigurasi Customer Relationship Management (CRM) yang memusatkan database pelanggan, membagi tahapan penjualan secara visual, dan memicu pesan pengingat terjadwal ketika prospek belum merespons penawaran.',
     businessChallenge:
       'Data pelanggan tersebar di banyak lembar kerja terpisah dan riwayat komunikasi tidak tercatat saat staf berganti atau sedang sibuk.',
     proposedSolution:
-      'Merancang struktur data pelanggan terpusat dengan tahapan pipeline (Baru, Diskusi, Penawaran, Disepakati) serta otomatisasi pengingat tindak lanjut berbasis status.',
-    techUsed: ['Platform CRM', 'Otomatisasi Alur Kerja', 'Ringkasan AI', 'Brevo / Email'],
+      'Merancang struktur database pelanggan terpusat dengan tahapan Sales Pipeline (Baru, Diskusi, Penawaran, Disepakati) serta otomatisasi pengingat tindak lanjut berbasis status.',
+    techUsed: ['CRM Platform', 'Workflow Automation', 'AI Summary', 'Brevo / Email'],
     implementationProcess: [
       'Audit tahapan penjualan dan kategori pelanggan yang dibutuhkan',
       'Standardisasi kolom data kontak dan riwayat interaksi',
-      'Konfigurasi tahapan pipeline dan pemicu pengingat otomatis',
-      'Simulasi alur transaksi dari prospek masuk hingga pasca-layanan',
+      'Konfigurasi tahapan Sales Pipeline dan pemicu pengingat otomatis',
+      'Simulasi alur transaksi dari Lead Management hingga pasca-layanan',
     ],
     deliverables: [
-      'Skema Struktur Data Pelanggan',
-      'Konfigurasi Sales Pipeline',
-      'Template Pesan & Alur Tindak Lanjut',
-      'Dokumentasi Pengguna untuk Tim Penjualan',
+      'Customer Database Schema',
+      'Sales Pipeline Configuration',
+      'Follow-Up Templates & Workflow',
+      'Sales Team CRM Playbook',
     ],
     results: [
       'Seluruh riwayat prospek terdokumentasi terpusat dan mudah ditelusuri tim',
-      'Mengurangi risiko prospek terlewat pada tahap penawaran aktif',
+      'Mengurangi risiko calon pelanggan terlewat pada tahap penawaran aktif',
       'Memudahkan pemilik bisnis meninjau status penjualan harian tanpa rekap manual',
     ],
     imageUrl: VISUAL_ASSETS.caseCrmPipeline,
@@ -601,49 +683,49 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     id: 'growth-ops-reporting-demo',
-    title: 'Operasional Pemasaran Digital & Pelaporan Kinerja Iklan Terpadu',
-    statusLabel: 'Demonstrasi Solusi',
+    title: 'Digital Marketing Operations & Performance Analytics Dashboard',
+    statusLabel: 'Solution Demonstration',
     isAiProject: true,
-    category: 'Operasional Pemasaran',
+    category: 'Digital Marketing',
     clientContext: 'Demonstrasi Sistem untuk Usaha Ritel & Layanan Jasa',
     overview:
-      'Kerangka kerja operasional pemasaran yang menggabungkan kalender konten berbantuan AI, struktur kampanye iklan Meta/Google Ads, dan dashboard laporan berkala untuk evaluasi anggaran iklan.',
+      'Kerangka kerja Digital Marketing yang menggabungkan kalender konten berbantuan AI, struktur kampanye Meta Ads dan Google Ads, serta dashboard Performance Analytics untuk mengevaluasi anggaran iklan.',
     businessChallenge:
       'Pemilik usaha menjalankan iklan tanpa jadwal konten yang terstruktur dan kesulitan membaca efektivitas biaya iklan terhadap jumlah prospek yang masuk.',
     proposedSolution:
       'Menyusun kalender konten terencana, memanfaatkan AI untuk penyusunan variasi materi sesuai profil target audiens, serta menyatukan metrik iklan ke laporan visual Looker Studio.',
-    techUsed: ['Meta Ads Manager', 'Google Ads', 'Alur Konten AI', 'Looker Studio', 'Google Analytics'],
+    techUsed: ['Meta Ads Manager', 'Google Ads', 'AI Content Workflow', 'Looker Studio', 'Google Analytics'],
     implementationProcess: [
-      'Penetapan sasaran kampanye dan segmentasi audiens utama',
+      'Penetapan sasaran Customer Acquisition dan segmentasi audiens utama',
       'Penyusunan alur kerja pembuatan materi konten dan kalender publikasi',
       'Penghubungan pelacakan konversi ke halaman tujuan atau formulir',
-      'Penyusunan template laporan performa mingguan atau bulanan',
+      'Penyusunan template laporan Performance Analytics mingguan atau bulanan',
     ],
     deliverables: [
-      'Dokumen Ringkas Strategi Pemasaran',
-      'Template Kalender Konten',
-      'Struktur Pengaturan Kampanye Iklan',
-      'Dashboard Laporan Kinerja',
+      'Digital Marketing Strategy Brief',
+      'Content Calendar Template',
+      'Campaign Structure Setup',
+      'Performance Analytics Dashboard',
     ],
     results: [
       'Proses perencanaan dan produksi materi konten menjadi lebih teratur setiap bulan',
-      'Pemilik bisnis dapat membedakan biaya iklan dan hasil prospek secara transparan',
-      'Evaluasi kampanye dilakukan berbasis data pelacakan, bukan perkiraan',
+      'Pemilik bisnis dapat membandingkan biaya iklan dan hasil prospek secara transparan',
+      'Evaluasi kampanye dilakukan berbasis data pelacakan, bukan sekadar perkiraan',
     ],
     imageUrl: VISUAL_ASSETS.caseGrowthOps,
     featured: true,
   },
   {
     id: 'web-dashboard-supporting-impl',
-    title: 'Portal Web Operasional & Dashboard Visualisasi Data',
-    statusLabel: 'Implementasi Digital Pendukung',
+    title: 'Operational Web Portal & Data Visualization Dashboard',
+    statusLabel: 'Supporting Digital Implementation',
     isAiProject: false,
-    category: 'Fondasi Web & Sistem',
+    category: 'Web & System Foundation',
     clientContext: 'Pengalaman Implementasi Pendukung: Sistem Web & Pelaporan Internal',
     overview:
-      'Pengembangan aplikasi portal web kustom dan dashboard analitik interaktif (dibangun tanpa klaim fitur AI) sebagai fondasi pencatatan operasional dan penyajian data internal yang terpusat.',
+      'Pengembangan aplikasi portal web khusus dan dashboard analitik interaktif (dibangun tanpa klaim fitur AI) sebagai fondasi pencatatan operasional serta penyajian data internal yang terpusat.',
     businessChallenge:
-      'Pencatatan data operasional dan permohonan dokumen pada lembar kerja terpisah menyulitkan rekapitulasi rutin dan akses informasi oleh tim manajemen.',
+      'Pencatatan data operasional dan permohonan dokumen pada lembar kerja terpisah menyulitkan rekapitulasi rutin serta akses informasi oleh tim manajemen.',
     proposedSolution:
       'Membangun antarmuka portal web dengan formulir tervalidasi, pengelolaan hak akses pengguna, serta grafik ringkasan data operasional berbasis web.',
     techUsed: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
@@ -654,14 +736,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       'Pengujian fungsional dan penyerahan akses penuh kode sumber',
     ],
     deliverables: [
-      'Aplikasi Web & Dashboard Interaktif',
-      'Kode Sumber Terstruktur (TypeScript)',
-      'Panduan Penggunaan Sistem',
+      'Web Application & Interactive Dashboard',
+      'Structured Source Code (TypeScript)',
+      'System Usage Documentation',
     ],
     results: [
       'Pencatatan data operasional terpusat dan lebih rapi dibandingkan lembar kerja terpisah',
       'Tim manajemen dapat membaca ringkasan grafik data secara langsung di peramban',
-      'Fondasi sistem digital yang siap diintegrasikan dengan otomatisasi di tahap berikutnya',
+      'Fondasi sistem digital yang siap dihubungkan dengan Workflow Automation pada tahap berikutnya',
     ],
     imageUrl: VISUAL_ASSETS.modernSystemsVisual,
     featured: true,
@@ -671,65 +753,65 @@ export const CASE_STUDIES: CaseStudyItem[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    stage: 'Penemuan Masalah',
+    stage: 'Discovery',
     title: 'Memahami Konteks & Tantangan Bisnis',
     description:
-      'Sesi diskusi awal untuk memahami model bisnis, target pasar, hambatan operasional harian, serta tools yang saat ini sudah digunakan.',
-    deliverables: ['Ringkasan Kebutuhan Awal', 'Identifikasi Masalah Utama'],
+      'Sesi diskusi awal untuk memahami model bisnis, target pasar, hambatan Business Operations harian, serta tools yang saat ini sudah digunakan.',
+    deliverables: ['Initial Requirements Brief', 'Key Problem Mapping'],
     icon: 'Search',
   },
   {
     number: '02',
-    stage: 'Evaluasi Bisnis',
+    stage: 'Business Assessment',
     title: 'Evaluasi Proses Kerja & Kesiapan Teknologi',
     description:
-      'Menilai alur kerja yang paling memakan waktu, kerapian data, serta kesiapan tim untuk menentukan area mana yang layak dibantu AI atau otomatisasi.',
-    deliverables: ['Catatan Proses Bisnis', 'Pemetaan Peluang AI & Otomatisasi'],
+      'Menilai alur kerja yang paling menyita waktu, kerapian data, serta kesiapan tim untuk menentukan area mana yang layak dibantu AI atau Workflow Automation.',
+    deliverables: ['Business Operations Notes', 'AI & Automation Opportunity Map'],
     icon: 'Activity',
   },
   {
     number: '03',
-    stage: 'Perancangan Solusi',
+    stage: 'Solution Design',
     title: 'Perancangan Solusi & Pemilihan Tools',
     description:
-      'Merancang arsitektur solusi yang praktis dan bebas vendor, menyusun alur integrasi, serta memilih kombinasi software yang sesuai dengan anggaran bisnis.',
-    deliverables: ['Rancangan Arsitektur Solusi', 'Rekomendasi Tools & Estimasi Kebutuhan'],
+      'Merancang arsitektur solusi yang praktis dan bebas keterikatan vendor, menyusun alur integrasi, serta memilih kombinasi software yang sesuai dengan anggaran bisnis.',
+    deliverables: ['Solution Architecture Blueprint', 'Tools & Budget Recommendation'],
     icon: 'Layers',
   },
   {
     number: '04',
-    stage: 'Proposal & Kesepakatan',
+    stage: 'Proposal & Agreement',
     title: 'Proposal, Ruang Lingkup & Transparansi Biaya',
     description:
-      'Menyepakati rincian pekerjaan, hasil kerja, jadwal pengerjaan, pembagian biaya jasa dengan biaya software pihak ketiga, serta kepemilikan akun dan data.',
-    deliverables: ['Proposal Ruang Lingkup Kerja', 'Jadwal & Kesepakatan Biaya Transparan'],
+      'Menyepakati rincian pekerjaan, Hasil Kerja, jadwal pengerjaan, pemisahan biaya jasa dari biaya software pihak ketiga, serta kepemilikan akun dan data.',
+    deliverables: ['Scope of Work Proposal', 'Transparent Fee & Timeline Agreement'],
     icon: 'FileText',
   },
   {
     number: '05',
-    stage: 'Implementasi',
+    stage: 'Implementation',
     title: 'Konfigurasi, Integrasi & Pengujian',
     description:
-      'Membangun dan mengonfigurasi sistem (mulai dari otomatisasi alur kerja, pengaturan CRM, hingga persiapan kampanye digital) yang diikuti pengujian menyeluruh.',
-    deliverables: ['Sistem Terkonfigurasi', 'Hasil Uji Validasi & Dokumentasi'],
+      'Membangun dan mengonfigurasi sistem, mulai dari Workflow Automation, pengaturan CRM, hingga persiapan kampanye Digital Marketing, yang diikuti pengujian menyeluruh.',
+    deliverables: ['Configured Business System', 'Validation Test & Documentation'],
     icon: 'Workflow',
   },
   {
     number: '06',
-    stage: 'Pelatihan & Serah Terima',
+    stage: 'Training & Handover',
     title: 'Pelatihan Tim & Penyerahan Akses',
     description:
       'Membimbing pemilik bisnis dan tim menggunakan sistem yang telah dibangun, disertai penyerahan panduan operasional serta akses akun penuh.',
-    deliverables: ['Sesi Pelatihan Tim', 'Panduan Pengguna & Akses Akun Penuh'],
+    deliverables: ['Team Training Session', 'User Guide & Full Account Access'],
     icon: 'GraduationCap',
   },
   {
     number: '07',
-    stage: 'Pemantauan & Optimasi',
+    stage: 'Monitoring & Optimization',
     title: 'Pemantauan & Optimasi Berkelanjutan',
     description:
-      'Evaluasi performa sistem, penyesuaian kampanye pemasaran dan iklan, atau pemeliharaan otomatisasi secara berkala bagi klien yang memilih model Layanan Terkelola.',
-    deliverables: ['Laporan Evaluasi Berkala', 'Rekomendasi Optimasi Lanjutan'],
+      'Evaluasi Performance Analytics, penyesuaian kampanye pemasaran dan iklan, atau pemeliharaan otomatisasi secara berkala bagi klien yang memilih model Managed Services.',
+    deliverables: ['Periodic Performance Report', 'Continuous Optimization Plan'],
     icon: 'RefreshCw',
   },
 ];
@@ -738,7 +820,7 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
   {
     id: 'business-first',
     number: '01',
-    title: 'Berbasis Kebutuhan Bisnis',
+    title: 'Business-First Thinking',
     description:
       'Setiap rekomendasi selalu dimulai dari masalah operasional dan tujuan bisnis Anda, bukan memaksakan teknologi yang tidak relevan.',
     highlight: 'Mulai dari Masalah Bisnis',
@@ -747,7 +829,7 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
   {
     id: 'practical-implementation',
     number: '02',
-    title: 'Implementasi Praktis',
+    title: 'Practical Implementation',
     description:
       'Fokus pada solusi yang langsung dapat dipahami dan dijalankan oleh tim bisnis Anda dalam operasional sehari-hari.',
     highlight: 'Praktis & Siap Pakai',
@@ -756,36 +838,36 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
   {
     id: 'flexible-tech',
     number: '03',
-    title: 'Pilihan Teknologi Fleksibel',
+    title: 'Vendor-Neutral Architecture',
     description:
-      'Pendekatan bebas keterikatan vendor memastikan pemilihan tools AI, otomatisasi, dan CRM sesuai kebutuhan serta anggaran Anda.',
+      'Pendekatan bebas keterikatan vendor memastikan pemilihan tools AI, Workflow Automation, dan CRM sesuai kebutuhan serta anggaran Anda.',
     highlight: 'Bebas Bias Vendor',
     icon: 'Shuffle',
   },
   {
     id: 'transparent-pricing',
     number: '04',
-    title: 'Struktur Biaya Transparan',
+    title: 'Transparent Fee Structure',
     description:
-      'Biaya jasa konsultasi, implementasi, dan pengelolaan dipisahkan secara jelas dari biaya langganan software maupun anggaran iklan Anda.',
+      'Consulting Fee, Implementation Fee, dan Ongoing Management Fee dipisahkan secara jelas dari biaya langganan software maupun anggaran iklan Anda.',
     highlight: 'Pemisahan Biaya Jelas',
     icon: 'ShieldCheck',
   },
   {
     id: 'structured-delivery',
     number: '05',
-    title: 'Pengerjaan Terstruktur',
+    title: 'Structured 7-Stage Delivery',
     description:
-      'Tahapan pengerjaan mulai dari penemuan masalah hingga pelatihan dan serah terima terdokumentasi dengan hasil kerja yang jelas.',
+      'Tahapan pengerjaan mulai dari Discovery hingga Training & Handover terdokumentasi dengan Hasil Kerja yang jelas dan terukur.',
     highlight: '7 Tahap Terstruktur',
     icon: 'Layers',
   },
   {
     id: 'ongoing-optimization',
     number: '06',
-    title: 'Optimasi Berkelanjutan',
+    title: 'Continuous Optimization',
     description:
-      'Tersedia opsi Layanan Terkelola berbasis kontrak bagi bisnis yang membutuhkan pendampingan operasional dan optimasi berkelanjutan.',
+      'Tersedia opsi Managed Services berbasis kontrak bagi bisnis yang membutuhkan pendampingan operasional dan optimasi berkelanjutan.',
     highlight: 'Pendampingan Berkelanjutan',
     icon: 'RefreshCw',
   },
@@ -795,77 +877,77 @@ export const ABOUT_PROFILE = {
   introduction:
     'Gizen Labs adalah mitra solusi AI dan teknologi bisnis yang berfokus membantu pemilik bisnis menerapkan AI, mengelola pemasaran dan iklan, serta mengatur hubungan dengan pelanggan agar bisnis berjalan lebih efektif.',
   mission:
-    'Menjembatani kesenjangan antara pesatnya perkembangan teknologi AI dengan realitas kebutuhan operasional bisnis melalui konsultasi yang jujur, implementasi yang praktis, dan pendampingan yang dapat diandalkan.',
+    'Menjembatani kesenjangan antara pesatnya perkembangan teknologi AI dengan realitas kebutuhan Business Operations melalui konsultasi yang jujur, implementasi yang praktis, dan pendampingan yang dapat diandalkan.',
   approach:
-    'Kami memandang teknologi sebagai alat bantu kerja, bukan tujuan akhir. Sebelum merekomendasikan tools atau membangun otomatisasi, kami memetakan alur kerja aktual bisnis Anda untuk memastikan solusi yang dipilih benar-benar mengurangi beban manual dan mudah dijalankan tim.',
+    'Kami memandang teknologi sebagai alat bantu kerja, bukan tujuan akhir. Sebelum merekomendasikan tools atau membangun Workflow Automation, kami memetakan alur kerja aktual bisnis Anda untuk memastikan solusi yang dipilih benar-benar mengurangi beban manual dan mudah dijalankan tim.',
   beliefs: [
-    'Teknologi seharusnya menyederhanakan pekerjaan bisnis, bukan menambah kerumitan baru bagi pemilik usaha.',
+    'Teknologi seharusnya menyederhanakan Business Operations, bukan menambah kerumitan baru bagi pemilik usaha.',
     'Pemilihan tools AI dan software harus bebas dari bias vendor dan disesuaikan dengan skala serta anggaran bisnis.',
-    'Pelanggan berhak memegang kendali dan kepemilikan penuh atas akun software, data pelanggan, serta anggaran iklan mereka sendiri.',
-    'Transparansi ruang lingkup dan pemisahan biaya jauh lebih penting daripada janji hasil yang berlebihan.',
+    'Pelanggan berhak memegang kendali dan kepemilikan penuh atas akun software, database pelanggan, serta anggaran iklan mereka sendiri.',
+    'Kejelasan ruang lingkup dan pemisahan biaya jauh lebih penting daripada janji hasil instan yang berlebihan.',
   ],
 };
 
 export const TARGET_CLIENTS: TargetClientGroup[] = [
   {
     id: 'umkm-local',
-    name: 'UMKM & Usaha Lokal',
+    name: 'UMKM & Local Businesses',
     segment: 'Utama',
     description:
-      'Pemilik usaha yang ingin merapikan pencatatan pelanggan, mengurangi tugas admin manual, dan menjaga konsistensi pemasaran tanpa harus merekrut tim IT penuh waktu.',
+      'Pemilik usaha yang ingin merapikan pencatatan pelanggan, mengurangi tugas admin manual, dan menjaga konsistensi Digital Marketing tanpa harus merekrut tim IT penuh waktu.',
     painPoints: [
       'Waktu habis untuk membalas pesan berulang dan merekap pesanan',
-      'Belum memiliki pencatatan pelanggan dan tindak lanjut yang rapi',
+      'Belum memiliki pencatatan pelanggan dan sistem tindak lanjut yang rapi',
     ],
     gizenSolution:
-      'Konsultasi pemilihan tools hemat biaya, pengaturan CRM sederhana, serta otomatisasi alur kerja dasar.',
+      'AI Consulting untuk memilih tools hemat biaya, konfigurasi CRM dasar, serta Workflow Automation sederhana.',
     icon: 'Store',
   },
   {
     id: 'online-ecommerce',
-    name: 'Bisnis Online & E-Commerce',
+    name: 'Online Business & E-Commerce',
     segment: 'Utama',
     description:
-      'Bisnis penjualan daring yang membutuhkan integrasi alur pesanan, manajemen kampanye iklan terukur, dan komunikasi pelanggan yang lebih responsif.',
+      'Bisnis penjualan daring yang membutuhkan integrasi alur pesanan, Advertising Management yang terukur, serta komunikasi pelanggan yang lebih responsif.',
     painPoints: [
-      'Kesulitan mengevaluasi efektivitas Meta Ads atau Google Ads dan produksi konten',
+      'Kesulitan membaca efektivitas Meta Ads atau Google Ads serta menjaga jadwal konten',
       'Prospek dari iklan belum tercatat otomatis ke daftar tindak lanjut',
     ],
     gizenSolution:
-      'Operasional Pemasaran Digital terintegrasi dengan pelacakan konversi dan pipeline CRM.',
+      'Digital Marketing dan Advertising Management yang terintegrasi dengan Performance Analytics serta Sales Pipeline CRM.',
     icon: 'ShoppingBag',
   },
   {
     id: 'sme',
-    name: 'Perusahaan Kecil & Menengah',
+    name: 'Small & Medium Enterprises (SME)',
     segment: 'Utama',
     description:
       'Perusahaan berkembang dengan beberapa divisi yang membutuhkan sinkronisasi data antar aplikasi, pelaporan otomatis, dan adopsi AI terarah bagi tim.',
     painPoints: [
-      'Data penjualan, operasional, dan pelaporan tersebar di banyak file terpisah',
+      'Data penjualan, operasional, dan laporan tersebar di banyak file terpisah',
       'Tim membutuhkan panduan jelas dalam memakai AI secara aman dan produktif',
     ],
     gizenSolution:
-      'Evaluasi kesiapan AI, integrasi alur kerja lintas aplikasi, serta pelatihan dan pendampingan tim.',
+      'AI Readiness Assessment, AI Integration lintas aplikasi, serta pelatihan dan pendampingan tim.',
     icon: 'Building2',
   },
   {
     id: 'service-business',
-    name: 'Bisnis Jasa & Organisasi',
+    name: 'Service Businesses & Organizations',
     segment: 'Utama',
     description:
-      'Penyedia jasa profesional, klinik, lembaga pendidikan, atau organisasi yang bergantung pada manajemen prospek, penjadwalan, dan pemrosesan dokumen.',
+      'Penyedia jasa profesional, klinik, lembaga pendidikan, atau organisasi yang bergantung pada Lead Management, penjadwalan, dan pemrosesan dokumen.',
     painPoints: [
       'Calon klien sering tertunda ditindaklanjuti karena proses administrasi masih manual',
-      'Pemrosesan dokumen dan laporan berkala memakan banyak jam kerja staf',
+      'Pemrosesan dokumen dan laporan berkala menyita banyak jam kerja staf',
     ],
     gizenSolution:
-      'Pengaturan CRM & Sales Pipeline, otomatisasi pemrosesan dokumen, serta sistem komunikasi pelanggan.',
+      'Pengaturan CRM & Sales Pipeline, otomatisasi pemrosesan dokumen, serta alur komunikasi pelanggan terstruktur.',
     icon: 'Briefcase',
   },
   {
     id: 'individual-professionals',
-    name: 'Individu Profesional (Segmen Sekunder)',
+    name: 'Individual Professionals (Secondary Segment)',
     segment: 'Sekunder',
     description:
       'Profesional, konsultan, maupun pengelola usaha perseorangan yang membutuhkan konsultasi dan pelatihan penggunaan AI untuk meningkatkan produktivitas kerja pribadi.',
@@ -874,7 +956,7 @@ export const TARGET_CLIENTS: TargetClientGroup[] = [
       'Ingin membangun alur kerja riset, dokumentasi, dan komunikasi yang lebih cepat',
     ],
     gizenSolution:
-      'Sesi konsultasi produktivitas AI dan pendampingan penyusunan alur kerja AI personal.',
+      'Sesi konsultasi Personal AI Productivity dan pendampingan penyusunan alur kerja AI harian.',
     icon: 'UserCheck',
   },
 ];
@@ -882,20 +964,20 @@ export const TARGET_CLIENTS: TargetClientGroup[] = [
 export const INSIGHT_CATEGORIES: InsightCategory[] = [
   {
     id: 'ai-for-business',
-    name: 'AI untuk Bisnis',
+    name: 'AI Consulting & Business Strategy',
     description:
       'Panduan praktis memahami kesiapan bisnis, pemetaan peluang efisiensi, dan keputusan adopsi AI tanpa istilah teknis berlebihan.',
     plannedTopics: [
       'Cara Menilai Proses Bisnis yang Layak Dibantu AI Terlebih Dahulu',
-      'Membedakan Kebutuhan Konsultasi AI vs. Langsung Membeli Software',
+      'Membedakan Kebutuhan AI Consulting vs. Langsung Membeli Software',
     ],
     icon: 'Compass',
   },
   {
     id: 'ai-tools-applications',
-    name: 'Tools & Aplikasi AI',
+    name: 'AI Tools & Practical Applications',
     description:
-      'Perbandingan objektif penggunaan tools AI populer (ChatGPT, Claude, Gemini) sesuai konteks pekerjaan operasional.',
+      'Perbandingan objektif penggunaan platform AI populer (ChatGPT, Claude, Gemini) sesuai konteks pekerjaan operasional.',
     plannedTopics: [
       'Kerangka Memilih Tools AI Berdasarkan Jenis Tugas dan Anggaran Usaha',
       'Kebijakan Dasar Keamanan Data Saat Menggunakan Layanan AI Pihak Ketiga',
@@ -904,31 +986,31 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
   },
   {
     id: 'business-automation',
-    name: 'Otomatisasi Bisnis',
+    name: 'Workflow Automation & AI Integration',
     description:
       'Pembahasan alur kerja otomatis untuk mengurangi input manual, merapikan dokumen, dan menghubungkan aplikasi harian.',
     plannedTopics: [
-      'Memetakan Alur Kerja Manual Sebelum Membangun Otomatisasi Alur Kerja',
+      'Memetakan Alur Kerja Manual Sebelum Membangun Workflow Automation',
       'Kapan Menggunakan Make, Zapier, atau n8n untuk Integrasi Sistem Bisnis',
     ],
     icon: 'Workflow',
   },
   {
     id: 'digital-marketing',
-    name: 'Pemasaran Digital & Iklan',
+    name: 'Digital Marketing & Advertising Management',
     description:
-      'Strategi pemasaran digital, pemanfaatan AI untuk produksi konten sesuai merek, dan evaluasi kinerja iklan secara transparan.',
+      'Strategi pemasaran digital, pemanfaatan AI untuk produksi konten sesuai merek, dan evaluasi iklan berbasis Performance Analytics.',
     plannedTopics: [
       'Menyusun Kalender Konten Berbantuan AI Tanpa Kehilangan Karakter Bisnis',
-      'Cara Membaca Laporan Performa Meta Ads dan Google Ads untuk Pemilik Usaha',
+      'Cara Membaca Laporan Meta Ads dan Google Ads untuk Pemilik Usaha',
     ],
     icon: 'TrendingUp',
   },
   {
     id: 'crm-customer-management',
-    name: 'CRM & Hubungan Pelanggan',
+    name: 'CRM & Lead Management',
     description:
-      'Praktik terbaik menata database pelanggan, membangun sales pipeline, dan mencegah prospek terlewat dengan tindak lanjut otomatis.',
+      'Praktik terbaik menata database pelanggan, membangun Sales Pipeline, dan mencegah prospek terlewat dengan tindak lanjut otomatis.',
     plannedTopics: [
       'Tanda-Tanda Bisnis Anda Sudah Membutuhkan Sistem CRM Terstruktur',
       'Merancang Tahapan Sales Pipeline Sederhana untuk Bisnis Jasa & UMKM',
@@ -937,9 +1019,9 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
   },
   {
     id: 'productivity',
-    name: 'Produktivitas Kerja',
+    name: 'Business Operations & Productivity',
     description:
-      'Metode kerja harian berbantuan AI untuk membantu pemilik bisnis dan profesional mengelola waktu, dokumen, serta rapat lebih efektif.',
+      'Metode kerja harian berbantuan AI untuk membantu pemilik bisnis dan profesional mengelola waktu, dokumen, serta laporan lebih efektif.',
     plannedTopics: [
       'Menyusun SOP Ringkas Penggunaan AI untuk Staf Operasional dan Admin',
       'Pemanfaatan AI untuk Ringkasan Dokumen dan Pelaporan Mingguan',
@@ -951,119 +1033,133 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'Apa saja layanan yang dikerjakan Gizen Labs?',
+    question: 'Apa saja layanan utama yang disediakan Gizen Labs?',
     answer:
-      'Gizen Labs adalah mitra solusi AI dan teknologi bisnis. Kami membantu pemilik bisnis menerapkan AI, membangun otomatisasi alur kerja serta integrasi aplikasi, mengelola pemasaran digital dan iklan, serta mengatur sistem CRM agar hubungan dengan pelanggan berjalan lebih efektif.',
+      'Gizen Labs berfokus pada enam solusi utama: Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting & Business Strategy, Workflow Automation & AI Integration, Digital Marketing & Advertising Management, serta Customer Relationship Management (CRM) Solutions untuk membantu bisnis bekerja lebih efektif.',
     category: 'Umum',
   },
   {
     id: 'faq-2',
-    question: 'Apa yang dimaksud dengan layanan Konsultasi AI?',
+    question: 'Apa yang dimaksud dengan layanan AI Consulting & Business Strategy?',
     answer:
-      'Konsultasi AI adalah layanan pendampingan untuk menganalisis proses bisnis Anda saat ini, mengidentifikasi bagian pekerjaan yang bisa disederhanakan dengan AI atau otomatisasi, memilih tools yang sesuai anggaran, dan menyusun peta jalan implementasi sebelum Anda mengeluarkan biaya untuk membangun sistem.',
+      'AI Consulting adalah layanan pendampingan untuk menganalisis proses Business Operations Anda saat ini, menemukan pekerjaan yang dapat disederhanakan dengan AI atau Workflow Automation, memilih tools yang sesuai anggaran, dan menyusun peta jalan implementasi sebelum Anda mengeluarkan biaya untuk membangun sistem.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'faq-3',
-    question: 'Apakah Gizen Labs bisa membantu langsung menerapkan AI di bisnis saya?',
+    question: 'Apakah Gizen Labs juga membantu tahap Implementation secara langsung?',
     answer:
-      'Ya. Melalui skema Implementasi, kami tidak hanya memberikan rekomendasi di atas kertas, tetapi juga membantu mengonfigurasi tools AI, membangun alur otomatisasi, menghubungkan aplikasi yang Anda gunakan, melakukan pengujian, dan melatih tim Anda mengoperasikannya.',
+      'Ya. Melalui skema Implementation, kami tidak hanya memberikan saran strategi, tetapi juga mengonfigurasi tools AI, membangun Workflow Automation, melakukan AI Integration antar aplikasi yang Anda gunakan, menjalankan pengujian, dan melatih tim Anda mengoperasikannya.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'faq-4',
-    question: 'Apakah saya harus mengerti teknis atau pemrograman terlebih dahulu?',
+    question: 'Apakah saya harus memahami pemrograman atau teknis terlebih dahulu?',
     answer:
-      'Tidak perlu. Tugas Anda adalah menjelaskan tantangan operasional dan tujuan bisnis yang ingin dicapai. Gizen Labs akan menerjemahkan kebutuhan tersebut ke dalam rancangan sistem dan dokumentasi panduan yang mudah diikuti oleh tim non-teknis.',
+      'Tidak perlu. Anda cukup menjelaskan hambatan operasional dan target bisnis yang ingin dicapai. Gizen Labs menerjemahkan kebutuhan tersebut menjadi rancangan sistem dan panduan operasional yang mudah diikuti oleh tim non-teknis.',
     category: 'Umum',
   },
   {
     id: 'faq-5',
-    question: 'Apakah Gizen Labs bisa mengelola pemasaran digital dan iklan bisnis saya?',
+    question: 'Apakah Gizen Labs bisa menangani Digital Marketing dan Advertising Management?',
     answer:
-      'Ya. Kami menyediakan layanan Pemasaran Digital & Operasional Iklan yang mencakup strategi pemasaran, penyusunan kalender dan materi konten berbantuan AI, serta pengelolaan dan evaluasi Meta Ads atau Google Ads. Untuk pengelolaan rutin berkelanjutan, layanan ini dijalankan melalui skema Layanan Terkelola sesuai kesepakatan kontrak.',
+      'Ya. Kami menyediakan layanan Digital Marketing & Advertising Management yang mencakup penyusunan strategi, pembuatan kalender serta materi konten berbantuan AI, pengelolaan Meta Ads dan Google Ads untuk mendukung Customer Acquisition, serta laporan Performance Analytics berkala melalui skema Managed Services.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'faq-6',
-    question: 'Apakah Gizen Labs membantu pengaturan sistem CRM?',
+    question: 'Bagaimana peran Gizen Labs dalam penataan sistem Customer Relationship Management (CRM)?',
     answer:
-      'Ya. Kami membantu mulai dari konsultasi kebutuhan CRM, pemilihan platform (seperti HubSpot atau Zoho CRM), penataan struktur data pelanggan, penyusunan sales pipeline, hingga otomatisasi pengingat tindak lanjut agar prospek tidak terlewat.',
+      'Kami membantu mulai dari pemilihan platform CRM (seperti HubSpot atau Zoho CRM), penataan database pelanggan, perancangan Lead Management dan tahapan Sales Pipeline, hingga otomatisasi pengingat tindak lanjut agar tidak ada prospek yang terlewat.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'faq-7',
-    question: 'Platform atau tools AI apa saja yang digunakan Gizen Labs?',
+    question: 'Platform atau tools AI apa saja yang dapat digunakan?',
     answer:
-      'Gizen Labs menggunakan pendekatan bebas vendor, artinya tidak terikat pada satu platform tertentu. Beberapa tools yang dapat dipertimbangkan sesuai kebutuhan antara lain ChatGPT, Claude, Gemini untuk AI; Make, Zapier, n8n untuk otomatisasi; HubSpot atau Zoho CRM untuk CRM; serta Meta Ads, Google Ads, Brevo, Google Analytics, dan Looker Studio untuk pemasaran dan analitik. Penyebutan nama platform tersebut adalah contoh teknologi yang dapat diintegrasikan, bukan klaim kemitraan resmi.',
+      'Gizen Labs menggunakan pendekatan bebas keterikatan vendor sehingga tidak terikat pada satu merek software tertentu. Beberapa contoh platform yang dapat dievaluasi antara lain ChatGPT, Claude, dan Gemini untuk AI; Make, Zapier, dan n8n untuk Workflow Automation; HubSpot dan Zoho CRM untuk CRM; serta Meta Ads, Google Ads, Brevo, Google Analytics, dan Looker Studio untuk Digital Marketing dan Performance Analytics. Penyebutan platform tersebut merupakan contoh teknologi, bukan klaim kemitraan resmi.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-8',
-    question: 'Apakah biaya langganan tools AI dan software dibayar terpisah?',
+    question: 'Apakah biaya langganan software AI dan platform pihak ketiga dibayar terpisah?',
     answer:
-      'Ya. Biaya jasa Gizen Labs (Biaya Konsultasi, Biaya Implementasi, atau Biaya Pengelolaan Berkelanjutan) dipisahkan secara jelas dari biaya berlangganan software pihak ketiga, biaya pemakaian API AI, hosting atau domain, serta anggaran iklan. Dengan pemisahan ini, seluruh biaya dapat diaudit secara transparan tanpa biaya tersembunyi.',
+      'Ya. Consulting Fee, Implementation Fee, maupun Ongoing Management Fee dari Gizen Labs selalu dipisahkan secara jelas dari biaya langganan software pihak ketiga, biaya pemakaian API AI, biaya hosting atau domain, serta anggaran iklan. Dengan pemisahan ini, seluruh komponen biaya dapat Anda tinjau secara transparan.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-9',
     question: 'Bisakah saya menggunakan akun langganan software milik perusahaan sendiri?',
     answer:
-      'Sangat disarankan. Apabila memungkinkan, akun software AI, CRM, platform otomatisasi, maupun akun iklan dibuat atas nama bisnis Anda sendiri sehingga Anda memegang kendali penuh atas langganan, akses, dan data bisnis.',
+      'Sangat disarankan. Apabila memungkinkan, akun AI, CRM, platform Workflow Automation, maupun akun iklan dibuat atas nama bisnis Anda sendiri sehingga perusahaan Anda memegang kendali penuh atas akses dan data pelanggan.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-10',
-    question: 'Bagaimana alur proses konsultasi dari awal sampai berjalan?',
+    question: 'Bagaimana alur proses konsultasi dari awal hingga sistem berjalan?',
     answer:
-      'Proses dimulai dari pengisian formulir konsultasi atau diskusi awal untuk memahami tantangan utama bisnis Anda (tahap Penemuan Masalah). Setelah itu, kami melakukan Evaluasi Bisnis dan merancang solusi yang sesuai sebelum menyampaikan proposal ruang lingkup, estimasi biaya, dan jadwal pengerjaan untuk disepakati bersama.',
+      'Proses dimulai dari pengisian formulir atau diskusi awal pada tahap Discovery untuk memahami tantangan utama bisnis Anda. Setelah itu kami melakukan Business Assessment dan Solution Design sebelum menyampaikan Proposal & Agreement berisi rincian Hasil Kerja, jadwal pengerjaan, dan pemisahan biaya untuk disepakati bersama.',
     category: 'Proses & Kepemilikan',
   },
   {
     id: 'faq-11',
-    question: 'Berapa kisaran biaya kerja sama dengan Gizen Labs?',
+    question: 'Bagaimana penentuan biaya kerja sama dengan Gizen Labs?',
     answer:
-      'Biaya proyek bergantung pada jenis skema layanan yang dipilih (Konsultasi satu kali, Implementasi berbasis ruang lingkup, atau Layanan Terkelola berbasis kontrak berkelanjutan) serta kompleksitas alur kerja yang diintegrasikan. Karena itu, kami memberikan estimasi biaya setelah memahami kebutuhan Anda pada sesi evaluasi awal.',
+      'Biaya jasa bergantung pada skema kerja sama yang dipilih (Consulting satu kali, Implementation berbasis ruang lingkup kerja, atau Managed Services berbasis kontrak berkelanjutan) serta kompleksitas alur kerja yang diintegrasikan. Estimasi biaya disampaikan secara terbuka setelah kami memahami kebutuhan Anda pada sesi evaluasi awal.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-12',
-    question: 'Apakah tersedia layanan pendampingan dan pemeliharaan berkelanjutan?',
+    question: 'Apakah tersedia layanan pendampingan jangka panjang melalui Managed Services?',
     answer:
-      'Ya. Untuk kebutuhan pemeliharaan jangka panjang, pemantauan otomatisasi, pengelolaan CRM harian, atau optimasi kampanye iklan dan pelaporan berkala, kami menyediakan model Layanan Terkelola berbasis kontrak yang terpisah dari konsultasi satu kali.',
+      'Ya. Untuk kebutuhan pemeliharaan jangka panjang, pemantauan Workflow Automation, pengelolaan CRM harian, atau optimasi Advertising Management dan laporan Performance Analytics berkala, tersedia skema Managed Services berbasis kontrak yang terpisah dari konsultasi satu kali.',
     category: 'Proses & Kepemilikan',
   },
   {
     id: 'faq-13',
-    question: 'Siapa yang memegang kepemilikan sistem dan data bisnis?',
+    question: 'Siapa yang memegang kepemilikan sistem, akun, dan database bisnis?',
     answer:
-      'Pelanggan menjadi pemilik akun dan data bisnis mereka sendiri. Seluruh hal terkait kepemilikan akun, akses administrator, penyimpanan data pelanggan, dan penyerahan dokumentasi disepakati secara transparan sejak tahap Proposal & Kesepakatan.',
+      'Pelanggan merupakan pemilik sah atas akun platform, database pelanggan, serta konfigurasi sistem bisnisnya. Seluruh ketentuan mengenai kepemilikan akun dan serah terima akses disepakati secara tertulis sejak tahap Proposal & Agreement hingga Training & Handover.',
     category: 'Proses & Kepemilikan',
   },
   {
     id: 'faq-14',
     question: 'Apakah Gizen Labs melayani bisnis di luar Madiun secara remote?',
     answer:
-      'Ya. Meskipun berbasis di Madiun, Jawa Timur, seluruh proses konsultasi, implementasi sistem, pelatihan tim secara daring, dan Layanan Terkelola dapat dijalankan secara remote untuk bisnis di seluruh Indonesia.',
+      'Ya. Meskipun berbasis di Madiun, Jawa Timur, seluruh proses AI Consulting, Implementation, pelatihan tim secara daring, hingga Managed Services dapat dijalankan secara remote untuk bisnis di seluruh Indonesia.',
     category: 'Umum',
+  },
+  {
+    id: 'faq-15',
+    question: 'Jenis website apa saja yang dapat dibuat melalui layanan Pembuatan Website & Aplikasi Web?',
+    answer:
+      'Kami membangun website bisnis atau company profile, landing page promosi untuk kampanye iklan, katalog layanan, hingga aplikasi web maupun dashboard internal kustom yang dapat dihubungkan langsung ke WhatsApp, formulir prospek, dan CRM. Biaya domain serta hosting dipisahkan secara transparan atas nama akun bisnis Anda.',
+    category: 'Solusi & Layanan',
+  },
+  {
+    id: 'faq-16',
+    question: 'Apa yang dimaksud dengan Kustomisasi Skill & Asisten AI untuk bisnis?',
+    answer:
+      'Layanan ini menyesuaikan instruksi khusus, aturan bahasa brand, SOP, dan template alur kerja pada tools AI (seperti ChatGPT, Claude, atau Gemini) agar hasilnya relevan untuk tim Anda. Contohnya asisten balasan CS/admin, penyusun draf penawaran, perangkum dokumen internal, atau asisten konten pemasaran yang langsung bisa dipakai tim non-teknis.',
+    category: 'Solusi & Layanan',
   },
 ];
 
 export const INTERESTED_SOLUTION_OPTIONS = [
-  'Konsultasi AI',
-  'Otomatisasi AI',
-  'Pemasaran Digital',
-  'Pengelolaan Iklan',
-  'Solusi CRM',
-  'Beberapa Solusi Sekaligus',
+  'Pembuatan Website & Aplikasi Web',
+  'Kustomisasi Skill & Asisten AI',
+  'AI Consulting & Business Strategy',
+  'Workflow Automation & AI Integration',
+  'Digital Marketing & Advertising Management',
+  'Customer Relationship Management (CRM)',
+  'Multiple Solutions',
   'Belum Yakin, Ingin Konsultasi Dulu',
 ] as const;
 
 export const BUSINESS_TYPE_OPTIONS = [
-  'UMKM & Usaha Lokal',
-  'Bisnis Online & E-Commerce',
-  'Perusahaan Kecil & Menengah',
-  'Bisnis Jasa Profesional',
-  'Organisasi / Lembaga',
-  'Individu Profesional',
+  'UMKM & Local Businesses',
+  'Online Business & E-Commerce',
+  'Small & Medium Enterprises (SME)',
+  'Service Businesses & Organizations',
+  'Individual Professionals',
 ] as const;

@@ -84,7 +84,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         <div className="space-y-6 text-sm">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-1.5">
-              1. Ringkasan Proyek
+              1. Project Overview
             </h3>
             <p className="text-[#4F5B66] leading-relaxed">{project.overview}</p>
           </div>
@@ -92,7 +92,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="p-4 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8]">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-1.5">
-                2. Tantangan Bisnis
+                2. Business Challenge
               </h3>
               <p className="text-xs text-[#4F5B66] leading-relaxed">
                 {project.businessChallenge}
@@ -100,7 +100,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </div>
             <div className="p-4 rounded-xl bg-[#EFF5F6] border border-[#D8E6E8]">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-1.5">
-                3. Solusi yang Diajukan
+                3. Proposed Solution
               </h3>
               <p className="text-xs text-[#17202A] leading-relaxed">
                 {project.proposedSolution}
@@ -110,7 +110,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2">
-              4. Teknologi yang Digunakan
+              4. Technology Stack
             </h3>
             <p className="text-xs font-medium text-[#4F5B66]">
               {project.techUsed.join(' · ')}
@@ -120,7 +120,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-[#D8E6E8]">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2.5">
-                5. Tahapan Implementasi
+                5. Implementation Process
               </h3>
               <ol className="space-y-2 text-xs text-[#4F5B66]">
                 {project.implementationProcess.map((step, idx) => (
@@ -136,7 +136,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2.5">
-                6. Hasil Kerja (Deliverables)
+                6. Hasil Kerja
               </h3>
               <ul className="space-y-2 text-xs text-[#17202A]">
                 {project.deliverables.map((del) => (
@@ -151,7 +151,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
           <div className="p-5 rounded-xl bg-[#F7FAFB] border border-[#D8E6E8]">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E] mb-2.5">
-              7. Nilai Operasional &amp; Hasil yang Diharapkan
+              7. Operational Value &amp; Expected Results
             </h3>
             <ul className="space-y-2 text-xs text-[#17202A]">
               {project.results.map((res) => (

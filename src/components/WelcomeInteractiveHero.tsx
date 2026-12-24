@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/gizenData';
-import { VISUAL_ASSETS } from '../assets/visuals';
+import { HalftonePlanetCanvas } from './HalftonePlanetCanvas';
 
 export const WelcomeInteractiveHero: React.FC = () => {
   return (
@@ -18,8 +18,8 @@ export const WelcomeInteractiveHero: React.FC = () => {
             </p>
 
             <h1 className="font-heading font-extrabold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)] text-balance mb-5">
-              Jadikan AI Bekerja untuk{' '}
-              <span className="text-[#79B8B2]">Bisnis Anda.</span>
+              Make AI Work for{' '}
+              <span className="text-[#79B8B2]">Your Business.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed mb-8 max-w-xl">
@@ -46,29 +46,19 @@ export const WelcomeInteractiveHero: React.FC = () => {
 
             <div className="pt-6 border-t border-white/10 text-xs text-[#D8E6E8]/80 flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <span className="font-semibold text-white">Dirancang untuk kebutuhan:</span>
-              <span>UMKM &amp; Usaha Lokal</span>
+              <span>UMKM &amp; Local Businesses</span>
               <span aria-hidden="true">·</span>
               <span>E-Commerce</span>
               <span aria-hidden="true">·</span>
-              <span>Bisnis Jasa</span>
+              <span>Service Businesses</span>
               <span aria-hidden="true">·</span>
-              <span>Perusahaan Berkembang</span>
+              <span>SME</span>
             </div>
           </div>
 
-          {/* Right Column: Clean Editorial Hero Visual */}
+          {/* Right Column: Seamless Transparent Halftone / Dot-Matrix Planet Illustration */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0F2A37] shadow-2xl">
-              <img
-                src={VISUAL_ASSETS.heroConnectedWorkflows}
-                alt="Ruang konsultasi strategi bisnis dan sistem digital Gizen Labs"
-                width={1376}
-                height={768}
-                loading="eager"
-                fetchPriority="high"
-                className="w-full h-64 sm:h-80 lg:h-[420px] object-cover object-center"
-              />
-            </div>
+            <HalftonePlanetCanvas />
           </div>
         </div>
       </div>

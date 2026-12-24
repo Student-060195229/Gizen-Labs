@@ -51,14 +51,24 @@ export function App() {
 
         <Navbar />
 
-        <main className="flex-grow relative z-10">
+        <main className="flex-1 relative z-10">
           <Suspense
             fallback={
-              <div className="min-h-[50vh] flex items-center justify-center">
-                <div
-                  aria-label="Memuat halaman"
-                  className="w-8 h-8 border-2 border-[#1FA6A6] border-t-transparent rounded-full animate-spin"
-                />
+              <div
+                aria-label="Memuat halaman"
+                aria-busy="true"
+                className="min-h-[75vh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16 space-y-8 animate-pulse"
+              >
+                <div className="space-y-4 max-w-2xl">
+                  <div className="h-3.5 w-36 rounded bg-[#D8E6E8]" />
+                  <div className="h-10 w-full rounded-lg bg-[#D8E6E8]/80" />
+                  <div className="h-4 w-4/5 rounded bg-[#D8E6E8]/60" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="h-52 rounded-2xl bg-white border border-[#D8E6E8]" />
+                  <div className="h-52 rounded-2xl bg-white border border-[#D8E6E8]" />
+                  <div className="h-52 rounded-2xl bg-white border border-[#D8E6E8] hidden lg:block" />
+                </div>
               </div>
             }
           >

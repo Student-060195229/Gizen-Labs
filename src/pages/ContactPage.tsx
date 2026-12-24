@@ -97,16 +97,16 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Kontak | Hubungi Gizen Labs | Mitra Solusi AI & Bisnis"
-        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar penerapan AI, pemasaran dan iklan, serta pengelolaan pelanggan melalui WhatsApp atau email."
-        keywords="Kontak Gizen Labs, WhatsApp Konsultan AI, Email Gizen Labs, Konsultasi AI Madiun Indonesia"
+        title="Contact | Connect with Gizen Labs | AI & Business Solutions Partner"
+        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan CRM melalui WhatsApp atau email."
+        keywords="Contact Gizen Labs, WhatsApp AI Consultant, Email Gizen Labs, Madiun Indonesia"
         path="/contact"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
-          name: 'Kontak Gizen Labs',
+          name: 'Contact Gizen Labs',
           description:
-            'Kanal komunikasi resmi Gizen Labs untuk konsultasi solusi AI, otomatisasi, pemasaran digital dan iklan, serta CRM.',
+            'Kanal komunikasi resmi Gizen Labs untuk AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan CRM.',
           mainEntity: {
             '@type': 'Organization',
             name: 'Gizen Labs',
@@ -123,9 +123,9 @@ export const ContactPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="Kontak · Komunikasi Langsung"
-        title="Terhubung Langsung dengan Tim Gizen Labs."
-        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Jadwalkan Konsultasi untuk penilaian kebutuhan awal yang lebih terstruktur."
+        kicker="Contact · Direct Communication"
+        title="Connect Directly with the Gizen Labs Team."
+        description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Jadwalkan Konsultasi untuk Business Assessment yang lebih terstruktur."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,10 +134,10 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#0B1E28] text-white p-7 sm:p-8 rounded-2xl border border-[#1FA6A6]/25">
               <p className="text-xs font-semibold text-[#79B8B2] mb-2">
-                Kanal Respons Cepat
+                Fast Response Channel
               </p>
               <h2 className="font-heading text-2xl font-extrabold mb-3">
-                Diskusi via WhatsApp
+                WhatsApp Consultation Channel
               </h2>
               <p className="text-xs sm:text-sm text-[#D8E6E8] leading-relaxed mb-6">
                 Cocok untuk pertanyaan awal seputar kecocokan layanan, ketersediaan jadwal konsultasi, atau klarifikasi ruang lingkup kerja sama.
@@ -157,7 +157,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="bg-white p-7 sm:p-8 rounded-2xl border border-[#D8E6E8] space-y-5">
               <h3 className="font-heading font-bold text-lg text-[#0F3D4E] border-b border-[#D8E6E8] pb-3">
-                Informasi Kontak Resmi
+                Official Contact Information
               </h3>
 
               <div className="flex items-start gap-3 text-xs sm:text-sm text-[#4F5B66]">
@@ -230,13 +230,13 @@ export const ContactPage: React.FC = () => {
             <div className="bg-[#EFF5F6] p-7 sm:p-8 rounded-2xl border border-[#D8E6E8] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <p className="text-xs font-semibold text-[#0D7476] mb-1">
-                  Penilaian Kebutuhan Awal Terstruktur
+                  Structured Business Assessment
                 </p>
                 <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1.5">
-                  Ingin Mengisi Brief Konsultasi Lengkap?
+                  Need a Structured Initial Assessment?
                 </h2>
                 <p className="text-xs text-[#4F5B66] leading-relaxed max-w-lg">
-                  Formulir Jadwalkan Konsultasi mencakup tantangan utama, tools yang sedang digunakan, estimasi anggaran, dan target waktu.
+                  Formulir Jadwalkan Konsultasi mencakup tantangan Business Operations utama, tools yang sedang digunakan, estimasi anggaran, dan target waktu pelaksanaan.
                 </p>
               </div>
               <Link
@@ -250,7 +250,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="bg-white p-7 sm:p-9 rounded-2xl border border-[#D8E6E8]">
               <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1.5">
-                Kirim Pesan Singkat
+                Send a Direct Message
               </h2>
               <p className="text-xs text-[#4F5B66] mb-6">
                 Lengkapi formulir di bawah ini untuk menyiapkan format pesan yang siap dikirim langsung ke WhatsApp atau Email tim Gizen Labs.

@@ -104,25 +104,25 @@ export function formatConsultationSummary(data: ConsultationFormInput): string {
   return [
     'Yth. Tim Gizen Labs,',
     '',
-    'Saya ingin menjadwalkan konsultasi awal untuk memahami solusi AI dan bisnis yang sesuai:',
+    'Saya ingin menjadwalkan konsultasi awal untuk membahas solusi AI dan bisnis yang sesuai:',
     '',
-    '--- PROFIL PEMOHON & BISNIS ---',
+    '--- CLIENT & BUSINESS PROFILE ---',
     `• Nama Lengkap: ${data.fullName.trim() || '-'}`,
     `• Nama Bisnis: ${data.businessName.trim() || '-'}`,
     `• Jenis Bisnis: ${data.businessType || '-'}`,
-    `• Alamat Email: ${data.email.trim() || '-'}`,
-    `• Nomor WhatsApp: ${data.whatsapp.trim() || '-'}`,
+    `• Email: ${data.email.trim() || '-'}`,
+    `• WhatsApp: ${data.whatsapp.trim() || '-'}`,
     '',
-    '--- KEBUTUHAN & KONTEKS ---',
-    `• Solusi yang Diminati: ${data.interestedSolution || '-'}`,
+    '--- SOLUTION & CONTEXT ---',
+    `• Solusi Diminati: ${data.interestedSolution || '-'}`,
     `• Tools Saat Ini: ${data.currentTools.trim() || 'Belum ada / belum terintegrasi'}`,
     `• Estimasi Anggaran: ${data.estimatedBudget || '-'}`,
     `• Target Waktu: ${data.expectedTimeline || '-'}`,
     '',
-    '--- TANTANGAN BISNIS UTAMA ---',
+    '--- MAIN BUSINESS CHALLENGE ---',
     data.mainChallenge.trim() || '-',
     '',
-    '--- INFORMASI TAMBAHAN ---',
+    '--- ADDITIONAL INFORMATION ---',
     data.additionalInfo.trim() || '(Tidak ada catatan tambahan)',
     '',
     'Terima kasih,',
@@ -131,7 +131,7 @@ export function formatConsultationSummary(data: ConsultationFormInput): string {
 }
 
 export function buildConsultationEmailUrl(data: ConsultationFormInput): string {
-  const subject = `[Jadwalkan Konsultasi] ${data.interestedSolution} - ${data.businessName.trim() || data.fullName.trim() || 'Permintaan Konsultasi Bisnis'}`;
+  const subject = `[Jadwalkan Konsultasi] ${data.interestedSolution} - ${data.businessName.trim() || data.fullName.trim() || 'Konsultasi Bisnis'}`;
   const body = formatConsultationSummary(data);
   return `mailto:${GIZEN_DISPATCH_CONFIG.primaryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

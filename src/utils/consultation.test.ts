@@ -14,34 +14,34 @@ import { CaseStudyItem, FaqItem } from '../types';
 const SAMPLE_CASES: CaseStudyItem[] = [
   {
     id: 'c1',
-    title: 'Konsep Otomatisasi AI',
-    statusLabel: 'Proyek Konsep',
+    title: 'Workflow Automation Concept',
+    statusLabel: 'Concept Project',
     isAiProject: true,
-    category: 'Otomatisasi AI',
+    category: 'Workflow Automation',
     clientContext: 'B2B',
-    overview: 'Overview',
-    businessChallenge: 'Challenge',
-    proposedSolution: 'Solution',
+    overview: 'Ringkasan sistem',
+    businessChallenge: 'Tantangan',
+    proposedSolution: 'Solusi',
     techUsed: ['n8n'],
-    implementationProcess: ['Step 1'],
+    implementationProcess: ['Tahap 1'],
     deliverables: ['Diagram'],
-    results: ['Result'],
+    results: ['Hasil'],
     imageUrl: '/placeholder',
   },
   {
     id: 'c2',
-    title: 'Portal Web',
-    statusLabel: 'Implementasi Digital Pendukung',
+    title: 'Web Portal',
+    statusLabel: 'Supporting Digital Implementation',
     isAiProject: false,
-    category: 'Fondasi Web & Sistem',
-    clientContext: 'SMB',
-    overview: 'Overview',
-    businessChallenge: 'Challenge',
-    proposedSolution: 'Solution',
+    category: 'Web & System Foundation',
+    clientContext: 'SME',
+    overview: 'Ringkasan portal',
+    businessChallenge: 'Tantangan',
+    proposedSolution: 'Solusi',
     techUsed: ['React'],
-    implementationProcess: ['Step 1'],
-    deliverables: ['App'],
-    results: ['Result'],
+    implementationProcess: ['Tahap 1'],
+    deliverables: ['Aplikasi'],
+    results: ['Hasil'],
     imageUrl: '/placeholder',
   },
 ];
@@ -49,14 +49,14 @@ const SAMPLE_CASES: CaseStudyItem[] = [
 const SAMPLE_FAQS: FaqItem[] = [
   {
     id: 'f1',
-    question: 'Can Gizen help set up a CRM?',
-    answer: 'Yes, we configure HubSpot or Zoho CRM and sales pipelines.',
+    question: 'Apakah Gizen Labs membantu konfigurasi CRM?',
+    answer: 'Ya, kami membantu konfigurasi HubSpot atau Zoho CRM dan Sales Pipeline.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'f2',
-    question: 'Do I need to pay separately for AI tools?',
-    answer: 'Yes, third-party subscriptions are separate from Gizen service fees.',
+    question: 'Apakah biaya tools AI dibayar terpisah?',
+    answer: 'Ya, langganan software pihak ketiga dipisahkan dari biaya jasa Gizen Labs.',
     category: 'Tools & Biaya',
   },
 ];
@@ -65,13 +65,13 @@ test('validateConsultationForm rejects empty required fields', () => {
   const result = validateConsultationForm({
     fullName: '',
     businessName: '',
-    businessType: 'UMKM & Usaha Lokal',
+    businessType: 'UMKM & Local Businesses',
     email: 'invalid-email',
     whatsapp: '123',
     mainChallenge: '',
-    interestedSolution: 'AI Consulting',
+    interestedSolution: 'AI Consulting & Business Strategy',
     currentTools: '',
-    estimatedBudget: 'Menyesuaikan Hasil Assessment',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
     expectedTimeline: 'Fleksibel',
     additionalInfo: '',
   });
@@ -92,10 +92,10 @@ test('validateConsultationForm passes with complete valid input', () => {
     email: 'rina@kusumaretail.id',
     whatsapp: '081234567890',
     mainChallenge: 'Banyak calon pembeli tidak tertindaklanjuti karena data masih di chat.',
-    interestedSolution: 'CRM Solutions',
+    interestedSolution: 'Customer Relationship Management (CRM)',
     currentTools: 'WhatsApp Business, Google Sheets',
-    estimatedBudget: 'Menyesuaikan Hasil Assessment',
-    expectedTimeline: '1–2 Bulan',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: '1-2 Bulan',
     additionalInfo: 'Ingin mulai dengan 2 staf admin.',
   });
 
@@ -109,7 +109,7 @@ test('validateContactForm validates email and message presence', () => {
     businessName: 'Andi Jaya',
     email: 'bad',
     whatsapp: '0812345678',
-    interestedSolution: 'AI Automation',
+    interestedSolution: 'Workflow Automation & AI Integration',
     message: '',
   });
   assert.equal(invalid.valid, false);
@@ -121,21 +121,21 @@ test('formatConsultationSummary and dispatch URLs include key business fields', 
   const sample = {
     fullName: 'Hendra Wijaya',
     businessName: 'CV Maju Sejahtera',
-    businessType: 'Perusahaan Kecil & Menengah',
+    businessType: 'Small & Medium Enterprises (SME)',
     email: 'hendra@majusejahtera.co.id',
     whatsapp: '082112345678',
     mainChallenge: 'Laporan operasional mingguan masih direkap manual.',
-    interestedSolution: 'AI Automation',
+    interestedSolution: 'Workflow Automation & AI Integration',
     currentTools: 'Excel, Gmail',
-    estimatedBudget: 'Perlu Assessment Awal',
-    expectedTimeline: '2–4 Minggu',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: '2-4 Minggu',
     additionalInfo: '',
   };
 
   const summary = formatConsultationSummary(sample);
   assert.match(summary, /Nama Lengkap: Hendra Wijaya/);
   assert.match(summary, /Nama Bisnis: CV Maju Sejahtera/);
-  assert.match(summary, /Solusi yang Diminati: AI Automation/);
+  assert.match(summary, /Solusi Diminati: Workflow Automation & AI Integration/);
 
   const mailUrl = buildConsultationEmailUrl(sample);
   assert.ok(mailUrl.startsWith('mailto:admin.gizen@gmail.com?subject='));
@@ -150,9 +150,9 @@ test('filterCaseStudies preserves conceptual vs supporting labels and filters ac
   const all = filterCaseStudies(SAMPLE_CASES, 'Semua');
   assert.equal(all.length, 2);
 
-  const aiOnly = filterCaseStudies(SAMPLE_CASES, 'Otomatisasi AI');
+  const aiOnly = filterCaseStudies(SAMPLE_CASES, 'Workflow Automation');
   assert.equal(aiOnly.length, 1);
-  assert.equal(aiOnly[0].statusLabel, 'Proyek Konsep');
+  assert.equal(aiOnly[0].statusLabel, 'Concept Project');
 });
 
 test('filterFaqs matches category and search keywords case-insensitively', () => {
@@ -164,4 +164,36 @@ test('filterFaqs matches category and search keywords case-insensitively', () =>
 
   const emptySearch = filterFaqs(SAMPLE_FAQS, 'All', 'zzzz-nonexistent-term');
   assert.equal(emptySearch.length, 0);
+});
+
+test('consultation summary handles Pembuatan Website & Aplikasi Web and Kustomisasi Skill & Asisten AI', () => {
+  const websiteSummary = formatConsultationSummary({
+    fullName: 'Dina Larasati',
+    businessName: 'Larasati Studio',
+    businessType: 'UMKM & Local Businesses',
+    email: 'dina@larasatistudio.id',
+    whatsapp: '081345678901',
+    mainChallenge: 'Belum memiliki website bisnis yang rapi dan terhubung ke WhatsApp.',
+    interestedSolution: 'Pembuatan Website & Aplikasi Web',
+    currentTools: 'Instagram, WhatsApp',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: 'Terjadwal (2-4 Minggu)',
+    additionalInfo: '',
+  });
+  assert.match(websiteSummary, /Solusi Diminati: Pembuatan Website & Aplikasi Web/);
+
+  const aiSkillSummary = formatConsultationSummary({
+    fullName: 'Budi Santoso',
+    businessName: 'PT Karya Digital',
+    businessType: 'Small & Medium Enterprises (SME)',
+    email: 'budi@karyadigital.id',
+    whatsapp: '081298765432',
+    mainChallenge: 'Hasil AI masih generik dan belum sesuai SOP CS internal.',
+    interestedSolution: 'Kustomisasi Skill & Asisten AI',
+    currentTools: 'ChatGPT, Claude',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: 'Segera (1-2 Minggu)',
+    additionalInfo: '',
+  });
+  assert.match(aiSkillSummary, /Solusi Diminati: Kustomisasi Skill & Asisten AI/);
 });

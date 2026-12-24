@@ -28,50 +28,73 @@ import {
 } from 'lucide-react';
 
 const SOLUTION_ALIAS_MAP: Record<string, (typeof INTERESTED_SOLUTION_OPTIONS)[number]> = {
-  'konsultasi ai & strategi bisnis': 'Konsultasi AI',
-  'ai consulting & business strategy': 'Konsultasi AI',
-  'ai-consulting-business-strategy': 'Konsultasi AI',
-  'konsultasi ai': 'Konsultasi AI',
-  'ai consulting': 'Konsultasi AI',
-  'otomatisasi ai & integrasi sistem': 'Otomatisasi AI',
-  'ai automation & integration': 'Otomatisasi AI',
-  'ai-automation-integration': 'Otomatisasi AI',
-  'otomatisasi ai': 'Otomatisasi AI',
-  'ai automation': 'Otomatisasi AI',
-  'pemasaran digital & operasional iklan': 'Pemasaran Digital',
-  'digital marketing & growth operations': 'Pemasaran Digital',
-  'digital-marketing-growth-operations': 'Pemasaran Digital',
-  'operasional pemasaran': 'Pemasaran Digital',
-  'digital marketing ops': 'Pemasaran Digital',
-  'pemasaran digital': 'Pemasaran Digital',
-  'digital marketing': 'Pemasaran Digital',
-  'pengelolaan iklan': 'Pengelolaan Iklan',
-  'advertising management': 'Pengelolaan Iklan',
-  'solusi crm & hubungan pelanggan': 'Solusi CRM',
-  'crm & customer relationship solutions': 'Solusi CRM',
-  'crm-customer-relationship-solutions': 'Solusi CRM',
-  'crm & sales pipeline': 'Solusi CRM',
-  'solusi crm': 'Solusi CRM',
-  'crm solutions': 'Solusi CRM',
-  'beberapa solusi sekaligus': 'Beberapa Solusi Sekaligus',
-  'multiple solutions': 'Beberapa Solusi Sekaligus',
-  'belum yakin, ingin konsultasi dulu': 'Belum Yakin, Ingin Konsultasi Dulu',
+  'pembuatan website & aplikasi web': 'Pembuatan Website & Aplikasi Web',
+  'website-web-app-development': 'Pembuatan Website & Aplikasi Web',
+  'website & landing page development': 'Pembuatan Website & Aplikasi Web',
+  'website-landing-page-development': 'Pembuatan Website & Aplikasi Web',
+  'pembuatan website': 'Pembuatan Website & Aplikasi Web',
+  'jasa pembuatan website': 'Pembuatan Website & Aplikasi Web',
+  'aplikasi web': 'Pembuatan Website & Aplikasi Web',
+  'landing page': 'Pembuatan Website & Aplikasi Web',
+  'web & system foundation': 'Pembuatan Website & Aplikasi Web',
+  'fondasi web & sistem': 'Pembuatan Website & Aplikasi Web',
+  'custom digital tools': 'Pembuatan Website & Aplikasi Web',
+  'custom-digital-tools': 'Pembuatan Website & Aplikasi Web',
+  'kustomisasi skill & asisten ai': 'Kustomisasi Skill & Asisten AI',
+  'ai-skill-customization': 'Kustomisasi Skill & Asisten AI',
+  'kustomisasi skill ai': 'Kustomisasi Skill & Asisten AI',
+  'asisten ai': 'Kustomisasi Skill & Asisten AI',
+  'custom gpt': 'Kustomisasi Skill & Asisten AI',
+  'ai skill customization': 'Kustomisasi Skill & Asisten AI',
+  'ai consulting & business strategy': 'AI Consulting & Business Strategy',
+  'ai-consulting-business-strategy': 'AI Consulting & Business Strategy',
+  'konsultasi ai & strategi bisnis': 'AI Consulting & Business Strategy',
+  'konsultasi ai': 'AI Consulting & Business Strategy',
+  'ai consulting': 'AI Consulting & Business Strategy',
+  'workflow automation & ai integration': 'Workflow Automation & AI Integration',
+  'ai automation & integration': 'Workflow Automation & AI Integration',
+  'ai-automation-integration': 'Workflow Automation & AI Integration',
+  'workflow automation': 'Workflow Automation & AI Integration',
+  'otomatisasi ai & integrasi sistem': 'Workflow Automation & AI Integration',
+  'otomatisasi ai': 'Workflow Automation & AI Integration',
+  'ai automation': 'Workflow Automation & AI Integration',
+  'digital marketing & advertising management': 'Digital Marketing & Advertising Management',
+  'digital marketing & growth operations': 'Digital Marketing & Advertising Management',
+  'digital-marketing-growth-operations': 'Digital Marketing & Advertising Management',
+  'digital marketing ops': 'Digital Marketing & Advertising Management',
+  'digital marketing': 'Digital Marketing & Advertising Management',
+  'advertising management': 'Digital Marketing & Advertising Management',
+  'pemasaran digital & operasional iklan': 'Digital Marketing & Advertising Management',
+  'pemasaran digital': 'Digital Marketing & Advertising Management',
+  'operasional pemasaran': 'Digital Marketing & Advertising Management',
+  'pengelolaan iklan': 'Digital Marketing & Advertising Management',
+  'customer relationship management (crm)': 'Customer Relationship Management (CRM)',
+  'customer relationship management (crm) solutions': 'Customer Relationship Management (CRM)',
+  'crm & customer relationship solutions': 'Customer Relationship Management (CRM)',
+  'crm-customer-relationship-solutions': 'Customer Relationship Management (CRM)',
+  'crm & sales pipeline': 'Customer Relationship Management (CRM)',
+  'crm solutions': 'Customer Relationship Management (CRM)',
+  'solusi crm & hubungan pelanggan': 'Customer Relationship Management (CRM)',
+  'solusi crm': 'Customer Relationship Management (CRM)',
+  'multiple solutions': 'Multiple Solutions',
+  'beberapa solusi sekaligus': 'Multiple Solutions',
   'not sure yet': 'Belum Yakin, Ingin Konsultasi Dulu',
+  'belum yakin, ingin konsultasi dulu': 'Belum Yakin, Ingin Konsultasi Dulu',
 };
 
 const BUDGET_OPTIONS = [
-  'Menyesuaikan Hasil Evaluasi',
-  'Di bawah Rp 5 Juta (Konsultasi / Pengaturan Dasar)',
-  'Rp 5 Juta – Rp 15 Juta (Implementasi Terintegrasi)',
-  'Di atas Rp 15 Juta (Implementasi Multi-Sistem)',
-  'Skema Bulanan (Layanan Terkelola)',
+  'Menyesuaikan Hasil Business Assessment',
+  'Di bawah Rp 5 Juta (Consulting / Basic Setup)',
+  'Rp 5 Juta - Rp 15 Juta (Implementation Terintegrasi)',
+  'Di atas Rp 15 Juta (Multi-System Implementation)',
+  'Skema Bulanan (Managed Services)',
 ] as const;
 
 const TIMELINE_OPTIONS = [
   'Fleksibel',
-  'Segera (1–2 Minggu)',
-  'Terjadwal (2–4 Minggu)',
-  'Bertahap (1–3 Bulan)',
+  'Segera (1-2 Minggu)',
+  'Terjadwal (2-4 Minggu)',
+  'Bertahap (1-3 Bulan)',
 ] as const;
 
 export const ConsultationPage: React.FC = () => {
@@ -135,16 +158,16 @@ export const ConsultationPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Jadwalkan Konsultasi | Solusi AI, Pemasaran, Iklan & CRM | Gizen Labs"
-        description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan tantangan bisnis, tools yang digunakan, dan rekomendasi solusi AI, otomatisasi, pemasaran dan iklan, atau CRM yang tepat."
-        keywords="Jadwalkan Konsultasi, Konsultasi AI Bisnis, Pemasaran dan Iklan, Solusi CRM, Gizen Labs"
+        title="Schedule Consultation | Website, Skill AI, Marketing & CRM | Gizen Labs"
+        description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan kebutuhan Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, atau CRM."
+        keywords="Schedule Consultation, Pembuatan Website, Kustomisasi Skill AI, Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, CRM Solutions, Gizen Labs"
         path="/konsultasi-proyek"
       />
 
       <PageHeader
-        kicker="Jadwalkan Konsultasi · Evaluasi Kebutuhan Awal"
-        title="Mari Memahami Kebutuhan Bisnis Anda Sebelum Menentukan Solusi."
-        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, pemasaran dan iklan, serta hubungan pelanggan Anda agar rekomendasi solusi benar-benar tepat guna."
+        kicker="Schedule Consultation · Initial Business Assessment"
+        title="Understand Your Business Needs Before Defining the Solution."
+        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, pemasaran dan iklan, serta hubungan pelanggan agar rekomendasi solusi benar-benar efektif."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -155,7 +178,7 @@ export const ConsultationPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#D8E6E8]">
                 <div>
                   <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F3D4E]">
-                    Formulir Jadwalkan Konsultasi
+                    Schedule Consultation Form
                   </h2>
                   <p className="text-xs text-[#4F5B66] mt-1">
                     Lengkapi data di bawah ini untuk menyiapkan ringkasan konsultasi terstruktur bagi tim Gizen Labs.
@@ -290,7 +313,7 @@ export const ConsultationPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Row 2: Business Type & Interested Solution */}
+                  {/* Row 2: Business Type & Email Address */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
@@ -320,35 +343,6 @@ export const ConsultationPage: React.FC = () => {
 
                     <div>
                       <label
-                        htmlFor="consult-solution"
-                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
-                      >
-                        7. Solusi yang Diminati *
-                      </label>
-                      <select
-                        id="consult-solution"
-                        value={formData.interestedSolution}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            interestedSolution: e.target.value,
-                          })
-                        }
-                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
-                      >
-                        {INTERESTED_SOLUTION_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Row 3: Email Address & WhatsApp Number */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
                         htmlFor="consult-email"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                       >
@@ -373,7 +367,10 @@ export const ConsultationPage: React.FC = () => {
                         </p>
                       )}
                     </div>
+                  </div>
 
+                  {/* Row 3: WhatsApp Number & Interested Solution */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
                         htmlFor="consult-whatsapp"
@@ -400,6 +397,32 @@ export const ConsultationPage: React.FC = () => {
                         </p>
                       )}
                     </div>
+
+                    <div>
+                      <label
+                        htmlFor="consult-solution"
+                        className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
+                      >
+                        6. Solusi yang Diminati *
+                      </label>
+                      <select
+                        id="consult-solution"
+                        value={formData.interestedSolution}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            interestedSolution: e.target.value,
+                          })
+                        }
+                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      >
+                        {INTERESTED_SOLUTION_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   {/* Row 4: Main Business Challenge */}
@@ -408,7 +431,7 @@ export const ConsultationPage: React.FC = () => {
                       htmlFor="consult-challenge"
                       className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
                     >
-                      6. Tantangan Bisnis Utama *
+                      7. Tantangan Bisnis Utama *
                     </label>
                     <textarea
                       id="consult-challenge"
@@ -422,7 +445,7 @@ export const ConsultationPage: React.FC = () => {
                         if (errors.mainChallenge)
                           setErrors({ ...errors, mainChallenge: '' });
                       }}
-                      placeholder="Contoh: Tim kami menghabiskan 2 jam per hari menyalin data pesanan dari WhatsApp ke spreadsheet dan sering lupa follow-up calon klien."
+                      placeholder="Contoh: Kami belum memiliki website bisnis yang rapi, atau tim kami ingin asisten AI khusus agar jawaban CS dan rekap laporan lebih cepat."
                       aria-invalid={Boolean(errors.mainChallenge)}
                       className="w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                     />
@@ -561,13 +584,13 @@ export const ConsultationPage: React.FC = () => {
             <div className="bg-[#0B1E28] text-white p-7 sm:p-8 rounded-2xl border border-[#1FA6A6]/25 space-y-6">
               <div>
                 <p className="text-xs font-semibold text-[#79B8B2] mb-2">
-                  Alur Konsultasi Awal
+                  Consultation Flow
                 </p>
                 <h3 className="font-heading text-xl font-extrabold mb-2">
-                  Bagaimana Sesi Konsultasi Berlangsung?
+                  How Does the Initial Consultation Work?
                 </h3>
                 <p className="text-xs text-[#D8E6E8] leading-relaxed">
-                  Konsultasi awal difokuskan pada pemetaan masalah operasional bisnis Anda, bukan penjualan paksa software tertentu.
+                  Konsultasi awal difokuskan pada pemetaan masalah Business Operations Anda, bukan penjualan paksa software tertentu.
                 </p>
               </div>
 
@@ -578,10 +601,10 @@ export const ConsultationPage: React.FC = () => {
                   </span>
                   <div>
                     <span className="font-bold text-white block mb-0.5">
-                      Penemuan Masalah &amp; Konteks Bisnis
+                      Discovery &amp; Business Context
                     </span>
                     <span className="text-[#D8E6E8]/85">
-                      Menelaah ringkasan tantangan utama dan tools yang sudah berjalan di bisnis Anda.
+                      Menelaah tantangan operasional utama serta tools yang saat ini sudah berjalan di bisnis Anda.
                     </span>
                   </div>
                 </div>
@@ -592,10 +615,10 @@ export const ConsultationPage: React.FC = () => {
                   </span>
                   <div>
                     <span className="font-bold text-white block mb-0.5">
-                      Evaluasi Peluang Solusi
+                      Business Assessment &amp; Solution Fit
                     </span>
                     <span className="text-[#D8E6E8]/85">
-                      Menentukan apakah kebutuhan Anda paling tepat ditangani melalui Konsultasi AI, Otomatisasi AI, Pemasaran &amp; Iklan, atau CRM.
+                      Menentukan apakah kebutuhan Anda paling tepat ditangani melalui Pembuatan Website &amp; Aplikasi Web, Kustomisasi Skill &amp; Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, atau CRM.
                     </span>
                   </div>
                 </div>
@@ -606,10 +629,10 @@ export const ConsultationPage: React.FC = () => {
                   </span>
                   <div>
                     <span className="font-bold text-white block mb-0.5">
-                      Proposal Ruang Lingkup &amp; Pemisahan Biaya
+                      Proposal &amp; Transparent Fee Scope
                     </span>
                     <span className="text-[#D8E6E8]/85">
-                      Menyampaikan opsi skema kerja sama (Konsultasi, Implementasi, atau Layanan Terkelola) secara transparan.
+                      Menyampaikan pilihan model kerja sama (Consulting, Implementation, atau Managed Services) secara terbuka.
                     </span>
                   </div>
                 </div>
@@ -630,7 +653,7 @@ export const ConsultationPage: React.FC = () => {
 
             <div className="bg-white p-7 rounded-2xl border border-[#D8E6E8] space-y-4">
               <h3 className="font-heading font-bold text-sm text-[#0F3D4E] uppercase tracking-wider border-b border-[#D8E6E8] pb-3">
-                Komitmen Transparansi Gizen Labs
+                Gizen Labs Transparency Commitment
               </h3>
 
               <div className="flex items-start gap-3 text-xs text-[#4F5B66]">

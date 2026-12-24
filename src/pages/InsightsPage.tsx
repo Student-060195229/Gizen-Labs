@@ -18,15 +18,15 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Wawasan & Panduan | AI, Otomatisasi, Pemasaran & CRM | Gizen Labs"
-        description="Pusat pengetahuan Gizen Labs berisi kerangka topik edukatif seputar penerapan AI untuk bisnis, tools AI, otomatisasi kerja, pemasaran digital dan iklan, CRM, serta produktivitas."
-        keywords="Wawasan AI Bisnis, Panduan Otomatisasi Bisnis, Manajemen CRM, Pemasaran Digital Indonesia, Gizen Labs"
+        title="Insights & Guides | AI Consulting, Automation, Marketing & CRM | Gizen Labs"
+        description="Pusat wawasan Gizen Labs berisi topik edukatif seputar AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan Customer Relationship Management (CRM)."
+        keywords="Insights, AI Consulting, Workflow Automation, Digital Marketing, CRM, Performance Analytics, Gizen Labs"
         path="/insights"
       />
 
       <PageHeader
-        kicker="Wawasan · Kerangka Pengetahuan Bisnis"
-        title="Panduan Praktis Seputar AI, Automasi, Pemasaran, dan CRM Bisnis."
+        kicker="Insights · Knowledge Hub"
+        title="Practical Guides on AI, Workflow Automation, Marketing, and CRM."
         description="Ruang edukasi terstruktur bagi pemilik bisnis dan tim operasional yang ingin memahami penerapan teknologi tanpa istilah teknis berlebihan."
       />
 
@@ -39,7 +39,7 @@ export const InsightsPage: React.FC = () => {
             </div>
             <div>
               <h2 className="font-heading text-base sm:text-lg font-extrabold text-[#0F3D4E] mb-1">
-                Status Publikasi Editorial
+                Editorial Publication Status
               </h2>
               <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed">
                 Kurikulum artikel lengkap untuk enam kategori di bawah ini sedang dalam tahap penyusunan editorial agar setiap panduan benar-benar relevan dengan praktik bisnis di Indonesia. Halaman ini menampilkan kategori serta kerangka topik yang sedang disiapkan, tanpa tanggal publikasi atau artikel fiktif.
@@ -122,7 +122,7 @@ export const InsightsPage: React.FC = () => {
 
                 <div className="pt-4 border-t border-[#D8E6E8]/70 space-y-2.5">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E]">
-                    Kerangka Topik Terjadwal
+                    Planned Topic Outlines
                   </p>
                   <ul className="space-y-2">
                     {category.plannedTopics.map((topic) => (

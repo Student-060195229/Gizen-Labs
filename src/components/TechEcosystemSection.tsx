@@ -28,10 +28,10 @@ export const TechEcosystemSection: React.FC<TechEcosystemSectionProps> = ({
         {/* Header */}
         <div className="max-w-3xl mb-10">
           <p className="text-xs font-semibold text-[#0D7476] mb-2">
-            Pendekatan Teknologi Bebas Vendor
+            Vendor-Neutral Technology Ecosystem
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight text-balance mb-4">
-            Teknologi Dipilih Berdasarkan Kebutuhan Bisnis Anda.
+            Technology Selected Based on Your Business Needs.
           </h2>
           <p className="text-sm sm:text-base text-[#4F5B66] leading-relaxed">
             Gizen Labs tidak mengikat klien pada satu vendor atau software tertentu. Kami mengevaluasi, menghubungkan, dan mengonfigurasi tools yang paling sesuai dengan proses kerja serta anggaran usaha Anda.
@@ -98,7 +98,7 @@ export const TechEcosystemSection: React.FC<TechEcosystemSectionProps> = ({
           <div className="mt-6 pt-5 border-t border-[#D8E6E8]/70 flex items-start gap-2.5 text-xs text-[#4F5B66]">
             <Info className="w-4 h-4 text-[#0D7476] shrink-0 mt-0.5" />
             <p>
-              <strong>Catatan Independen:</strong> Daftar platform di atas merupakan contoh teknologi yang dapat dipertimbangkan dan diintegrasikan sesuai kebutuhan proyek, bukan pernyataan kemitraan resmi (official partnership) antara Gizen Labs dengan vendor-vendor tersebut.
+              <strong>Catatan Independen:</strong> Daftar platform di atas merupakan contoh teknologi yang dapat dipertimbangkan dan diintegrasikan sesuai kebutuhan proyek, bukan klaim kemitraan resmi antara Gizen Labs dengan vendor terkait.
             </p>
           </div>
         </div>
@@ -110,14 +110,14 @@ export const TechEcosystemSection: React.FC<TechEcosystemSectionProps> = ({
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Kebijakan Biaya Pihak Ketiga &amp; Kepemilikan Akun</span>
+                  <span>Third-Party Cost &amp; Account Ownership Policy</span>
                 </div>
                 <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E]">
-                  Pemisahan Biaya Jasa Gizen Labs &amp; Biaya Platform Pihak Ketiga
+                  Clear Separation Between Service Fees and Platform Costs
                 </h3>
               </div>
               <p className="text-xs text-[#4F5B66] max-w-md leading-relaxed">
-                Biaya jasa Gizen Labs tidak digabungkan secara samar dengan biaya langganan software maupun anggaran iklan. Apabila memungkinkan, akun dan data bisnis dimiliki langsung oleh Anda.
+                Biaya jasa Gizen Labs tidak digabungkan secara samar dengan biaya langganan software maupun anggaran iklan. Apabila memungkinkan, akun dan database dimiliki langsung oleh Anda.
               </p>
             </div>
 
