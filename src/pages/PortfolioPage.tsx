@@ -16,7 +16,7 @@ export const PortfolioPage: React.FC = () => {
     'Semua',
     'Workflow Automation',
     'CRM & Sales Pipeline',
-    'Digital Marketing',
+    'Desain Iklan & Materi Promosi',
     'Web & System Foundation',
   ];
 
@@ -25,9 +25,9 @@ export const PortfolioPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Case Studies | Workflow Automation, Digital Marketing & CRM | Gizen Labs"
-        description="Studi kasus dan demonstrasi solusi Gizen Labs: Workflow Automation, CRM Sales Pipeline, Digital Marketing & Performance Analytics, serta fondasi web pendukung."
-        keywords="Case Studies, Workflow Automation, CRM Sales Pipeline, Digital Marketing, Performance Analytics, Gizen Labs"
+        title="Case Studies | Workflow Automation, Desain Iklan & CRM | Gizen Labs"
+        description="Studi kasus dan demonstrasi solusi Gizen Labs: Workflow Automation, CRM Sales Pipeline, Desain Iklan & Materi Promosi, serta fondasi web pendukung."
+        keywords="Case Studies, Workflow Automation, CRM Sales Pipeline, Desain Iklan, Materi Promosi, Gizen Labs"
         path="/case-studies"
       />
 
@@ -73,11 +73,14 @@ export const PortfolioPage: React.FC = () => {
 
       {/* Case Studies Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div
+          key={selectedFilter}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 filter-fade"
+        >
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="bg-white rounded-2xl border border-[#D8E6E8] hover:border-[#0D7476] overflow-hidden flex flex-col justify-between transition-colors"
+              className="group bg-white rounded-2xl border border-[#D8E6E8] hover:border-[#0D7476] overflow-hidden flex flex-col justify-between transition-[border-color,transform] duration-200 hover:-translate-y-0.5"
             >
               <div>
                 <div className="h-56 overflow-hidden bg-[#0B1E28] border-b border-[#D8E6E8]">
@@ -86,15 +89,14 @@ export const PortfolioPage: React.FC = () => {
                     alt={project.title}
                     width={800}
                     height={480}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                   />
                 </div>
 
                 <div className="p-6 sm:p-8 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0D7476]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#0D7476]">
                     <span>{project.statusLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#4F5B66]">{project.category}</span>
+                    <span className="text-[#4F5B66] font-normal">{project.category}</span>
                   </div>
 
                   <div>
@@ -145,7 +147,7 @@ export const PortfolioPage: React.FC = () => {
                   </div>
 
                   <p className="text-xs text-[#4F5B66] pt-1">
-                    <strong>Technology Stack:</strong> {project.techUsed.join(' · ')}
+                    <strong>Technology Stack:</strong> {project.techUsed.join(', ')}
                   </p>
                 </div>
               </div>
@@ -157,10 +159,10 @@ export const PortfolioPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveCaseStudy(project)}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold whitespace-nowrap cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] active:scale-[0.99] text-white text-xs font-bold whitespace-nowrap cursor-pointer transition-[background-color,transform] duration-150"
                 >
                   <span>Baca Studi Kasus Lengkap</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#79B8B2]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#79B8B2] transition-transform duration-150 group-hover:translate-x-1" />
                 </button>
               </div>
             </article>

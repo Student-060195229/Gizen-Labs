@@ -69,6 +69,85 @@ h1, h2, h3, h4, .font-heading {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal,
+  .hero-enter,
+  .filter-fade {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Lightweight GPU-only scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero initial entrance without blocking initial paint */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Smooth transition for filter/tab swaps */
+@keyframes filterFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.filter-fade {
+  animation: filterFade 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth accessible CSS accordion using grid-template-rows + visibility */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 0ms linear 280ms;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease 40ms,
+    visibility 0ms linear 0ms;
+}
+
+.accordion-inner {
+  overflow: hidden;
 }
 
 /* Custom subtle scrollbar */

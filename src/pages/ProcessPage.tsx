@@ -18,7 +18,7 @@ export const ProcessPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="How We Work · Process & Delivery Models"
+        kicker="How We Work"
         title="Structured Delivery Process from Discovery to Ongoing Optimization."
         description="Setiap kerja sama, baik Consulting satu kali, Implementation, maupun Managed Services, mengikuti 7 tahapan kerja terstruktur agar ruang lingkup, biaya, dan hasilnya terukur dengan jelas."
       />
@@ -37,8 +37,7 @@ export const ProcessPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#0D7476] mb-1">
-                    <span className="font-mono tabular-nums">Stage {step.number}</span>
-                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{step.number}</span>
                     <span>{step.stage}</span>
                   </div>
                   <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2">

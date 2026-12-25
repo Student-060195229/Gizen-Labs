@@ -17,7 +17,7 @@ export const AboutPage: React.FC = () => {
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
         title="About Us | AI & Business Solutions Partner | Gizen Labs"
-        description="Profil Gizen Labs: misi, pendekatan berbasis Business Operations, prinsip kerja, dan segmen bisnis yang kami bantu dalam AI Consulting, Digital Marketing, Advertising Management, dan CRM."
+        description="Profil Gizen Labs: misi, pendekatan berbasis Business Operations, prinsip kerja, dan segmen bisnis yang kami bantu dalam Pembuatan Website, Kustomisasi Skill AI, Desain Iklan & Materi Promosi, serta CRM."
         keywords="About Gizen Labs, AI & Business Solutions Partner, AI Consulting, Business Strategy, Madiun"
         path="/about"
       />
@@ -200,7 +200,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-start gap-2.5 text-sm text-[#4F5B66]">
               <MapPin className="w-4 h-4 text-[#0D7476] shrink-0 mt-1" />
               <span>
-                {COMPANY_DETAILS.address} · {COMPANY_DETAILS.remoteNote}
+                {COMPANY_DETAILS.address}. {COMPANY_DETAILS.remoteNote}
               </span>
             </div>
           </div>

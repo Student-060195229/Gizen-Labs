@@ -46,6 +46,7 @@ import {
   Server,
   BookOpen,
   HelpCircle,
+  Palette,
 } from 'lucide-react';
 
 interface IconProps {
@@ -147,6 +148,8 @@ export const IconRenderer: React.FC<IconProps> = ({ name, className = 'w-5 h-5' 
       return <BookOpen className={className} />;
     case 'HelpCircle':
       return <HelpCircle className={className} />;
+    case 'Palette':
+      return <Palette className={className} />;
     default:
       return <Compass className={className} />;
   }

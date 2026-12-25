@@ -18,15 +18,15 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
       <SEO
-        title="Insights & Guides | AI Consulting, Automation, Marketing & CRM | Gizen Labs"
-        description="Pusat wawasan Gizen Labs berisi topik edukatif seputar AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan Customer Relationship Management (CRM)."
-        keywords="Insights, AI Consulting, Workflow Automation, Digital Marketing, CRM, Performance Analytics, Gizen Labs"
+        title="Insights & Guides | AI Consulting, Automation, Desain Iklan & CRM | Gizen Labs"
+        description="Pusat wawasan Gizen Labs berisi topik edukatif seputar AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, serta CRM & Lead Management."
+        keywords="Insights, AI Consulting, Workflow Automation, Desain Iklan, Materi Promosi, CRM, Gizen Labs"
         path="/insights"
       />
 
       <PageHeader
-        kicker="Insights · Knowledge Hub"
-        title="Practical Guides on AI, Workflow Automation, Marketing, and CRM."
+        kicker="Insights"
+        title="Practical Guides on AI, Workflow Automation, Design & CRM."
         description="Ruang edukasi terstruktur bagi pemilik bisnis dan tim operasional yang ingin memahami penerapan teknologi tanpa istilah teknis berlebihan."
       />
 
@@ -109,7 +109,7 @@ export const InsightsPage: React.FC = () => {
                     <IconRenderer name={category.icon} className="w-5 h-5" />
                   </div>
                   <span className="font-mono text-xs font-semibold text-[#0D7476] tabular-nums">
-                    0{index + 1} · Dalam Penyusunan
+                    Dalam Penyusunan
                   </span>
                 </div>
 

@@ -98,7 +98,7 @@ export const ContactPage: React.FC = () => {
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
         title="Contact | Connect with Gizen Labs | AI & Business Solutions Partner"
-        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan CRM melalui WhatsApp atau email."
+        description="Hubungi Gizen Labs untuk pertanyaan atau diskusi awal seputar Pembuatan Website, Kustomisasi Skill AI, AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, serta CRM melalui WhatsApp atau email."
         keywords="Contact Gizen Labs, WhatsApp AI Consultant, Email Gizen Labs, Madiun Indonesia"
         path="/contact"
         schema={{
@@ -106,7 +106,7 @@ export const ContactPage: React.FC = () => {
           '@type': 'ContactPage',
           name: 'Contact Gizen Labs',
           description:
-            'Kanal komunikasi resmi Gizen Labs untuk AI Consulting, Workflow Automation, Digital Marketing, Advertising Management, dan CRM.',
+            'Kanal komunikasi resmi Gizen Labs untuk Pembuatan Website, Kustomisasi Skill AI, AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, dan CRM.',
           mainEntity: {
             '@type': 'Organization',
             name: 'Gizen Labs',
@@ -123,7 +123,7 @@ export const ContactPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="Contact · Direct Communication"
+        kicker="Contact"
         title="Connect Directly with the Gizen Labs Team."
         description="Ajukan pertanyaan singkat melalui pesan langsung, WhatsApp, atau email, atau gunakan formulir Jadwalkan Konsultasi untuk Business Assessment yang lebih terstruktur."
       />

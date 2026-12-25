@@ -82,7 +82,7 @@ export interface CaseStudyItem {
   category:
     | 'Workflow Automation'
     | 'CRM & Sales Pipeline'
-    | 'Digital Marketing'
+    | 'Desain Iklan & Materi Promosi'
     | 'AI Consulting'
     | 'Web & System Foundation';
   clientContext: string;

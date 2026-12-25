@@ -20,9 +20,9 @@ export const COMPANY_DETAILS = {
   category: 'AI & Business Solutions Partner',
   tagline: 'Make AI Work for Your Business.',
   heroSubcopy:
-    'Kami membantu pemilik bisnis membangun website profesional, mengustomisasi skill & asisten AI sesuai kebutuhan tim, serta mengelola otomatisasi, pemasaran, dan hubungan pelanggan agar bisnis berjalan lebih efektif.',
+    'Kami membantu pemilik bisnis membangun website dan aplikasi web, menyesuaikan skill serta asisten AI untuk tim, menyiapkan desain iklan dan materi promosi, hingga merapikan alur kerja dan data pelanggan.',
   positioning:
-    'Kami membantu pemilik bisnis membangun website profesional, mengustomisasi skill & asisten AI sesuai kebutuhan tim, serta mengelola otomatisasi, pemasaran, dan hubungan pelanggan agar bisnis berjalan lebih efektif.',
+    'Mitra solusi digital untuk pembuatan website, kustomisasi skill & asisten AI, desain iklan & materi promosi, otomatisasi alur kerja, serta sistem CRM bagi pemilik usaha.',
   partnerRoleStatement:
     'Gizen Labs bukan sekadar penjual software atau tools AI. Kami berperan sebagai mitra konsultasi dan implementasi yang membantu bisnis memahami teknologi, menentukan tools yang sesuai, menghubungkan berbagai aplikasi, serta mengevaluasi hasil penerapannya secara berkelanjutan.',
   logoDriveLink:
@@ -40,7 +40,7 @@ export const COMPANY_DETAILS = {
   secondaryEmail: 'admin@gizen.web.id',
   emails: ['admin.gizen@gmail.com', 'admin@gizen.web.id'],
   address: 'Pucanganom, Kebonsari, Madiun, Jawa Timur, Indonesia',
-  serviceHours: 'Senin - Sabtu · 08:00 - 20:00 WIB',
+  serviceHours: 'Senin - Sabtu, 08:00 - 20:00 WIB',
   remoteNote:
     'Melayani konsultasi dan implementasi secara remote untuk bisnis di seluruh Indonesia.',
   domain: 'https://gizen.web.id',
@@ -80,9 +80,9 @@ export const BUSINESS_PROBLEMS: BusinessProblem[] = [
   {
     id: 'manual-work',
     number: '01',
-    title: 'Manual & Repetitive Tasks',
+    title: 'Tugas Administrasi & Input Data Berulang',
     description:
-      'Pekerjaan administratif, rekap data, pemrosesan dokumen, dan input berulang menghabiskan waktu produktif pemilik bisnis dan tim setiap hari.',
+      'Rekap data, pemrosesan dokumen, dan input manual antar spreadsheet menghabiskan waktu produktif pemilik bisnis dan tim setiap hari.',
     impact: 'Beban Business Operations tinggi dan rawan kesalahan pencatatan.',
     recommendedSolution: 'Workflow Automation & AI Integration',
     solutionId: 'ai-automation-integration',
@@ -90,21 +90,21 @@ export const BUSINESS_PROBLEMS: BusinessProblem[] = [
   {
     id: 'marketing-time',
     number: '02',
-    title: 'Time-Consuming Marketing Operations',
+    title: 'Desain Iklan & Materi Promosi Tidak Konsisten',
     description:
-      'Pemilik usaha kesulitan membagi waktu untuk menyusun konten pemasaran, menjaga konsistensi media sosial, sekaligus menjalankan kampanye iklan.',
-    impact: 'Aktivitas pemasaran sering terhenti saat operasional bisnis sedang sibuk.',
-    recommendedSolution: 'Digital Marketing & Advertising Management',
-    solutionId: 'digital-marketing-growth-operations',
+      'Tim kewalahan menyiapkan visual iklan, banner promosi, dan template konten yang rapi serta seragam saat jadwal operasional sedang padat.',
+    impact: 'Tampilan brand kurang meyakinkan dan materi promosi sering terlambat terbit.',
+    recommendedSolution: 'Desain Iklan & Materi Promosi',
+    solutionId: 'ad-design-promotional-materials',
   },
   {
     id: 'missed-followups',
     number: '03',
-    title: 'Missed Lead Follow-Ups',
+    title: 'Prospek & Lead Follow-Up Sering Terlewat',
     description:
-      'Banyak pertanyaan calon pelanggan masuk dari berbagai kanal, tetapi tidak terdokumentasi atau terlambat ditindaklanjuti karena belum memiliki sistem CRM (sistem pengelolaan data dan hubungan pelanggan).',
+      'Banyak pertanyaan calon pelanggan masuk dari berbagai kanal, tetapi tidak terdokumentasi atau terlambat ditindaklanjuti karena belum memiliki sistem CRM.',
     impact: 'Peluang penjualan hilang sebelum sempat diproses tim.',
-    recommendedSolution: 'Customer Relationship Management (CRM) Solutions',
+    recommendedSolution: 'CRM & Lead Management',
     solutionId: 'crm-customer-relationship-solutions',
   },
   {
@@ -120,9 +120,9 @@ export const BUSINESS_PROBLEMS: BusinessProblem[] = [
   {
     id: 'ai-implementation-gap',
     number: '05',
-    title: 'AI Adoption Gap & Generic Results',
+    title: 'Hasil AI Masih Generik & Belum Sesuai SOP',
     description:
-      'Banyak pilihan tools AI tersedia, namun hasil keluaran masih terasa umum dan belum sesuai SOP, gaya bahasa brand, atau alur kerja tim sehari-hari.',
+      'Banyak pilihan tools AI tersedia, namun hasil keluaran masih terasa umum dan belum mengikuti SOP, gaya bahasa brand, atau alur kerja tim sehari-hari.',
     impact: 'Berlangganan berbagai tools AI tanpa instruksi khusus yang membantu operasional.',
     recommendedSolution: 'Kustomisasi Skill & Asisten AI',
     solutionId: 'ai-skill-customization',
@@ -136,7 +136,7 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     title: 'Pembuatan Website & Aplikasi Web',
     subtitle: 'Build & Convert',
     shortDescription:
-      'Membangun website bisnis, landing page promosi, hingga aplikasi web kustom yang cepat, responsif, SEO-friendly, dan terhubung ke WhatsApp, formulir, maupun CRM.',
+      'Website bisnis, landing page promosi, hingga aplikasi web kustom yang cepat dibuka di ponsel dan langsung terhubung ke WhatsApp, formulir, maupun CRM.',
     fullDescription:
       'Layanan pembuatan website menyeluruh mulai dari company profile profesional, landing page untuk kampanye iklan, katalog produk/layanan, hingga aplikasi web atau dashboard internal kustom. Dirancang dengan tampilan modern, ringan di ponsel, ramah mesin pencari, dan mudah dihubungkan dengan sistem pemasaran maupun CRM Anda.',
     customerProblems: [
@@ -175,7 +175,7 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     title: 'Kustomisasi Skill & Asisten AI',
     subtitle: 'Tailor & Empower',
     shortDescription:
-      'Merancang dan menyesuaikan skill, instruksi khusus (system prompt), alur kerja AI, dan asisten AI agar bekerja selaras dengan SOP serta gaya komunikasi bisnis Anda.',
+      'Asisten AI dan kumpulan instruksi khusus sesuai SOP serta gaya bahasa brand Anda agar tim tidak perlu mengedit ulang hasil AI yang terlalu umum.',
     fullDescription:
       'Alih-alih menggunakan AI dengan hasil generik yang harus terus diedit ulang, kami mengustomisasi skill dan asisten AI sesuai peran di dalam tim Anda: mulai dari asisten admin & CS, penyusun penawaran, perangkum dokumen internal, hingga asisten konten pemasaran yang konsisten dengan karakter brand.',
     customerProblems: [
@@ -214,7 +214,7 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     title: 'AI Consulting & Business Strategy',
     subtitle: 'Understand & Plan',
     shortDescription:
-      'Membantu pemilik bisnis memahami peluang penerapan AI dan menyusun Business Strategy yang realistis berdasarkan proses kerja serta kapasitas usaha.',
+      'Pemetaan proses kerja, pemilihan tools AI sesuai anggaran, dan rencana penerapan bertahap sebelum Anda mengeluarkan biaya pengembangan sistem.',
     fullDescription:
       'Layanan AI Consulting dan Business Strategy bagi pemilik usaha yang ingin mengadopsi teknologi secara terarah tanpa pemborosan. Kami memetakan alur kerja yang berjalan, mengevaluasi kesiapan tim dan data, merekomendasikan tools yang sesuai anggaran, serta menyusun peta jalan penerapan bertahap.',
     customerProblems: [
@@ -251,7 +251,7 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     title: 'Workflow Automation & AI Integration',
     subtitle: 'Automate & Connect',
     shortDescription:
-      'Mengurangi pekerjaan manual dengan membangun Workflow Automation (otomatisasi alur kerja rutin) dan AI Integration antar aplikasi bisnis Anda.',
+      'Menghubungkan formulir, email, spreadsheet, dan dokumen agar input data, rekap laporan, serta notifikasi berjalan otomatis.',
     fullDescription:
       'Kami merancang dan menghubungkan berbagai aplikasi yang sudah digunakan bisnis Anda, seperti email, formulir, spreadsheet, dokumen, hingga sistem internal, dengan dukungan AI Integration untuk pengolahan data, pelaporan otomatis, dan komunikasi pelanggan yang lebih responsif.',
     customerProblems: [
@@ -283,53 +283,53 @@ export const CORE_SERVICES: CoreServiceItem[] = [
     icon: 'Workflow',
   },
   {
-    id: 'digital-marketing-growth-operations',
+    id: 'ad-design-promotional-materials',
     number: '05',
-    title: 'Digital Marketing & Advertising Management',
-    subtitle: 'Plan, Execute & Analyze',
+    title: 'Desain Iklan & Materi Promosi',
+    subtitle: 'Visual Assets',
     shortDescription:
-      'Merencanakan, menjalankan, dan mengevaluasi Digital Marketing, Advertising Management, serta Customer Acquisition secara terstruktur dan terukur.',
+      'Desain visual iklan, banner promosi, carousel, dan template media sosial siap pakai agar tampilan brand konsisten di setiap kanal promosi.',
     fullDescription:
-      'Solusi terpadu bagi pemilik bisnis yang tidak memiliki waktu atau tim khusus untuk mengelola Digital Marketing dan iklan berbayar. Kami menggabungkan strategi pemasaran, penyusunan materi konten berbantuan AI sesuai karakter merek, Advertising Management pada Meta Ads dan Google Ads, serta Performance Analytics yang transparan.',
+      'Layanan produksi desain visual iklan dan materi promosi bagi pemilik usaha yang ingin tampil profesional tanpa repot mendesain sendiri atau merekrut desainer penuh waktu. Kami menyiapkan materi visual iklan siap pasang, poster promo, carousel edukasi, deck penawaran, serta kalender konten visual yang mengikuti identitas merek Anda. Layanan ini berfokus pada pembuatan aset visual, bukan pengelolaan akun atau anggaran kampanye iklan.',
     customerProblems: [
-      'Tidak memiliki waktu menyusun konten dan mengelola media sosial secara konsisten',
-      'Kesulitan mengatur kampanye Meta Ads dan Google Ads agar efektif menghasilkan prospek',
-      'Aktivitas pemasaran belum memiliki Performance Analytics yang jelas menuju penjualan',
+      'Visual iklan dan poster promosi terlihat seadanya sehingga kurang menarik perhatian calon pembeli',
+      'Tidak ada template desain seragam yang memudahkan tim menjaga kerapian tampilan brand',
+      'Kehabisan waktu untuk menyiapkan materi visual promo baru setiap minggu atau bulan',
     ],
     solutionApproach:
-      'Menyusun kalender konten dan struktur kampanye yang selaras dengan sasaran Customer Acquisition (perolehan calon pelanggan baru), memanfaatkan AI untuk mempercepat persiapan materi, lalu mengevaluasi metrik performa secara berkala.',
+      'Menyusun panduan visual ringkas dan arah pesan promosi terlebih dahulu, lalu memproduksi aset desain siap pakai dalam berbagai ukuran kanal (Feed, Story, Banner Web, maupun dokumen penawaran) lengkap dengan file sumber yang mudah diperbarui.',
     capabilities: [
-      'Digital Marketing Strategy',
-      'AI-Assisted Content Production',
-      'Social Media Operations',
-      'Meta Ads Advertising Management',
-      'Google Ads Advertising Management',
-      'Customer Acquisition Campaign Setup',
-      'Performance Analytics & Reporting',
-      'Marketing Workflow Automation',
+      'Desain Visual Iklan (Feed & Story)',
+      'Banner Promosi & Hero Landing Page',
+      'Template Carousel & Konten Sosial',
+      'Poster Promo, Katalog & Flyer Digital',
+      'Slide Presentasi & Company Profile PDF',
+      'Arah Pesan & Copywriting Singkat Visual',
+      'Kalender Konten Visual Terjadwal',
+      'File Sumber Editable (Canva / Figma)',
     ],
     deliverables: [
-      'Digital Marketing Strategy Brief',
-      'Scheduled Content Calendar',
-      'Ad Account & Campaign Structure',
-      'Campaign Assets Within Scope',
-      'Periodic Performance Analytics Report',
-      'Campaign Optimization Recommendations',
+      'Paket Aset Visual Iklan Siap Pakai',
+      'Variasi Ukuran untuk Berbagai Kanal',
+      'Template Desain Editable (Canva / Figma)',
+      'Panduan Ringkas Warna, Font & Layout',
+      'Kalender Konten Visual (Sesuai Scope)',
+      'File Ekspor Resolusi Tinggi (PNG / JPG / PDF)',
     ],
     deliveryModes: ['Consulting', 'Implementation', 'Managed Services'],
     commercialNote:
-      'Biaya jasa Gizen Labs dipisahkan secara jelas dari anggaran iklan (biaya iklan Meta Ads / Google Ads) yang dibayarkan langsung oleh pelanggan ke platform iklan terkait.',
-    icon: 'TrendingUp',
+      'Biaya jasa desain dipisahkan dari langganan tools desain/AI (seperti Canva Pro atau Figma), pembelian aset stok/font berbayar, maupun anggaran iklan mandiri bila Anda menjalankan kampanye sendiri.',
+    icon: 'Palette',
   },
   {
     id: 'crm-customer-relationship-solutions',
     number: '06',
-    title: 'Customer Relationship Management (CRM) Solutions',
-    subtitle: 'Organize & Retain',
+    title: 'CRM & Lead Management',
+    subtitle: 'Customer Pipeline',
     shortDescription:
-      'Menata database pelanggan, mengelola Lead Management, dan membangun Sales Pipeline yang rapi melalui sistem CRM dan otomatisasi tindak lanjut.',
+      'Satu tempat rapi untuk mencatat prospek, memantau tahapan penjualan, dan menjadwalkan pengingat tindak lanjut agar calon pembeli tidak terlewat.',
     fullDescription:
-      'Banyak peluang penjualan hilang karena pencatatan calon pelanggan masih tersebar di chat pribadi atau spreadsheet. Kami membantu memilih, mengonfigurasi, dan menghubungkan sistem Customer Relationship Management (CRM) (sistem terpusat untuk mengelola data dan interaksi pelanggan) agar Lead Management, Sales Pipeline, dan komunikasi tindak lanjut berjalan lebih efektif.',
+      'Banyak peluang penjualan hilang karena pencatatan calon pelanggan masih tersebar di chat pribadi atau spreadsheet. Kami membantu memilih, mengonfigurasi, dan menghubungkan sistem Customer Relationship Management (CRM) agar Lead Management, Sales Pipeline, dan komunikasi tindak lanjut berjalan lebih rapi.',
     customerProblems: [
       'Calon pelanggan yang sudah bertanya sering lupa ditindaklanjuti oleh tim',
       'Database pelanggan tidak tertata dan sulit dipilah untuk penawaran ulang',
@@ -417,8 +417,8 @@ export const DELIVERY_MODELS: DeliveryModel[] = [
     examples: [
       'Workflow Automation & AI Integration',
       'CRM & Sales Pipeline Setup',
-      'Digital Marketing & Ads Foundation',
-      'Cross-App System Integration',
+      'Pembuatan Website & Landing Page',
+      'Desain Iklan & Paket Template Promosi',
     ],
     icon: 'Layers',
   },
@@ -428,12 +428,12 @@ export const DELIVERY_MODELS: DeliveryModel[] = [
     name: 'Managed Services',
     subtitle: 'Operate & Optimize Continuously',
     description:
-      'Berbeda dari konsultasi satu kali, layanan ini merupakan pendampingan berkelanjutan berbasis kontrak untuk mengelola, memantau, dan mengoptimalkan sistem maupun operasional digital Anda.',
-    engagementBasis: 'Kontrak pengelolaan berkelanjutan secara berkala sesuai perjanjian.',
+      'Berbeda dari konsultasi satu kali, layanan ini merupakan pendampingan rutin berbasis kontrak untuk pemeliharaan website, pembaruan asisten AI, produksi materi promosi bulanan, maupun pemantauan otomatisasi.',
+    engagementBasis: 'Kontrak pengelolaan rutin per bulan sesuai perjanjian.',
     examples: [
       'Ongoing CRM Operations',
-      'Digital Marketing Management',
-      'Advertising Management & Optimization',
+      'Produksi Materi Promosi & Kalender Konten',
+      'Pemeliharaan Website & Aplikasi Web',
       'Automation Monitoring & Maintenance',
       'Periodic Performance Analytics',
     ],
@@ -518,29 +518,29 @@ export const TECH_ECOSYSTEM_CATEGORIES: TechCategory[] = [
     ],
   },
   {
-    id: 'marketing',
-    category: 'Digital Marketing & Ads',
-    icon: 'Target',
+    id: 'design-assets',
+    category: 'Design & Promo Assets',
+    icon: 'Palette',
     summary:
-      'Kanal Customer Acquisition berbayar dan sistem komunikasi pemasaran terarah yang terhubung dengan pelacakan konversi.',
+      'Perangkat desain visual dan kolaborasi yang umum digunakan untuk memproduksi materi iklan, template sosial, serta dokumen promosi yang mudah diperbarui tim klien.',
     tools: [
       {
-        name: 'Meta Ads',
-        role: 'Social Media Advertising',
+        name: 'Figma',
+        role: 'UI & Ad Layout System',
         description:
-          'Pengelolaan kampanye iklan Facebook dan Instagram yang terarah ke formulir prospek atau WhatsApp.',
+          'Merancang antarmuka website, sistem desain iklan, serta komponen visual promosi yang rapi dan konsisten.',
       },
       {
-        name: 'Google Ads',
-        role: 'Search Advertising',
+        name: 'Canva',
+        role: 'Editable Promo Templates',
         description:
-          'Kampanye pencarian Google untuk menjangkau calon pelanggan yang aktif mencari solusi bisnis Anda.',
+          'Menyiapkan template poster, feed, story, dan carousel yang mudah diubah sendiri oleh tim non-desainer.',
       },
       {
-        name: 'Brevo',
-        role: 'Email Automation',
+        name: 'AI Visual Workflow',
+        role: 'Concept & Asset Exploration',
         description:
-          'Pengiriman email pemasaran tersegmentasi dan otomatisasi tindak lanjut komunikasi pelanggan.',
+          'Mempercepat eksplorasi konsep visual, variasi latar belakang, dan draf pesan promosi sebelum proses finalisasi.',
       },
     ],
   },
@@ -587,14 +587,14 @@ export const THIRD_PARTY_COST_POLICY: TransparencyCostItem[] = [
     label: 'Ongoing Management Fee',
     paidTo: 'Gizen Labs (Kontrak Managed Services)',
     description:
-      'Biaya pengelolaan berkelanjutan untuk Managed Services seperti Advertising Management, pemantauan otomatisasi, dan operasional CRM.',
+      'Biaya pendampingan rutin untuk produksi materi promosi bulanan, pemeliharaan website/asisten AI, pemantauan otomatisasi, dan operasional CRM.',
   },
   {
     id: 'third-party-subscription',
     label: 'Third-Party Software Subscription',
     paidTo: 'Vendor Software (Akun Pelanggan)',
     description:
-      'Biaya berlangganan platform pihak ketiga seperti langganan tools AI, CRM, atau platform otomatisasi dibayarkan sesuai paket vendor pilihan Anda.',
+      'Biaya berlangganan platform pihak ketiga seperti langganan tools AI, CRM, Canva/Figma, atau platform otomatisasi dibayarkan sesuai paket vendor pilihan Anda.',
   },
   {
     id: 'api-usage',
@@ -605,10 +605,10 @@ export const THIRD_PARTY_COST_POLICY: TransparencyCostItem[] = [
   },
   {
     id: 'ad-budget-hosting',
-    label: 'Advertising Budget, Hosting & Domain',
-    paidTo: 'Platform Iklan / Penyedia Layanan',
+    label: 'Hosting, Domain, Aset Stok & Iklan Mandiri',
+    paidTo: 'Penyedia Layanan / Platform Terkait',
     description:
-      'Anggaran iklan Meta Ads atau Google Ads serta biaya domain dan hosting tetap terpisah dan dimiliki atas nama akun bisnis Anda.',
+      'Biaya domain, hosting, lisensi font/foto stok berbayar, serta anggaran iklan mandiri (bila Anda menjalankan iklan sendiri) tetap terpisah atas nama akun bisnis Anda.',
   },
 ];
 
@@ -683,34 +683,34 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     id: 'growth-ops-reporting-demo',
-    title: 'Digital Marketing Operations & Performance Analytics Dashboard',
+    title: 'Ad Visual System & Promotional Content Calendar',
     statusLabel: 'Solution Demonstration',
     isAiProject: true,
-    category: 'Digital Marketing',
+    category: 'Desain Iklan & Materi Promosi',
     clientContext: 'Demonstrasi Sistem untuk Usaha Ritel & Layanan Jasa',
     overview:
-      'Kerangka kerja Digital Marketing yang menggabungkan kalender konten berbantuan AI, struktur kampanye Meta Ads dan Google Ads, serta dashboard Performance Analytics untuk mengevaluasi anggaran iklan.',
+      'Paket sistem desain visual iklan, template media sosial editable, dan kalender konten visual bulanan untuk menjaga konsistensi tampilan promosi tanpa mengelola akun atau anggaran iklan klien.',
     businessChallenge:
-      'Pemilik usaha menjalankan iklan tanpa jadwal konten yang terstruktur dan kesulitan membaca efektivitas biaya iklan terhadap jumlah prospek yang masuk.',
+      'Tim usaha sering kehabisan waktu membuat materi promo baru sehingga tampilan iklan terlihat berbeda-beda dan jadwal publikasi terhenti.',
     proposedSolution:
-      'Menyusun kalender konten terencana, memanfaatkan AI untuk penyusunan variasi materi sesuai profil target audiens, serta menyatukan metrik iklan ke laporan visual Looker Studio.',
-    techUsed: ['Meta Ads Manager', 'Google Ads', 'AI Content Workflow', 'Looker Studio', 'Google Analytics'],
+      'Menyusun panduan warna, tipografi, dan layout utama di Figma/Canva, lalu memproduksi variasi desain iklan siap pakai serta kalender konten visual yang mudah diulang oleh tim internal.',
+    techUsed: ['Figma', 'Canva', 'AI Visual Workflow', 'Brand Style Guide'],
     implementationProcess: [
-      'Penetapan sasaran Customer Acquisition dan segmentasi audiens utama',
-      'Penyusunan alur kerja pembuatan materi konten dan kalender publikasi',
-      'Penghubungan pelacakan konversi ke halaman tujuan atau formulir',
-      'Penyusunan template laporan Performance Analytics mingguan atau bulanan',
+      'Identifikasi pesan promosi utama dan format ukuran kanal yang dibutuhkan',
+      'Penyusunan sistem layout, warna, dan tipografi sesuai identitas merek',
+      'Produksi paket aset visual iklan dan template editable',
+      'Penyusunan kalender konten visual beserta panduan pemakaian singkat',
     ],
     deliverables: [
-      'Digital Marketing Strategy Brief',
-      'Content Calendar Template',
-      'Campaign Structure Setup',
-      'Performance Analytics Dashboard',
+      'Paket Aset Visual Iklan Siap Pakai',
+      'Template Desain Editable (Canva / Figma)',
+      'Kalender Konten Visual Bulanan',
+      'Panduan Ringkas Identitas Visual',
     ],
     results: [
-      'Proses perencanaan dan produksi materi konten menjadi lebih teratur setiap bulan',
-      'Pemilik bisnis dapat membandingkan biaya iklan dan hasil prospek secara transparan',
-      'Evaluasi kampanye dilakukan berbasis data pelacakan, bukan sekadar perkiraan',
+      'Seluruh materi iklan dan postingan promosi memiliki tampilan merek yang seragam',
+      'Tim internal dapat mengganti teks dan foto promo sendiri dalam hitungan menit',
+      'Produksi visual bulanan lebih terjadwal tanpa tergesa-gesa menjelang promo',
     ],
     imageUrl: VISUAL_ASSETS.caseGrowthOps,
     featured: true,
@@ -792,7 +792,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     stage: 'Implementation',
     title: 'Konfigurasi, Integrasi & Pengujian',
     description:
-      'Membangun dan mengonfigurasi sistem, mulai dari Workflow Automation, pengaturan CRM, hingga persiapan kampanye Digital Marketing, yang diikuti pengujian menyeluruh.',
+      'Membangun dan mengonfigurasi sistem, mulai dari website, asisten AI, Workflow Automation, CRM, hingga produksi aset desain iklan dan materi promosi, disertai pengujian menyeluruh.',
     deliverables: ['Configured Business System', 'Validation Test & Documentation'],
     icon: 'Workflow',
   },
@@ -801,16 +801,16 @@ export const PROCESS_STEPS: ProcessStep[] = [
     stage: 'Training & Handover',
     title: 'Pelatihan Tim & Penyerahan Akses',
     description:
-      'Membimbing pemilik bisnis dan tim menggunakan sistem yang telah dibangun, disertai penyerahan panduan operasional serta akses akun penuh.',
+      'Membimbing pemilik bisnis dan tim menggunakan sistem atau template yang telah dibangun, disertai penyerahan panduan operasional serta akses akun penuh.',
     deliverables: ['Team Training Session', 'User Guide & Full Account Access'],
     icon: 'GraduationCap',
   },
   {
     number: '07',
     stage: 'Monitoring & Optimization',
-    title: 'Pemantauan & Optimasi Berkelanjutan',
+    title: 'Pemantauan & Pembaruan Rutin',
     description:
-      'Evaluasi Performance Analytics, penyesuaian kampanye pemasaran dan iklan, atau pemeliharaan otomatisasi secara berkala bagi klien yang memilih model Managed Services.',
+      'Pemeliharaan website, penyesuaian asisten AI, produksi materi promosi baru, atau evaluasi otomatisasi secara berkala bagi klien yang memilih model Managed Services.',
     deliverables: ['Periodic Performance Report', 'Continuous Optimization Plan'],
     icon: 'RefreshCw',
   },
@@ -849,7 +849,7 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
     number: '04',
     title: 'Transparent Fee Structure',
     description:
-      'Consulting Fee, Implementation Fee, dan Ongoing Management Fee dipisahkan secara jelas dari biaya langganan software maupun anggaran iklan Anda.',
+      'Consulting Fee, Implementation Fee, dan Ongoing Management Fee dipisahkan secara jelas dari biaya langganan software, hosting/domain, aset stok berbayar, maupun anggaran iklan mandiri Anda.',
     highlight: 'Pemisahan Biaya Jelas',
     icon: 'ShieldCheck',
   },
@@ -875,7 +875,7 @@ export const WHY_US_PILLARS: WhyUsPillar[] = [
 
 export const ABOUT_PROFILE = {
   introduction:
-    'Gizen Labs adalah mitra solusi AI dan teknologi bisnis yang berfokus membantu pemilik bisnis menerapkan AI, mengelola pemasaran dan iklan, serta mengatur hubungan dengan pelanggan agar bisnis berjalan lebih efektif.',
+    'Gizen Labs membantu pemilik bisnis membangun website dan aplikasi web, menyesuaikan skill serta asisten AI untuk tim, menyiapkan desain iklan dan materi promosi, hingga merapikan alur kerja dan data pelanggan.',
   mission:
     'Menjembatani kesenjangan antara pesatnya perkembangan teknologi AI dengan realitas kebutuhan Business Operations melalui konsultasi yang jujur, implementasi yang praktis, dan pendampingan yang dapat diandalkan.',
   approach:
@@ -883,7 +883,7 @@ export const ABOUT_PROFILE = {
   beliefs: [
     'Teknologi seharusnya menyederhanakan Business Operations, bukan menambah kerumitan baru bagi pemilik usaha.',
     'Pemilihan tools AI dan software harus bebas dari bias vendor dan disesuaikan dengan skala serta anggaran bisnis.',
-    'Pelanggan berhak memegang kendali dan kepemilikan penuh atas akun software, database pelanggan, serta anggaran iklan mereka sendiri.',
+    'Pelanggan berhak memegang kendali dan kepemilikan penuh atas akun software, website, file desain, dan database pelanggan mereka sendiri.',
     'Kejelasan ruang lingkup dan pemisahan biaya jauh lebih penting daripada janji hasil instan yang berlebihan.',
   ],
 };
@@ -894,13 +894,13 @@ export const TARGET_CLIENTS: TargetClientGroup[] = [
     name: 'UMKM & Local Businesses',
     segment: 'Utama',
     description:
-      'Pemilik usaha yang ingin merapikan pencatatan pelanggan, mengurangi tugas admin manual, dan menjaga konsistensi Digital Marketing tanpa harus merekrut tim IT penuh waktu.',
+      'Pemilik usaha yang ingin memiliki website rapi, menyiapkan materi promosi yang konsisten, merapikan pencatatan pelanggan, dan mengurangi tugas admin manual tanpa merekrut tim IT atau desainer penuh waktu.',
     painPoints: [
       'Waktu habis untuk membalas pesan berulang dan merekap pesanan',
       'Belum memiliki pencatatan pelanggan dan sistem tindak lanjut yang rapi',
     ],
     gizenSolution:
-      'AI Consulting untuk memilih tools hemat biaya, konfigurasi CRM dasar, serta Workflow Automation sederhana.',
+      'Pembuatan Website & Aplikasi Web, Desain Iklan & Materi Promosi, konfigurasi CRM dasar, serta Workflow Automation sederhana.',
     icon: 'Store',
   },
   {
@@ -908,13 +908,13 @@ export const TARGET_CLIENTS: TargetClientGroup[] = [
     name: 'Online Business & E-Commerce',
     segment: 'Utama',
     description:
-      'Bisnis penjualan daring yang membutuhkan integrasi alur pesanan, Advertising Management yang terukur, serta komunikasi pelanggan yang lebih responsif.',
+      'Bisnis penjualan daring yang membutuhkan landing page promo, visual iklan dan katalog yang rapi, serta tindak lanjut pelanggan yang lebih cepat.',
     painPoints: [
-      'Kesulitan membaca efektivitas Meta Ads atau Google Ads serta menjaga jadwal konten',
-      'Prospek dari iklan belum tercatat otomatis ke daftar tindak lanjut',
+      'Kesulitan menjaga konsistensi visual promo dan jadwal konten bulanan',
+      'Prospek dari halaman promosi belum tercatat otomatis ke daftar tindak lanjut',
     ],
     gizenSolution:
-      'Digital Marketing dan Advertising Management yang terintegrasi dengan Performance Analytics serta Sales Pipeline CRM.',
+      'Desain Iklan & Materi Promosi beserta kalender konten visual yang terhubung dengan landing page dan Sales Pipeline CRM.',
     icon: 'ShoppingBag',
   },
   {
@@ -996,15 +996,15 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
     icon: 'Workflow',
   },
   {
-    id: 'digital-marketing',
-    name: 'Digital Marketing & Advertising Management',
+    id: 'ad-design-promotional-materials',
+    name: 'Desain Iklan & Materi Promosi',
     description:
-      'Strategi pemasaran digital, pemanfaatan AI untuk produksi konten sesuai merek, dan evaluasi iklan berbasis Performance Analytics.',
+      'Panduan praktis merancang visual iklan, template konten media sosial, dan kalender promosi agar identitas merek tetap konsisten.',
     plannedTopics: [
-      'Menyusun Kalender Konten Berbantuan AI Tanpa Kehilangan Karakter Bisnis',
-      'Cara Membaca Laporan Meta Ads dan Google Ads untuk Pemilik Usaha',
+      'Menyusun Struktur Visual Iklan yang Jelas untuk Bisnis Lokal & UMKM',
+      'Membuat Kalender Konten dan Template Editable agar Tim Hemat Waktu',
     ],
-    icon: 'TrendingUp',
+    icon: 'Palette',
   },
   {
     id: 'crm-customer-management',
@@ -1035,7 +1035,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-1',
     question: 'Apa saja layanan utama yang disediakan Gizen Labs?',
     answer:
-      'Gizen Labs berfokus pada enam solusi utama: Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting & Business Strategy, Workflow Automation & AI Integration, Digital Marketing & Advertising Management, serta Customer Relationship Management (CRM) Solutions untuk membantu bisnis bekerja lebih efektif.',
+      'Gizen Labs berfokus pada enam solusi utama: Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting & Business Strategy, Workflow Automation & AI Integration, Desain Iklan & Materi Promosi, serta CRM & Lead Management.',
     category: 'Umum',
   },
   {
@@ -1061,14 +1061,14 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-5',
-    question: 'Apakah Gizen Labs bisa menangani Digital Marketing dan Advertising Management?',
+    question: 'Apa saja yang termasuk dalam layanan Desain Iklan & Materi Promosi?',
     answer:
-      'Ya. Kami menyediakan layanan Digital Marketing & Advertising Management yang mencakup penyusunan strategi, pembuatan kalender serta materi konten berbantuan AI, pengelolaan Meta Ads dan Google Ads untuk mendukung Customer Acquisition, serta laporan Performance Analytics berkala melalui skema Managed Services.',
+      'Layanan ini mencakup pembuatan aset visual iklan (Feed, Story, Banner Web), poster promo, template carousel editable (Canva atau Figma), slide penawaran, serta kalender konten visual. Fokus kami adalah produksi materi desain, bukan pengelolaan akun atau anggaran kampanye iklan.',
     category: 'Solusi & Layanan',
   },
   {
     id: 'faq-6',
-    question: 'Bagaimana peran Gizen Labs dalam penataan sistem Customer Relationship Management (CRM)?',
+    question: 'Bagaimana peran Gizen Labs dalam penataan sistem CRM & Lead Management?',
     answer:
       'Kami membantu mulai dari pemilihan platform CRM (seperti HubSpot atau Zoho CRM), penataan database pelanggan, perancangan Lead Management dan tahapan Sales Pipeline, hingga otomatisasi pengingat tindak lanjut agar tidak ada prospek yang terlewat.',
     category: 'Solusi & Layanan',
@@ -1077,21 +1077,21 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-7',
     question: 'Platform atau tools AI apa saja yang dapat digunakan?',
     answer:
-      'Gizen Labs menggunakan pendekatan bebas keterikatan vendor sehingga tidak terikat pada satu merek software tertentu. Beberapa contoh platform yang dapat dievaluasi antara lain ChatGPT, Claude, dan Gemini untuk AI; Make, Zapier, dan n8n untuk Workflow Automation; HubSpot dan Zoho CRM untuk CRM; serta Meta Ads, Google Ads, Brevo, Google Analytics, dan Looker Studio untuk Digital Marketing dan Performance Analytics. Penyebutan platform tersebut merupakan contoh teknologi, bukan klaim kemitraan resmi.',
+      'Gizen Labs menggunakan pendekatan bebas keterikatan vendor sehingga tidak terikat pada satu merek software tertentu. Contoh platform yang dapat dievaluasi antara lain ChatGPT, Claude, dan Gemini untuk AI; Make, Zapier, dan n8n untuk Workflow Automation; HubSpot dan Zoho CRM untuk CRM; Figma dan Canva untuk desain iklan & materi promosi; serta Google Analytics dan Looker Studio untuk pelaporan. Penyebutan platform tersebut merupakan contoh teknologi, bukan klaim kemitraan resmi.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-8',
     question: 'Apakah biaya langganan software AI dan platform pihak ketiga dibayar terpisah?',
     answer:
-      'Ya. Consulting Fee, Implementation Fee, maupun Ongoing Management Fee dari Gizen Labs selalu dipisahkan secara jelas dari biaya langganan software pihak ketiga, biaya pemakaian API AI, biaya hosting atau domain, serta anggaran iklan. Dengan pemisahan ini, seluruh komponen biaya dapat Anda tinjau secara transparan.',
+      'Ya. Consulting Fee, Implementation Fee, maupun Ongoing Management Fee dari Gizen Labs selalu dipisahkan secara jelas dari biaya langganan software pihak ketiga (termasuk tools desain/AI), biaya pemakaian API AI, hosting atau domain, aset stok berbayar, serta anggaran iklan mandiri bila Anda beriklan sendiri.',
     category: 'Tools & Biaya',
   },
   {
     id: 'faq-9',
     question: 'Bisakah saya menggunakan akun langganan software milik perusahaan sendiri?',
     answer:
-      'Sangat disarankan. Apabila memungkinkan, akun AI, CRM, platform Workflow Automation, maupun akun iklan dibuat atas nama bisnis Anda sendiri sehingga perusahaan Anda memegang kendali penuh atas akses dan data pelanggan.',
+      'Sangat disarankan. Apabila memungkinkan, akun AI, CRM, platform Workflow Automation, domain, maupun tools desain dibuat atas nama bisnis Anda sendiri sehingga perusahaan Anda memegang kendali penuh atas akses, file, dan data pelanggan.',
     category: 'Tools & Biaya',
   },
   {
@@ -1112,7 +1112,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-12',
     question: 'Apakah tersedia layanan pendampingan jangka panjang melalui Managed Services?',
     answer:
-      'Ya. Untuk kebutuhan pemeliharaan jangka panjang, pemantauan Workflow Automation, pengelolaan CRM harian, atau optimasi Advertising Management dan laporan Performance Analytics berkala, tersedia skema Managed Services berbasis kontrak yang terpisah dari konsultasi satu kali.',
+      'Ya. Untuk kebutuhan pemeliharaan website, pembaruan asisten AI, pemantauan Workflow Automation, pengelolaan CRM harian, atau produksi materi promosi dan kalender konten visual bulanan, tersedia skema Managed Services berbasis kontrak yang terpisah dari konsultasi satu kali.',
     category: 'Proses & Kepemilikan',
   },
   {
@@ -1150,8 +1150,8 @@ export const INTERESTED_SOLUTION_OPTIONS = [
   'Kustomisasi Skill & Asisten AI',
   'AI Consulting & Business Strategy',
   'Workflow Automation & AI Integration',
-  'Digital Marketing & Advertising Management',
-  'Customer Relationship Management (CRM)',
+  'Desain Iklan & Materi Promosi',
+  'CRM & Lead Management',
   'Multiple Solutions',
   'Belum Yakin, Ingin Konsultasi Dulu',
 ] as const;

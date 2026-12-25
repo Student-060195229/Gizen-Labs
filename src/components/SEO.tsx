@@ -13,7 +13,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title,
   description,
-  keywords = 'Pembuatan Website, Aplikasi Web, Kustomisasi Skill AI, Asisten AI, AI Consulting, Business Strategy, Workflow Automation, Digital Marketing, Advertising Management, CRM Solutions, Gizen Labs',
+  keywords = 'Pembuatan Website, Aplikasi Web, Kustomisasi Skill AI, Asisten AI, AI Consulting, Business Strategy, Workflow Automation, Desain Iklan, Materi Promosi, CRM & Lead Management, Gizen Labs',
   path = '',
   image = 'https://lh3.googleusercontent.com/d/1t-6fwei0TZvq0F0tyNO39y1vmXpeLIb_',
   type = 'website',

@@ -99,7 +99,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode }) => {
                   2. Separation of Service Fees &amp; Third-Party Costs
                 </h2>
                 <p>
-                  Biaya jasa Gizen Labs (Consulting Fee, Implementation Fee, maupun Ongoing Management Fee) selalu dipisahkan secara eksplisit dari biaya langganan software pihak ketiga (AI, CRM, Workflow Automation tools), biaya pemakaian API, hosting atau domain, serta advertising budget (Meta Ads / Google Ads) yang dibayarkan langsung oleh pelanggan sesuai tarif penyedia terkait.
+                  Biaya jasa Gizen Labs (Consulting Fee, Implementation Fee, maupun Ongoing Management Fee) selalu dipisahkan secara eksplisit dari biaya langganan software pihak ketiga (termasuk AI, CRM, Workflow Automation, maupun tools desain seperti Canva/Figma), biaya pemakaian API, hosting atau domain, lisensi aset stok berbayar, serta anggaran iklan mandiri bila pelanggan menjalankan kampanye iklan sendiri.
                 </p>
               </div>
 

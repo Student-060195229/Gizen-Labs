@@ -203,18 +203,23 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={accordionContentId}
-                    role="region"
-                    aria-labelledby={accordionHeaderId}
-                    className="px-5 pb-6 sm:px-6 border-t border-[#D8E6E8]/70"
-                  >
-                    <p className="pt-4 text-sm text-[#4F5B66] leading-relaxed whitespace-pre-line">
-                      {item.answer}
-                    </p>
+                <div
+                  id={accordionContentId}
+                  role="region"
+                  aria-labelledby={accordionHeaderId}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
+                  data-open={isOpen}
+                  className="accordion-panel"
+                >
+                  <div className="accordion-inner">
+                    <div className="px-5 pb-6 sm:px-6 border-t border-[#D8E6E8]/70">
+                      <p className="pt-4 text-sm text-[#4F5B66] leading-relaxed whitespace-pre-line">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

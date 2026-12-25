@@ -18,11 +18,10 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
       <div
-        className={`bg-[#0B1E28] text-white rounded-2xl p-8 sm:p-12 lg:p-14 relative overflow-hidden border border-[#1FA6A6]/20 ${
+        className={`bg-[#0B1E28] text-white rounded-2xl p-8 sm:p-12 lg:p-14 relative overflow-hidden ${
           isCentered ? 'text-center' : 'text-left'
         }`}
       >
-        <div className="absolute inset-0 bg-architectural-grid-dark opacity-45 pointer-events-none" />
         <div className={`relative z-10 ${isCentered ? 'max-w-3xl mx-auto' : 'max-w-3xl'}`}>
           <p className="text-xs font-semibold tracking-wide text-[#79B8B2] mb-3">
             {kicker}

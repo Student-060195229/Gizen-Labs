@@ -21,7 +21,7 @@ export const WhyUsPage: React.FC = () => {
       />
 
       <PageHeader
-        kicker="Why Gizen Labs · Our Core Pillars"
+        kicker="Why Gizen Labs"
         title="Business-First Approach, Independent from Vendor Lock-In."
         description="Kami mengutamakan kejelasan ruang lingkup kerja, solusi yang mudah dioperasikan oleh tim Anda, serta pemisahan biaya yang transparan antara jasa profesional dan langganan platform pihak ketiga."
       />
@@ -116,7 +116,7 @@ export const WhyUsPage: React.FC = () => {
               className="bg-white rounded-2xl border border-[#D8E6E8] p-7"
             >
               <span className="font-mono text-xs font-bold text-[#0D7476] block mb-2">
-                Model {model.code} · {model.subtitle}
+                {model.subtitle}
               </span>
               <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2">
                 {model.name}

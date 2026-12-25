@@ -67,8 +67,8 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
 
     const paintStaticGuides = () => {
       if (!bgCtx || width === 0 || height === 0) return;
-      bgCanvas.width = Math.floor(width * dpr);
-      bgCanvas.height = Math.floor(height * dpr);
+      bgCanvas.width = Math.max(1, Math.floor(width * dpr));
+      bgCanvas.height = Math.max(1, Math.floor(height * dpr));
 
       bgCtx.save();
       bgCtx.scale(dpr, dpr);
@@ -179,15 +179,6 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
       }
       bgCtx.globalAlpha = 1;
 
-      // Quiet archival plate labels aligned with bottom registration crosshairs
-      bgCtx.fillStyle = 'rgba(121, 184, 178, 0.42)';
-      bgCtx.font = '500 9.5px "IBM Plex Sans", ui-monospace, monospace';
-      bgCtx.textBaseline = 'middle';
-      bgCtx.fillText('FIG. 01', 30, height - margin + 0.5);
-      bgCtx.textAlign = 'right';
-      bgCtx.fillText('HALFTONE · DOT-MATRIX', width - 30, height - margin + 0.5);
-      bgCtx.textAlign = 'left';
-
       bgCtx.restore();
     };
 
@@ -281,6 +272,17 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
     };
 
     const drawFrame = (now: number) => {
+      if (
+        canvas.width <= 0 ||
+        canvas.height <= 0 ||
+        bgCanvas.width <= 0 ||
+        bgCanvas.height <= 0 ||
+        planetCanvas.width <= 0 ||
+        planetCanvas.height <= 0
+      ) {
+        return;
+      }
+
       const dt = lastDrawTime > 0 ? Math.min(0.1, (now - lastDrawTime) / 1000) : 0;
       lastDrawTime = now;
 
@@ -411,12 +413,15 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) {
+        return;
+      }
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 

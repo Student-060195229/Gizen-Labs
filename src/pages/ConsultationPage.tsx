@@ -58,24 +58,31 @@ const SOLUTION_ALIAS_MAP: Record<string, (typeof INTERESTED_SOLUTION_OPTIONS)[nu
   'otomatisasi ai & integrasi sistem': 'Workflow Automation & AI Integration',
   'otomatisasi ai': 'Workflow Automation & AI Integration',
   'ai automation': 'Workflow Automation & AI Integration',
-  'digital marketing & advertising management': 'Digital Marketing & Advertising Management',
-  'digital marketing & growth operations': 'Digital Marketing & Advertising Management',
-  'digital-marketing-growth-operations': 'Digital Marketing & Advertising Management',
-  'digital marketing ops': 'Digital Marketing & Advertising Management',
-  'digital marketing': 'Digital Marketing & Advertising Management',
-  'advertising management': 'Digital Marketing & Advertising Management',
-  'pemasaran digital & operasional iklan': 'Digital Marketing & Advertising Management',
-  'pemasaran digital': 'Digital Marketing & Advertising Management',
-  'operasional pemasaran': 'Digital Marketing & Advertising Management',
-  'pengelolaan iklan': 'Digital Marketing & Advertising Management',
-  'customer relationship management (crm)': 'Customer Relationship Management (CRM)',
-  'customer relationship management (crm) solutions': 'Customer Relationship Management (CRM)',
-  'crm & customer relationship solutions': 'Customer Relationship Management (CRM)',
-  'crm-customer-relationship-solutions': 'Customer Relationship Management (CRM)',
-  'crm & sales pipeline': 'Customer Relationship Management (CRM)',
-  'crm solutions': 'Customer Relationship Management (CRM)',
-  'solusi crm & hubungan pelanggan': 'Customer Relationship Management (CRM)',
-  'solusi crm': 'Customer Relationship Management (CRM)',
+  'desain iklan & materi promosi': 'Desain Iklan & Materi Promosi',
+  'ad-design-promotional-materials': 'Desain Iklan & Materi Promosi',
+  'desain iklan': 'Desain Iklan & Materi Promosi',
+  'materi promosi': 'Desain Iklan & Materi Promosi',
+  'ad design': 'Desain Iklan & Materi Promosi',
+  'promotional materials': 'Desain Iklan & Materi Promosi',
+  'digital marketing & advertising management': 'Desain Iklan & Materi Promosi',
+  'digital marketing & growth operations': 'Desain Iklan & Materi Promosi',
+  'digital-marketing-growth-operations': 'Desain Iklan & Materi Promosi',
+  'digital marketing ops': 'Desain Iklan & Materi Promosi',
+  'digital marketing': 'Desain Iklan & Materi Promosi',
+  'advertising management': 'Desain Iklan & Materi Promosi',
+  'pemasaran digital & operasional iklan': 'Desain Iklan & Materi Promosi',
+  'pemasaran digital': 'Desain Iklan & Materi Promosi',
+  'operasional pemasaran': 'Desain Iklan & Materi Promosi',
+  'pengelolaan iklan': 'Desain Iklan & Materi Promosi',
+  'crm & lead management': 'CRM & Lead Management',
+  'customer relationship management (crm)': 'CRM & Lead Management',
+  'customer relationship management (crm) solutions': 'CRM & Lead Management',
+  'crm & customer relationship solutions': 'CRM & Lead Management',
+  'crm-customer-relationship-solutions': 'CRM & Lead Management',
+  'crm & sales pipeline': 'CRM & Lead Management',
+  'crm solutions': 'CRM & Lead Management',
+  'solusi crm & hubungan pelanggan': 'CRM & Lead Management',
+  'solusi crm': 'CRM & Lead Management',
   'multiple solutions': 'Multiple Solutions',
   'beberapa solusi sekaligus': 'Multiple Solutions',
   'not sure yet': 'Belum Yakin, Ingin Konsultasi Dulu',
@@ -158,16 +165,16 @@ export const ConsultationPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28 pb-20">
       <SEO
-        title="Schedule Consultation | Website, Skill AI, Marketing & CRM | Gizen Labs"
-        description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan kebutuhan Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, atau CRM."
-        keywords="Schedule Consultation, Pembuatan Website, Kustomisasi Skill AI, Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, CRM Solutions, Gizen Labs"
+        title="Schedule Consultation | Website, Skill AI, Desain Iklan & CRM | Gizen Labs"
+        description="Jadwalkan konsultasi awal bersama Gizen Labs untuk memetakan kebutuhan Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, atau CRM & Lead Management."
+        keywords="Schedule Consultation, Pembuatan Website, Kustomisasi Skill AI, Asisten AI, AI Consulting, Workflow Automation, Desain Iklan, Materi Promosi, CRM & Lead Management, Gizen Labs"
         path="/konsultasi-proyek"
       />
 
       <PageHeader
-        kicker="Schedule Consultation · Initial Business Assessment"
+        kicker="Schedule Consultation"
         title="Understand Your Business Needs Before Defining the Solution."
-        description="Konsultasi awal bertujuan memahami proses kerja, tantangan operasional, pemasaran dan iklan, serta hubungan pelanggan agar rekomendasi solusi benar-benar efektif."
+        description="Konsultasi awal bertujuan memahami proses kerja, kebutuhan website atau asisten AI, materi promosi, serta pengelolaan data pelanggan Anda."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -472,7 +479,7 @@ export const ConsultationPage: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, currentTools: e.target.value })
                       }
-                      placeholder="Contoh: WhatsApp Business, Google Workspace, Excel, Meta Ads, belum pakai CRM"
+                      placeholder="Contoh: WhatsApp Business, Google Workspace, Excel, Canva, Figma, belum pakai CRM"
                       className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
                     />
                   </div>
@@ -618,7 +625,7 @@ export const ConsultationPage: React.FC = () => {
                       Business Assessment &amp; Solution Fit
                     </span>
                     <span className="text-[#D8E6E8]/85">
-                      Menentukan apakah kebutuhan Anda paling tepat ditangani melalui Pembuatan Website &amp; Aplikasi Web, Kustomisasi Skill &amp; Asisten AI, AI Consulting, Workflow Automation, Digital Marketing, atau CRM.
+                      Menentukan apakah kebutuhan Anda paling tepat ditangani melalui Pembuatan Website &amp; Aplikasi Web, Kustomisasi Skill &amp; Asisten AI, AI Consulting, Workflow Automation, Desain Iklan &amp; Materi Promosi, atau CRM &amp; Lead Management.
                     </span>
                   </div>
                 </div>
@@ -663,7 +670,7 @@ export const ConsultationPage: React.FC = () => {
                     Pemisahan Biaya yang Jelas
                   </span>
                   <span>
-                    Biaya jasa Gizen Labs selalu dipisahkan dari biaya langganan platform pihak ketiga, pemakaian API, hosting/domain, serta budget iklan Anda.
+                    Biaya jasa Gizen Labs selalu dipisahkan dari biaya langganan platform pihak ketiga (AI, CRM, Canva/Figma), pemakaian API, hosting/domain, aset stok berbayar, maupun anggaran iklan mandiri Anda.
                   </span>
                 </div>
               </div>

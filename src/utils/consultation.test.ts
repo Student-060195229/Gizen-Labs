@@ -197,3 +197,51 @@ test('consultation summary handles Pembuatan Website & Aplikasi Web and Kustomis
   });
   assert.match(aiSkillSummary, /Solusi Diminati: Kustomisasi Skill & Asisten AI/);
 });
+
+test('consultation summary and filterCaseStudies handle Desain Iklan & Materi Promosi and CRM & Lead Management', () => {
+  const adDesignSummary = formatConsultationSummary({
+    fullName: 'Siti Aminah',
+    businessName: 'Aminah Bakery',
+    businessType: 'UMKM & Local Businesses',
+    email: 'siti@aminahbakery.id',
+    whatsapp: '081234001122',
+    mainChallenge: 'Butuh paket desain visual iklan dan template promo bulanan.',
+    interestedSolution: 'Desain Iklan & Materi Promosi',
+    currentTools: 'Canva, Instagram',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: 'Segera (1-2 Minggu)',
+    additionalInfo: '',
+  });
+  assert.match(adDesignSummary, /Solusi Diminati: Desain Iklan & Materi Promosi/);
+
+  const crmSummary = formatConsultationSummary({
+    fullName: 'Raka Pratama',
+    businessName: 'Pratama Jasa',
+    businessType: 'Service Businesses & Organizations',
+    email: 'raka@pratamajasa.id',
+    whatsapp: '081255667788',
+    mainChallenge: 'Banyak chat prospek terlewat tanpa tindak lanjut.',
+    interestedSolution: 'CRM & Lead Management',
+    currentTools: 'WhatsApp Business, Excel',
+    estimatedBudget: 'Menyesuaikan Hasil Business Assessment',
+    expectedTimeline: 'Terjadwal (2-4 Minggu)',
+    additionalInfo: '',
+  });
+  assert.match(crmSummary, /Solusi Diminati: CRM & Lead Management/);
+
+  const designCases = filterCaseStudies(
+    [
+      ...SAMPLE_CASES,
+      {
+        ...SAMPLE_CASES[0],
+        id: 'c3',
+        title: 'Ad Visual System',
+        category: 'Desain Iklan & Materi Promosi',
+      },
+    ],
+    'Desain Iklan & Materi Promosi'
+  );
+  assert.equal(designCases.length, 1);
+  assert.equal(designCases[0].category, 'Desain Iklan & Materi Promosi');
+});
+
