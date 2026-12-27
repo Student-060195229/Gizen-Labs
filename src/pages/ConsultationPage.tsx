@@ -104,6 +104,18 @@ const TIMELINE_OPTIONS = [
   'Bertahap (1-3 Bulan)',
 ] as const;
 
+const REQUIRED_FIELD_ORDER: Array<{
+  key: keyof ConsultationFormInput;
+  inputId: string;
+  wrapperId: string;
+}> = [
+  { key: 'fullName', inputId: 'consult-full-name', wrapperId: 'field-full-name' },
+  { key: 'businessName', inputId: 'consult-business-name', wrapperId: 'field-business-name' },
+  { key: 'email', inputId: 'consult-email', wrapperId: 'field-email' },
+  { key: 'whatsapp', inputId: 'consult-whatsapp', wrapperId: 'field-whatsapp' },
+  { key: 'mainChallenge', inputId: 'consult-challenge', wrapperId: 'field-challenge' },
+];
+
 export const ConsultationPage: React.FC = () => {
   const [searchParams] = useSearchParams();
 
@@ -143,11 +155,43 @@ export const ConsultationPage: React.FC = () => {
     }
   }, [searchParams]);
 
+  const focusAndScrollToFirstError = (validationErrors: Record<string, string>) => {
+    const firstInvalid = REQUIRED_FIELD_ORDER.find(
+      ({ key }) => Boolean(validationErrors[key])
+    );
+    if (!firstInvalid) return;
+
+    window.requestAnimationFrame(() => {
+      const inputEl = document.getElementById(firstInvalid.inputId);
+      const wrapperEl = document.getElementById(firstInvalid.wrapperId) || inputEl;
+      if (!wrapperEl) return;
+
+      const headerEl = document.querySelector('header');
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 72;
+      const offsetBuffer = 24;
+      const rect = wrapperEl.getBoundingClientRect();
+      const targetTop = Math.max(0, window.scrollY + rect.top - headerHeight - offsetBuffer);
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+
+      if (inputEl instanceof HTMLElement) {
+        inputEl.focus({ preventScroll: true });
+      }
+    });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const result = validateConsultationForm(formData);
     if (!result.valid) {
       setErrors(result.errors);
+      focusAndScrollToFirstError(result.errors);
       return;
     }
     setErrors({});
@@ -261,7 +305,7 @@ export const ConsultationPage: React.FC = () => {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {/* Row 1: Full Name & Business Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
+                    <div id="field-full-name" className="scroll-mt-28">
                       <label
                         htmlFor="consult-full-name"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
@@ -278,17 +322,24 @@ export const ConsultationPage: React.FC = () => {
                         }}
                         placeholder="Nama lengkap Anda"
                         aria-invalid={Boolean(errors.fullName)}
-                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                        aria-describedby={errors.fullName ? 'consult-error-fullName' : undefined}
+                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476] ${
+                          errors.fullName ? 'border-red-600' : 'border-[#D8E6E8]'
+                        }`}
                       />
                       {errors.fullName && (
-                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <p
+                          id="consult-error-fullName"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-700 flex items-center gap-1"
+                        >
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.fullName}</span>
                         </p>
                       )}
                     </div>
 
-                    <div>
+                    <div id="field-business-name" className="scroll-mt-28">
                       <label
                         htmlFor="consult-business-name"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
@@ -309,10 +360,19 @@ export const ConsultationPage: React.FC = () => {
                         }}
                         placeholder="Nama usaha / perusahaan / organisasi"
                         aria-invalid={Boolean(errors.businessName)}
-                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                        aria-describedby={
+                          errors.businessName ? 'consult-error-businessName' : undefined
+                        }
+                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476] ${
+                          errors.businessName ? 'border-red-600' : 'border-[#D8E6E8]'
+                        }`}
                       />
                       {errors.businessName && (
-                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <p
+                          id="consult-error-businessName"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-700 flex items-center gap-1"
+                        >
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.businessName}</span>
                         </p>
@@ -348,7 +408,7 @@ export const ConsultationPage: React.FC = () => {
                       </select>
                     </div>
 
-                    <div>
+                    <div id="field-email" className="scroll-mt-28">
                       <label
                         htmlFor="consult-email"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
@@ -365,10 +425,17 @@ export const ConsultationPage: React.FC = () => {
                         }}
                         placeholder="anda@perusahaan.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                        aria-describedby={errors.email ? 'consult-error-email' : undefined}
+                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476] ${
+                          errors.email ? 'border-red-600' : 'border-[#D8E6E8]'
+                        }`}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <p
+                          id="consult-error-email"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-700 flex items-center gap-1"
+                        >
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.email}</span>
                         </p>
@@ -378,7 +445,7 @@ export const ConsultationPage: React.FC = () => {
 
                   {/* Row 3: WhatsApp Number & Interested Solution */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
+                    <div id="field-whatsapp" className="scroll-mt-28">
                       <label
                         htmlFor="consult-whatsapp"
                         className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
@@ -395,10 +462,17 @@ export const ConsultationPage: React.FC = () => {
                         }}
                         placeholder="081234567890"
                         aria-invalid={Boolean(errors.whatsapp)}
-                        className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                        aria-describedby={errors.whatsapp ? 'consult-error-whatsapp' : undefined}
+                        className={`w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#F7FAFB] border text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476] ${
+                          errors.whatsapp ? 'border-red-600' : 'border-[#D8E6E8]'
+                        }`}
                       />
                       {errors.whatsapp && (
-                        <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                        <p
+                          id="consult-error-whatsapp"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-700 flex items-center gap-1"
+                        >
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.whatsapp}</span>
                         </p>
@@ -433,7 +507,7 @@ export const ConsultationPage: React.FC = () => {
                   </div>
 
                   {/* Row 4: Main Business Challenge */}
-                  <div>
+                  <div id="field-challenge" className="scroll-mt-28">
                     <label
                       htmlFor="consult-challenge"
                       className="block text-xs font-bold text-[#0F3D4E] mb-1.5"
@@ -454,10 +528,19 @@ export const ConsultationPage: React.FC = () => {
                       }}
                       placeholder="Contoh: Kami belum memiliki website bisnis yang rapi, atau tim kami ingin asisten AI khusus agar jawaban CS dan rekap laporan lebih cepat."
                       aria-invalid={Boolean(errors.mainChallenge)}
-                      className="w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                      aria-describedby={
+                        errors.mainChallenge ? 'consult-error-mainChallenge' : undefined
+                      }
+                      className={`w-full px-4 py-3 rounded-lg bg-[#F7FAFB] border text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476] ${
+                        errors.mainChallenge ? 'border-red-600' : 'border-[#D8E6E8]'
+                      }`}
                     />
                     {errors.mainChallenge && (
-                      <p className="mt-1 text-xs text-red-700 flex items-center gap-1">
+                      <p
+                        id="consult-error-mainChallenge"
+                        role="alert"
+                        className="mt-1.5 text-xs text-red-700 flex items-center gap-1"
+                      >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>{errors.mainChallenge}</span>
                       </p>

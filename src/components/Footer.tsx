@@ -134,7 +134,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Quiet Legal Bottom Bar (padded away from floating WhatsApp button) */}
-        <div className="pt-8 pr-14 sm:pr-36 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8E6E8]/65">
+        <div className="pt-8 pr-14 sm:pr-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8E6E8]/65">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} Gizen Labs. Madiun, Jawa Timur, Indonesia
           </p>
