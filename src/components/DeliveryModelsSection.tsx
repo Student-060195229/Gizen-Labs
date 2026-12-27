@@ -12,59 +12,63 @@ export const DeliveryModelsSection: React.FC<DeliveryModelsSectionProps> = ({
   compact = false,
 }) => {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {/* Open architectural 3-column process diagram (no rounded card wrappers) */}
       <div className="relative">
-        {/* Elegant horizontal timeline connector on desktop */}
+        {/* Continuous top datum line connecting all stages on desktop */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-gradient-to-r from-[#D8E6E8] via-[#1FA6A6]/45 to-[#D8E6E8]"
+          className="hidden lg:block absolute top-[18px] left-0 right-0 h-px bg-[#161E24]/15"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 relative z-10">
           {DELIVERY_MODELS.map((model, index) => (
-            <Reveal key={model.id} delay={index * 80}>
-              <div className="group h-full flex flex-col justify-between rounded-2xl card-studio-light p-6 sm:p-7">
+            <Reveal key={model.id} delay={index * 60}>
+              <div className="h-full flex flex-col justify-between pt-1 lg:pt-0">
                 <div>
-                  {/* Stage Header: Numbered Node + Icon */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-3">
-                      <span className="w-11 h-11 rounded-xl bg-[#0C1D28] text-[#5EEAD4] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] font-mono font-bold text-sm tabular-nums flex items-center justify-center transition-transform duration-250 group-hover:scale-105">
+                  {/* Stage marker sitting on the horizontal process rule */}
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b divider-hairline lg:border-b-0 lg:pb-0">
+                    <div className="inline-flex items-center gap-3 lg:bg-light-paper lg:pr-4">
+                      <span className="w-9 h-9 rounded-md bg-[#091822] text-[#55C9C0] font-mono font-semibold text-xs tabular-nums flex items-center justify-center">
                         0{index + 1}
                       </span>
-                      <span className="text-xs font-semibold text-[#0D7476]">
+                      <span className="font-mono text-[11px] text-[#0D7476] uppercase tracking-wider">
                         Tahap {model.code}
                       </span>
                     </div>
 
-                    <div className="w-9 h-9 rounded-lg bg-white border border-[#D8E6E8] flex items-center justify-center text-[#0D7476]">
+                    <div className="lg:bg-light-paper lg:pl-3 text-[#0D7476]">
                       <IconRenderer name={model.icon} className="w-4 h-4" />
                     </div>
                   </div>
 
-                  <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-1">
+                  <h3 className="text-xl font-bold text-[#0F3D4E] tracking-tight mb-1">
                     {model.name}
                   </h3>
-                  <p className="text-xs font-semibold text-[#0D7476] mb-3.5">
+                  <p className="text-xs font-semibold text-[#0D7476] mb-4">
                     {model.subtitle}
                   </p>
 
                   {!compact && (
-                    <p className="text-sm text-[#4F5B66] leading-relaxed mb-4">
+                    <p className="text-sm text-[#4D575E] leading-relaxed mb-5 max-w-prose">
                       {model.description}
                     </p>
                   )}
 
-                  <ul className="space-y-2 text-xs sm:text-[13px] text-[#17202A] mb-6 pt-4 border-t border-[#D8E6E8]/80">
+                  <ul className="space-y-2.5 text-[13px] text-[#161E24] mb-6 pt-4 border-t divider-hairline">
                     {model.examples.slice(0, compact ? 3 : model.examples.length).map((ex) => (
-                      <li key={ex} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#0D7476] shrink-0 mt-0.5" aria-hidden="true" />
+                      <li key={ex} className="flex items-start gap-2.5">
+                        <Check
+                          className="w-3.5 h-3.5 text-[#0D7476] shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
                         <span className="leading-snug">{ex}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <p className="pt-4 border-t border-[#D8E6E8]/80 text-xs text-[#4F5B66] leading-relaxed">
+                <p className="pt-4 border-t divider-hairline text-xs text-[#4D575E] leading-relaxed">
                   {model.engagementBasis}
                 </p>
               </div>
@@ -73,9 +77,11 @@ export const DeliveryModelsSection: React.FC<DeliveryModelsSectionProps> = ({
         </div>
       </div>
 
-      <p className="text-xs sm:text-[13px] text-[#4F5B66] leading-relaxed max-w-3xl">
-        <strong className="text-[#0F3D4E]">Fleksibel sesuai tahap bisnis:</strong>{' '}
-        Mulai dari sesi <strong>Consulting</strong> satu kali, lanjut ke <strong>Implementation</strong> berbasis ruang lingkup, atau pendampingan rutin lewat <strong>Managed Services</strong>.
+      <p className="text-[13px] text-[#4D575E] leading-relaxed max-w-3xl pt-2">
+        <strong className="text-[#0F3D4E] font-semibold">Fleksibel sesuai tahap bisnis:</strong>{' '}
+        Mulai dari sesi <strong className="font-semibold text-[#161E24]">Consulting</strong> satu kali, lanjut ke{' '}
+        <strong className="font-semibold text-[#161E24]">Implementation</strong> berbasis ruang lingkup, atau pendampingan rutin lewat{' '}
+        <strong className="font-semibold text-[#161E24]">Managed Services</strong>.
       </p>
     </div>
   );

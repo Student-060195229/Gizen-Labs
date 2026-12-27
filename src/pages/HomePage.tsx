@@ -9,6 +9,7 @@ import {
 import { CaseStudyItem } from '../types';
 import { WelcomeInteractiveHero } from '../components/WelcomeInteractiveHero';
 import { ServiceVisual } from '../components/ServiceVisuals';
+import { CaseStudyPreview } from '../components/CaseStudyPreviews';
 import { DeliveryModelsSection } from '../components/DeliveryModelsSection';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
@@ -16,17 +17,10 @@ import { Reveal } from '../components/Reveal';
 import { SEO } from '../components/SEO';
 import {
   ArrowRight,
-  Clock,
-  Palette,
-  MessageSquareOff,
-  Globe,
-  Bot,
   Briefcase,
   Cpu,
   Server,
 } from 'lucide-react';
-
-const PROBLEM_ICONS = [Clock, Palette, MessageSquareOff, Globe, Bot];
 
 const COST_SEPARATION_POINTS = [
   {
@@ -34,14 +28,14 @@ const COST_SEPARATION_POINTS = [
     icon: Briefcase,
     title: 'Biaya Jasa Gizen Labs',
     note: 'Dibayarkan ke Gizen Labs',
-    desc: 'Konsultasi, pembuatan website/asisten AI/desain promosi, atau pendampingan rutin sesuai ruang lingkup yang disepakati.',
+    desc: 'Konsultasi, pembuatan website, kustomisasi asisten AI, desain materi promosi, atau pendampingan rutin sesuai ruang lingkup yang disepakati.',
   },
   {
     code: '02',
     icon: Cpu,
     title: 'Langganan Tools & API',
     note: 'Dibayarkan ke penyedia software',
-    desc: 'Biaya akun AI, CRM, Canva/Figma, otomatisasi, atau token API dibayar langsung atas nama akun bisnis Anda.',
+    desc: 'Biaya akun AI, CRM, Canva/Figma, otomatisasi, atau token API dibayar langsung atas nama akun bisnis Anda tanpa mark-up tersembunyi.',
   },
   {
     code: '03',
@@ -52,14 +46,6 @@ const COST_SEPARATION_POINTS = [
   },
 ];
 
-// Asymmetric bento column widths for Row 2 & 3 so the layout avoids uniform grids
-const BENTO_SPAN_MAP: Record<number, string> = {
-  0: 'lg:col-span-7',
-  1: 'lg:col-span-5',
-  2: 'lg:col-span-5',
-  3: 'lg:col-span-7',
-};
-
 export const HomePage: React.FC = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudyItem | null>(null);
 
@@ -67,7 +53,7 @@ export const HomePage: React.FC = () => {
   const additionalServices = CORE_SERVICES.slice(2);
 
   return (
-    <div className="min-h-screen bg-[#F7F8F6] text-[#17202A]">
+    <div className="min-h-screen bg-light-warm text-[#161E24]">
       <SEO
         title="Gizen Labs | AI & Business Solutions Partner"
         description={COMPANY_DETAILS.positioning}
@@ -93,93 +79,82 @@ export const HomePage: React.FC = () => {
         }}
       />
 
-      {/* 1. Immersive AI Studio Hero */}
+      {/* 1. Editorial Studio Hero */}
       <WelcomeInteractiveHero />
 
-      {/* 2. Business Challenges - Editorial Asymmetric Rhythm on Warm Paper */}
-      <section className="py-20 sm:py-24 bg-light-paper border-b divider-hairline">
+      {/* 2. Tantangan Operasional - Sticky Intro + Open Ruled List (No Cards) */}
+      <section className="py-20 sm:py-28 bg-light-paper border-b divider-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-              <p className="text-xs font-semibold text-[#0D7476] mb-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D7476] mb-3.5">
                 Tantangan Operasional
               </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance mb-4">
+              <h2 className="text-3xl sm:text-[34px] font-bold text-[#0F3D4E] tracking-tight leading-[1.15] text-balance mb-4">
                 Hambatan yang Paling Sering Menyita Waktu Tim.
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#4B5660] leading-relaxed mb-7">
-                Fokus pada masalah nyata sehari-hari: input data manual, materi promosi tertunda, hingga chat calon pelanggan yang lupa dibalas.
+              <p className="text-sm sm:text-[15px] text-[#4D575E] leading-relaxed mb-7 max-w-sm">
+                Kami mulai dari masalah kerja nyata: pencatatan manual, materi promosi yang tertunda, hingga chat calon pelanggan yang terlewat.
               </p>
               <Link
                 to="/konsultasi-proyek"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] transition-colors duration-200"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] hover:text-[#0D7476] transition-colors duration-200"
               >
                 <span>Diskusikan Hambatan Anda</span>
                 <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </Reveal>
 
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              {BUSINESS_PROBLEMS.map((problem, index) => {
-                const Icon = PROBLEM_ICONS[index % PROBLEM_ICONS.length];
-                const isLead = index === 0;
-                return (
-                  <Reveal
-                    key={problem.id}
-                    delay={index * 50}
-                    className={isLead ? 'sm:col-span-2' : ''}
+            <div className="lg:col-span-8 border-t border-[#161E24]/10 divide-y divide-[#161E24]/10">
+              {BUSINESS_PROBLEMS.map((problem, index) => (
+                <Reveal key={problem.id} delay={index * 40}>
+                  <Link
+                    to={`/solutions#${problem.solutionId}`}
+                    className="group py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start hover:bg-[#F6F5F2]/70 transition-colors duration-200 -mx-3 px-3 rounded-sm"
                   >
-                    <Link
-                      to={`/solutions#${problem.solutionId}`}
-                      className="group h-full flex flex-col justify-between rounded-2xl card-studio-light p-6 sm:p-7"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <span className="w-10 h-10 rounded-xl bg-[#F4F7F6] border border-[#D7E1E2] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex items-center justify-center text-[#0D7476] transition-transform duration-250 group-hover:scale-105">
-                            <Icon className="w-4 h-4" />
-                          </span>
-                          <span className="font-mono text-xs font-semibold text-[#4B5660]/70 tabular-nums">
-                            {problem.number}
-                          </span>
-                        </div>
-                        <h3
-                          className={`font-heading font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2 leading-snug transition-colors duration-200 ${
-                            isLead ? 'text-xl sm:text-2xl' : 'text-lg'
-                          }`}
-                        >
-                          {problem.title}
-                        </h3>
-                        <p className="text-sm text-[#4B5660] leading-relaxed mb-5">
-                          {problem.description}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D7476] group-hover:text-[#0F3D4E] transition-colors duration-200">
+                    <div className="sm:col-span-1 pt-0.5">
+                      <span className="font-mono text-xs text-[#0D7476] tabular-nums">
+                        {problem.number}
+                      </span>
+                    </div>
+
+                    <div className="sm:col-span-7 space-y-1.5">
+                      <h3 className="text-lg sm:text-[19px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] leading-snug tracking-tight transition-colors duration-200">
+                        {problem.title}
+                      </h3>
+                      <p className="text-sm text-[#4D575E] leading-relaxed max-w-xl">
+                        {problem.description}
+                      </p>
+                    </div>
+
+                    <div className="sm:col-span-4 sm:text-right sm:pt-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D7476] group-hover:text-[#0F3D4E] transition-colors duration-200">
                         <span>{problem.recommendedSolution}</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
-                    </Link>
-                  </Reveal>
-                );
-              })}
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Core Solutions - Dark Titanium Flagships + Asymmetric Bento Showcase */}
-      <section className="py-20 sm:py-24 bg-light-warm border-b divider-hairline">
+      {/* 3. Layanan Utama - 2 Dark Editorial Flagships + 4 Alternating Open Split Rows */}
+      <section className="py-20 sm:py-28 bg-light-warm border-b divider-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-3">
-                  Core Solutions
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D7476] mb-3.5">
+                  Layanan Utama
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] mb-3 text-balance">
-                  Solusi Teknologi untuk Operasional &amp; Pertumbuhan Bisnis.
+                <h2 className="text-3xl sm:text-[38px] font-bold text-[#0F3D4E] tracking-tight leading-[1.12] mb-3 text-balance">
+                  Solusi Digital &amp; AI yang Langsung Terpakai di Operasional.
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4B5660] leading-relaxed">
-                  Dari website konversi hingga kustomisasi asisten AI, setiap layanan dirancang praktis dan bebas keterikatan vendor.{' '}
+                <p className="text-sm sm:text-[15px] text-[#4D575E] leading-relaxed max-w-xl">
+                  Dari pembuatan website hingga penataan asisten AI, setiap layanan dirancang sesuai alur kerja tim Anda tanpa mengikat pada satu vendor.{' '}
                   <Link
                     to="/about"
                     className="font-semibold text-[#0D7476] hover:text-[#0F3D4E] underline underline-offset-4 transition-colors duration-200"
@@ -191,47 +166,47 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/solutions"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
               >
-                <span>Semua Solusi &amp; Hasil Kerja</span>
+                <span>Semua Layanan &amp; Rincian</span>
                 <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
-          {/* Row 1: Two Flagship Dark Titanium Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 mb-6 sm:mb-7">
+          {/* Flagship Pair: 2 Large Dark Editorial Showcases */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-16 sm:mb-20">
             {featuredServices.map((service, index) => (
-              <Reveal key={service.id} delay={index * 70}>
-                <article className="group h-full rounded-2xl card-titanium p-5 sm:p-6 flex flex-col justify-between text-white">
+              <Reveal key={service.id} delay={index * 60}>
+                <article className="group h-full rounded-md surface-dark-editorial p-6 sm:p-7 flex flex-col justify-between text-white">
                   <div>
-                    <div className="mb-6 rounded-xl ring-1 ring-white/10 overflow-hidden">
+                    <div className="mb-7">
                       <ServiceVisual serviceId={service.id} />
                     </div>
 
-                    <div className="px-1">
-                      <div className="flex items-center gap-2 text-xs font-semibold mb-2.5">
-                        <span className="font-mono text-[#5EEAD4] tabular-nums">
-                          {service.number}
-                        </span>
-                        <span aria-hidden="true" className="text-white/25">·</span>
-                        <span className="text-[#99F6E4]/85">Layanan Unggulan</span>
-                      </div>
-
-                      <h3 className="font-heading text-2xl sm:text-[26px] font-extrabold text-white group-hover:text-[#99F6E4] mb-2.5 leading-snug transition-colors duration-200">
-                        {service.title}
-                      </h3>
-
-                      <p className="text-sm sm:text-[15px] text-[#C8DBE0] leading-relaxed mb-6">
-                        {service.shortDescription}
-                      </p>
+                    <div className="flex items-center gap-2.5 text-xs mb-3">
+                      <span className="font-mono text-[#55C9C0] tabular-nums">
+                        {service.number}
+                      </span>
+                      <span aria-hidden="true" className="text-white/25">·</span>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#B6D4D2]">
+                        Layanan Utama
+                      </span>
                     </div>
+
+                    <h3 className="text-2xl sm:text-[26px] font-bold text-white group-hover:text-[#9BC4C0] mb-3 leading-snug tracking-tight transition-colors duration-200">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-[15px] text-[#C5D5D8] leading-relaxed mb-7 max-w-lg">
+                      {service.shortDescription}
+                    </p>
                   </div>
 
-                  <div className="px-1 pt-4 border-t border-white/10">
+                  <div className="pt-4 border-t border-white/10">
                     <Link
                       to={`/solutions#${service.id}`}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#5EEAD4] group-hover:text-white transition-colors duration-200"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#55C9C0] group-hover:text-white transition-colors duration-200"
                     >
                       <span>Detail Layanan</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -242,70 +217,79 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          {/* Row 2 & 3: Asymmetric 7/5 & 5/7 Bento Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
-            {additionalServices.map((service, index) => (
-              <Reveal
-                key={service.id}
-                delay={index * 60}
-                className={BENTO_SPAN_MAP[index] ?? 'lg:col-span-6'}
-              >
-                <article className="group h-full rounded-2xl card-studio-light p-5 sm:p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="mb-5">
-                      <ServiceVisual serviceId={service.id} />
-                    </div>
-
-                    <div className="px-1">
-                      <div className="flex items-center gap-2 text-xs text-[#0D7476] font-semibold mb-2">
-                        <span className="font-mono tabular-nums">{service.number}</span>
-                        <span aria-hidden="true" className="text-[#0D7476]/35">·</span>
-                        <span>{service.subtitle}</span>
+          {/* Remaining 4 Services: Alternating Open Editorial Split Rows (No Card Grid) */}
+          <div className="border-t border-[#161E24]/10 divide-y divide-[#161E24]/10">
+            {additionalServices.map((service, index) => {
+              const visualOnLeft = index % 2 === 1;
+              return (
+                <Reveal key={service.id} delay={40}>
+                  <article className="group py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    <div
+                      className={`lg:col-span-5 space-y-4 ${
+                        visualOnLeft ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 text-xs">
+                        <span className="font-mono text-[#0D7476] tabular-nums">
+                          {service.number}
+                        </span>
+                        <span aria-hidden="true" className="text-[#161E24]/25">·</span>
+                        <span className="text-[#4D575E] font-medium">
+                          {service.subtitle}
+                        </span>
                       </div>
 
-                      <h3 className="font-heading text-xl sm:text-[22px] font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2 leading-snug transition-colors duration-200">
+                      <h3 className="text-2xl sm:text-[26px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] leading-snug tracking-tight transition-colors duration-200 text-balance">
                         {service.title}
                       </h3>
 
-                      <p className="text-sm text-[#4B5660] leading-relaxed mb-5">
+                      <p className="text-sm sm:text-[15px] text-[#4D575E] leading-relaxed max-w-md">
                         {service.shortDescription}
                       </p>
-                    </div>
-                  </div>
 
-                  <div className="px-1 pt-4 border-t divider-hairline">
-                    <Link
-                      to={`/solutions#${service.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
+                      <div className="pt-2">
+                        <Link
+                          to={`/solutions#${service.id}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] group-hover:text-[#0D7476] transition-colors duration-200"
+                        >
+                          <span>Detail Layanan</span>
+                          <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`lg:col-span-7 ${
+                        visualOnLeft ? 'lg:order-1' : 'lg:order-2'
+                      }`}
                     >
-                      <span>Detail Layanan</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                      <ServiceVisual serviceId={service.id} />
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. Process Timeline - Consulting -> Implementation -> Managed Services */}
-      <section className="py-20 sm:py-24 bg-light-paper border-b divider-hairline">
+      {/* 4. Proses Kerja - Open 3-Column Architectural Diagram */}
+      <section className="py-20 sm:py-28 bg-light-paper border-b divider-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D7476] mb-3.5">
                   Proses Kerja
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance">
+                <h2 className="text-3xl sm:text-[36px] font-bold text-[#0F3D4E] tracking-tight leading-[1.15] text-balance">
                   Consulting, Implementation, dan Managed Services.
                 </h2>
               </div>
 
               <Link
                 to="/how-we-work"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
               >
                 <span>Selengkapnya di Cara Kerja</span>
                 <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
@@ -317,26 +301,26 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Case Studies - Visual-Dominant Studio Mockups (Concise Initial View) */}
-      <section className="py-20 sm:py-24 bg-light-warm border-b divider-hairline">
+      {/* 5. Portofolio & Studi Kasus - Spacious Deliverable Previews */}
+      <section className="py-20 sm:py-28 bg-light-warm border-b divider-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-3">
-                  Case Studies
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D7476] mb-3.5">
+                  Portofolio &amp; Studi Kasus
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] mb-3 text-balance">
-                  Architecture Blueprints &amp; Solution Demonstrations.
+                <h2 className="text-3xl sm:text-[36px] font-bold text-[#0F3D4E] tracking-tight leading-[1.15] mb-3 text-balance">
+                  Rancangan Sistem &amp; Contoh Hasil Kerja.
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4B5660] leading-relaxed">
-                  Setiap proyek diberi label status secara jujur: Concept Project, Solution Demonstration, atau Supporting Digital Implementation tanpa klaim klien fiktif.
+                <p className="text-sm sm:text-[15px] text-[#4D575E] leading-relaxed max-w-xl">
+                  Setiap contoh diberi label status secara jujur: Concept Project, Solution Demonstration, atau Supporting Digital Implementation tanpa klaim klien fiktif.
                 </p>
               </div>
 
               <Link
                 to="/case-studies"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
               >
                 <span>Lihat Semua Studi Kasus</span>
                 <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
@@ -344,51 +328,44 @@ export const HomePage: React.FC = () => {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 sm:gap-y-14">
             {CASE_STUDIES.map((project, index) => (
-              <Reveal key={project.id} delay={(index % 2) * 70}>
-                <article className="group h-full flex flex-col justify-between rounded-2xl card-studio-light overflow-hidden">
+              <Reveal key={project.id} delay={(index % 2) * 60}>
+                <article className="group h-full flex flex-col justify-between">
                   <div>
-                    <div className="relative aspect-[16/9] overflow-hidden bg-[#07141E] border-b border-black/10">
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        width={960}
-                        height={540}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-400 ease-out group-hover:scale-[1.035]"
-                      />
+                    <div className="rounded-md overflow-hidden frame-editorial-light mb-5">
+                      <CaseStudyPreview projectId={project.id} />
                     </div>
 
-                    <div className="p-6 sm:p-7">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#0D7476] font-semibold mb-2.5">
-                        <span className="font-mono text-[#0D7476]/85 tabular-nums">
-                          0{index + 1}
-                        </span>
-                        <span aria-hidden="true" className="text-[#0D7476]/35">·</span>
-                        <span>{project.statusLabel}</span>
-                        <span aria-hidden="true" className="text-[#0D7476]/35">·</span>
-                        <span className="text-[#4B5660] font-medium">{project.category}</span>
-                      </div>
-
-                      <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2.5 leading-snug transition-colors duration-200">
-                        {project.title}
-                      </h3>
-
-                      <p className="text-sm text-[#4B5660] leading-relaxed">
-                        {project.overview}
-                      </p>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs mb-2.5">
+                      <span className="font-mono text-[#0D7476] tabular-nums">
+                        0{index + 1}
+                      </span>
+                      <span aria-hidden="true" className="text-[#161E24]/25">·</span>
+                      <span className="font-semibold text-[#0D7476]">
+                        {project.statusLabel}
+                      </span>
+                      <span aria-hidden="true" className="text-[#161E24]/25">·</span>
+                      <span className="text-[#4D575E]">{project.category}</span>
                     </div>
+
+                    <h3 className="text-xl sm:text-[22px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2 leading-snug tracking-tight transition-colors duration-200">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm text-[#4D575E] leading-relaxed mb-5 max-w-xl">
+                      {project.overview}
+                    </p>
                   </div>
 
-                  <div className="px-6 sm:px-7 py-4 bg-[#F6F8F6] border-t divider-hairline flex items-center justify-between gap-4">
-                    <span className="text-xs text-[#4B5660] truncate">
+                  <div className="pt-3.5 border-t divider-hairline flex items-center justify-between gap-4">
+                    <span className="font-mono text-[11px] text-[#5C666E] truncate">
                       {project.techUsed.slice(0, 3).join(' · ')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedCaseStudy(project)}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap cursor-pointer shrink-0 transition-colors duration-200"
+                      className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap cursor-pointer shrink-0 transition-colors duration-200"
                     >
                       <span>Detail Studi Kasus</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
@@ -401,26 +378,26 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Cost Transparency - 3 Crisp Comparison Cards */}
+      {/* 6. Transparansi Biaya - Clean 3-Column Ruled Specification Ledger */}
       <section
         id="biaya-transparan"
-        className="py-20 sm:py-24 bg-light-paper scroll-mt-24"
+        className="py-20 sm:py-28 bg-light-paper scroll-mt-24"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D7476] mb-3.5">
                   Transparansi Biaya
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance">
+                <h2 className="text-3xl sm:text-[36px] font-bold text-[#0F3D4E] tracking-tight leading-[1.15] text-balance">
                   Pemisahan Jelas Biaya Jasa &amp; Biaya Pihak Ketiga.
                 </h2>
               </div>
 
               <Link
                 to="/faq"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors duration-200"
               >
                 <span>Rincian Lengkap di FAQ</span>
                 <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
@@ -428,27 +405,25 @@ export const HomePage: React.FC = () => {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {COST_SEPARATION_POINTS.map((point, index) => {
               const Icon = point.icon;
               return (
-                <Reveal key={point.title} delay={index * 60}>
-                  <div className="h-full rounded-2xl card-studio-light p-6 sm:p-7 flex flex-col gap-3">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="w-11 h-11 rounded-xl bg-[#F4F7F6] border border-[#D7E1E2] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex items-center justify-center text-[#0D7476]">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-[#4B5660]/70 tabular-nums">
+                <Reveal key={point.title} delay={index * 50}>
+                  <div className="pt-6 border-t divider-hairline flex flex-col gap-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-[#0D7476] tabular-nums">
                         {point.code}
                       </span>
+                      <Icon className="w-4 h-4 text-[#4D575E]" aria-hidden="true" />
                     </div>
-                    <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E]">
+                    <h3 className="text-lg font-bold text-[#0F3D4E] tracking-tight">
                       {point.title}
                     </h3>
                     <p className="text-xs font-semibold text-[#0D7476]">
                       {point.note}
                     </p>
-                    <p className="text-sm text-[#4B5660] leading-relaxed">
+                    <p className="text-sm text-[#4D575E] leading-relaxed">
                       {point.desc}
                     </p>
                   </div>
