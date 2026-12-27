@@ -21,9 +21,9 @@ export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
   description = 'Ceritakan kebutuhan website, asisten AI, materi promosi, atau pengelolaan pelanggan bisnis Anda. Kami bantu petakan prioritas sebelum Anda memutuskan ruang lingkup proyek.',
 }) => {
   return (
-    <section className="py-24 sm:py-28 bg-studio-cta text-white relative overflow-hidden">
-      {/* Subtle drifting particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <section className="py-24 sm:py-28 bg-studio-cta surface-grain text-white relative overflow-hidden">
+      {/* Low-intensity drifting particles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[2]">
         {CTA_PARTICLES.map((p, idx) => (
           <span
             key={idx}
@@ -42,10 +42,10 @@ export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
         ))}
       </div>
 
-      {/* Subtle top divider glow */}
+      {/* Hairline top divider with soft cyan highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2DD4BF]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2DD4BF]/32 to-transparent z-[2]"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -63,7 +63,7 @@ export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
             <Link
               to="/konsultasi-proyek"
-              className="group min-h-[50px] px-8 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] text-[#071520] font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_12px_32px_rgba(45,212,191,0.22)] transition-[background-color,box-shadow,transform] duration-200"
+              className="group min-h-[50px] px-8 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] text-[#07141E] font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_28px_-6px_rgba(45,212,191,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_14px_32px_-6px_rgba(45,212,191,0.4)] transition-[background-color,box-shadow,transform] duration-250"
             >
               <span>Jadwalkan Konsultasi</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -73,7 +73,7 @@ export const ConsultationCtaBanner: React.FC<ConsultationCtaBannerProps> = ({
               href={COMPANY_DETAILS.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="group min-h-[50px] px-8 py-3.5 rounded-xl border border-white/25 hover:border-[#2DD4BF]/60 bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,border-color,transform] duration-200"
+              className="group min-h-[50px] px-8 py-3.5 rounded-xl border border-white/22 hover:border-[#2DD4BF]/55 bg-white/[0.025] hover:bg-white/[0.07] active:scale-[0.98] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,transform] duration-250"
             >
               <MessageSquare className="w-4 h-4 text-[#5EEAD4] transition-transform duration-200 group-hover:scale-105" />
               <span>Diskusi via WhatsApp</span>

@@ -22,13 +22,13 @@ export const DeliveryModelsSection: React.FC<DeliveryModelsSectionProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 relative z-10">
           {DELIVERY_MODELS.map((model, index) => (
-            <Reveal key={model.id} delay={index * 90}>
-              <div className="group h-full flex flex-col justify-between rounded-2xl bg-[#F7FAFB] hover:bg-white border border-[#D8E6E8] hover:border-[#79B8B2] p-6 sm:p-7 transition-[background-color,border-color,transform,box-shadow] duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(7,21,32,0.06)]">
+            <Reveal key={model.id} delay={index * 80}>
+              <div className="group h-full flex flex-col justify-between rounded-2xl card-studio-light p-6 sm:p-7">
                 <div>
                   {/* Stage Header: Numbered Node + Icon */}
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
-                      <span className="w-11 h-11 rounded-xl bg-[#0F3D4E] text-[#5EEAD4] font-heading font-extrabold text-sm tabular-nums flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+                      <span className="w-11 h-11 rounded-xl bg-[#0C1D28] text-[#5EEAD4] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] font-mono font-bold text-sm tabular-nums flex items-center justify-center transition-transform duration-250 group-hover:scale-105">
                         0{index + 1}
                       </span>
                       <span className="text-xs font-semibold text-[#0D7476]">

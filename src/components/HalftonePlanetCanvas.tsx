@@ -97,77 +97,97 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
       const cosT = Math.cos(AXIAL_TILT_RAD);
       const sinT = Math.sin(AXIAL_TILT_RAD);
 
-      // Deep layered radial atmospheric teal glow for subtle studio depth
-      const aura = bgCtx.createRadialGradient(
-        cx - radius * 0.24,
-        cy - radius * 0.22,
-        radius * 0.08,
+      // Multi-layer atmospheric radial lighting (soft teal core, subtle deep cyan halo, charcoal falloff)
+      const outerAtmo = bgCtx.createRadialGradient(
         cx,
         cy,
-        radius * 1.9
+        radius * 0.25,
+        cx,
+        cy,
+        radius * 2.15
       );
-      aura.addColorStop(0, 'rgba(45, 212, 191, 0.16)');
-      aura.addColorStop(0.38, 'rgba(20, 184, 166, 0.07)');
-      aura.addColorStop(0.7, 'rgba(13, 116, 118, 0.03)');
-      aura.addColorStop(1, 'rgba(7, 21, 32, 0)');
-      bgCtx.fillStyle = aura;
+      outerAtmo.addColorStop(0, 'rgba(20, 184, 166, 0.08)');
+      outerAtmo.addColorStop(0.5, 'rgba(13, 116, 118, 0.035)');
+      outerAtmo.addColorStop(1, 'rgba(7, 20, 30, 0)');
+      bgCtx.fillStyle = outerAtmo;
       bgCtx.fillRect(0, 0, width, height);
 
-      // Delicate translucent teal orbital ellipse guides
+      const litAtmo = bgCtx.createRadialGradient(
+        cx - radius * 0.36,
+        cy - radius * 0.3,
+        radius * 0.06,
+        cx - radius * 0.14,
+        cy - radius * 0.12,
+        radius * 1.48
+      );
+      litAtmo.addColorStop(0, 'rgba(45, 212, 191, 0.14)');
+      litAtmo.addColorStop(0.42, 'rgba(20, 184, 166, 0.06)');
+      litAtmo.addColorStop(1, 'rgba(7, 20, 30, 0)');
+      bgCtx.fillStyle = litAtmo;
+      bgCtx.fillRect(0, 0, width, height);
+
+      // Orbital ellipse guides with subtle back/front depth separation
       bgCtx.save();
       bgCtx.translate(cx, cy);
       bgCtx.rotate(AXIAL_TILT_RAD);
 
-      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.24)';
+      // Back half of primary orbit (quieter for spatial depth)
+      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.12)';
       bgCtx.lineWidth = 1;
       bgCtx.setLineDash([2, 6]);
       bgCtx.beginPath();
-      bgCtx.ellipse(0, 0, radius * 1.92, radius * 0.54, 0, 0, Math.PI * 2);
+      bgCtx.ellipse(0, 0, radius * 1.92, radius * 0.54, 0, Math.PI, Math.PI * 2);
+      bgCtx.stroke();
+
+      // Front half of primary orbit (crisper)
+      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.28)';
+      bgCtx.beginPath();
+      bgCtx.ellipse(0, 0, radius * 1.92, radius * 0.54, 0, 0, Math.PI);
       bgCtx.stroke();
 
       // Secondary outer ultra-thin orbital track
-      bgCtx.strokeStyle = 'rgba(45, 212, 191, 0.11)';
-      bgCtx.setLineDash([1, 9]);
+      bgCtx.strokeStyle = 'rgba(45, 212, 191, 0.1)';
+      bgCtx.setLineDash([1, 10]);
       bgCtx.beginPath();
       bgCtx.ellipse(0, 0, radius * 2.12, radius * 0.64, 0, 0, Math.PI * 2);
       bgCtx.stroke();
 
       // Tilted polar axis hairline ticks protruding from north/south poles
       bgCtx.setLineDash([]);
-      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.34)';
+      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.28)';
       bgCtx.beginPath();
       bgCtx.moveTo(0, -radius * 1.12);
-      bgCtx.lineTo(0, -radius * 1.4);
+      bgCtx.lineTo(0, -radius * 1.38);
       bgCtx.moveTo(0, radius * 1.12);
-      bgCtx.lineTo(0, radius * 1.4);
+      bgCtx.lineTo(0, radius * 1.38);
       bgCtx.stroke();
 
-      // Tiny polar dots
-      bgCtx.fillStyle = 'rgba(45, 212, 191, 0.8)';
+      // Subtle polar coordinate endpoints
+      bgCtx.fillStyle = 'rgba(94, 234, 212, 0.72)';
       bgCtx.beginPath();
-      bgCtx.arc(0, -radius * 1.46, 1.9, 0, Math.PI * 2);
-      bgCtx.moveTo(1.9, radius * 1.46);
-      bgCtx.arc(0, radius * 1.46, 1.9, 0, Math.PI * 2);
+      bgCtx.arc(0, -radius * 1.44, 1.75, 0, Math.PI * 2);
+      bgCtx.moveTo(1.75, radius * 1.44);
+      bgCtx.arc(0, radius * 1.44, 1.75, 0, Math.PI * 2);
       bgCtx.fill();
       bgCtx.restore();
 
       // Subtle rotated horizon hairline
-      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.11)';
+      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.08)';
       bgCtx.beginPath();
       bgCtx.moveTo(cx - radius * 1.65 * cosT, cy - radius * 1.65 * sinT);
       bgCtx.lineTo(cx + radius * 1.65 * cosT, cy + radius * 1.65 * sinT);
       bgCtx.stroke();
 
-      // Corner technical registration marks (+) in muted teal
+      // Selective subtle corner registration ticks (+)
       const margin = 18;
-      const arm = 5;
+      const arm = 4.5;
       const corners = [
         [margin, margin],
         [width - margin, margin],
         [margin, height - margin],
         [width - margin, height - margin],
       ];
-      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.28)';
+      bgCtx.strokeStyle = 'rgba(121, 184, 178, 0.22)';
       bgCtx.lineWidth = 1;
       bgCtx.beginPath();
       for (const [x, y] of corners) {
@@ -192,14 +212,14 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
       targetCtx.fillStyle = '#79B8B2';
       for (let i = 0; i < STAR_SPECKS.length; i++) {
         const star = STAR_SPECKS[i];
-        const driftX = prefersReducedMotion ? 0 : Math.sin(t * 0.65 + i * 1.3) * 4.5;
-        const driftY = prefersReducedMotion ? 0 : Math.cos(t * 0.5 + i * 0.9) * 5.5;
-        const sx = star.nx * width + driftX - currentShiftX * 0.55;
-        const sy = star.ny * height + driftY - currentShiftY * 0.55;
-        if (Math.hypot(sx - cx, sy - cy) < radius * 1.18) continue;
+        const driftX = prefersReducedMotion ? 0 : Math.sin(t * 0.5 + i * 1.3) * 3.5;
+        const driftY = prefersReducedMotion ? 0 : Math.cos(t * 0.38 + i * 0.9) * 4.5;
+        const sx = star.nx * width + driftX - currentShiftX * 0.5;
+        const sy = star.ny * height + driftY - currentShiftY * 0.5;
+        if (Math.hypot(sx - cx, sy - cy) < radius * 1.2) continue;
         if ((sx < 28 || sx > width - 28) && (sy < 28 || sy > height - 28)) continue;
-        const twinkle = prefersReducedMotion ? 1 : 0.72 + 0.28 * Math.sin(t * 1.4 + i);
-        targetCtx.globalAlpha = star.alpha * 0.72 * twinkle;
+        const twinkle = prefersReducedMotion ? 1 : 0.78 + 0.22 * Math.sin(t * 1.05 + i);
+        targetCtx.globalAlpha = star.alpha * 0.52 * twinkle;
         targetCtx.beginPath();
         targetCtx.arc(sx, sy, star.r, 0, Math.PI * 2);
         targetCtx.fill();
@@ -226,22 +246,24 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
         const ly = Math.sin(ang) * ry;
         const px = cx + lx * cosT - ly * sinT;
         const py = cy + lx * sinT + ly * cosT;
+        const isFront = Math.sin(ang) >= 0;
 
-        // Soft glowing halo
-        const glow = targetCtx.createRadialGradient(px, py, 0, px, py, node.size * 4.5);
-        glow.addColorStop(0, 'rgba(45, 212, 191, 0.45)');
+        // Subtle depth-aware halo (quieter when node orbits behind planet)
+        const glow = targetCtx.createRadialGradient(px, py, 0, px, py, node.size * 4.2);
+        glow.addColorStop(0, isFront ? 'rgba(94, 234, 212, 0.36)' : 'rgba(45, 212, 191, 0.16)');
         glow.addColorStop(1, 'rgba(45, 212, 191, 0)');
         targetCtx.fillStyle = glow;
         targetCtx.beginPath();
-        targetCtx.arc(px, py, node.size * 4.5, 0, Math.PI * 2);
+        targetCtx.arc(px, py, node.size * 4.2, 0, Math.PI * 2);
         targetCtx.fill();
 
-        // Crisp node core
+        targetCtx.globalAlpha = isFront ? 0.92 : 0.45;
         targetCtx.fillStyle = '#99F6E4';
         targetCtx.beginPath();
-        targetCtx.arc(px, py, node.size, 0, Math.PI * 2);
+        targetCtx.arc(px, py, isFront ? node.size : node.size * 0.8, 0, Math.PI * 2);
         targetCtx.fill();
       }
+      targetCtx.globalAlpha = 1;
       targetCtx.restore();
     };
 
@@ -384,29 +406,47 @@ export const HalftonePlanetCanvas: React.FC<HalftonePlanetCanvasProps> = ({
       pCtx.fill();
       pCtx.globalCompositeOperation = 'source-over';
 
-      // Soft inner spherical atmospheric rim glow
+      // Multi-stop Fresnel atmospheric interior lighting on sphere
       const rimGlow = pCtx.createRadialGradient(
-        cx - radius * 0.3,
-        cy - radius * 0.25,
-        radius * 0.2,
+        cx - radius * 0.34,
+        cy - radius * 0.28,
+        radius * 0.14,
         cx,
         cy,
-        radius * 1.04
+        radius * 1.03
       );
-      rimGlow.addColorStop(0, 'rgba(45, 212, 191, 0.08)');
-      rimGlow.addColorStop(0.75, 'rgba(13, 116, 118, 0.03)');
-      rimGlow.addColorStop(1, 'rgba(45, 212, 191, 0.14)');
+      rimGlow.addColorStop(0, 'rgba(94, 234, 212, 0.08)');
+      rimGlow.addColorStop(0.6, 'rgba(13, 116, 118, 0.02)');
+      rimGlow.addColorStop(0.92, 'rgba(45, 212, 191, 0.11)');
+      rimGlow.addColorStop(1, 'rgba(153, 246, 228, 0.22)');
       pCtx.fillStyle = rimGlow;
       pCtx.beginPath();
       pCtx.arc(cx, cy, radius, 0, Math.PI * 2);
       pCtx.fill();
 
-      // Subtle translucent cyan rim circle defining the planet silhouette
-      pCtx.strokeStyle = 'rgba(45, 212, 191, 0.28)';
+      // Base translucent silhouette outline
+      pCtx.strokeStyle = 'rgba(121, 184, 178, 0.18)';
       pCtx.lineWidth = 1;
       pCtx.beginPath();
       pCtx.arc(cx, cy, radius + 0.5, 0, Math.PI * 2);
       pCtx.stroke();
+
+      // Directional cyan rim lighting arc following pointer light angle (restrained, no neon blowout)
+      const lightAngle = Math.atan2(lightDir.y, lightDir.x);
+      pCtx.save();
+      pCtx.strokeStyle = 'rgba(94, 234, 212, 0.56)';
+      pCtx.lineWidth = 1.4;
+      pCtx.lineCap = 'round';
+      pCtx.beginPath();
+      pCtx.arc(cx, cy, radius + 0.6, lightAngle - 0.92, lightAngle + 0.92);
+      pCtx.stroke();
+
+      pCtx.strokeStyle = 'rgba(45, 212, 191, 0.18)';
+      pCtx.lineWidth = 3.2;
+      pCtx.beginPath();
+      pCtx.arc(cx, cy, radius + 0.8, lightAngle - 0.72, lightAngle + 0.72);
+      pCtx.stroke();
+      pCtx.restore();
 
       // 3. Core Halftone / Dot-Matrix Planet Sphere
       const spacing = width < 420 ? 5.6 : width < 640 ? 6.4 : 7.0;

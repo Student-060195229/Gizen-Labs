@@ -15,9 +15,9 @@ const HERO_PARTICLES = [
 
 export const WelcomeInteractiveHero: React.FC = () => {
   return (
-    <section className="relative bg-studio-hero text-white pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
-      {/* Subtle drifting ambient particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <section className="relative bg-studio-hero surface-grain text-white pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+      {/* Low-intensity drifting ambient particles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[2]">
         {HERO_PARTICLES.map((p, idx) => (
           <span
             key={idx}
@@ -36,10 +36,10 @@ export const WelcomeInteractiveHero: React.FC = () => {
         ))}
       </div>
 
-      {/* Seamless curved bottom edge into the light canvas */}
+      {/* Selective hairline bottom boundary */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2DD4BF]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2DD4BF]/28 to-transparent z-[2]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -55,7 +55,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
 
             <h1
               className="font-heading font-extrabold text-white tracking-[-0.028em] leading-[1.05] text-[clamp(2.5rem,5vw,4.25rem)] text-balance mb-6 hero-enter"
-              style={{ '--hero-delay': '70ms' } as React.CSSProperties}
+              style={{ '--hero-delay': '60ms' } as React.CSSProperties}
             >
               Make AI Work for{' '}
               <span className="text-gradient-teal">Your Business.</span>
@@ -63,18 +63,18 @@ export const WelcomeInteractiveHero: React.FC = () => {
 
             <p
               className="text-base sm:text-lg text-[#D8E8EB] leading-[1.65] mb-9 max-w-xl hero-enter"
-              style={{ '--hero-delay': '140ms' } as React.CSSProperties}
+              style={{ '--hero-delay': '120ms' } as React.CSSProperties}
             >
               Studio teknologi AI untuk membangun website, menyesuaikan asisten AI sesuai SOP, menyiapkan materi promosi, dan merapikan alur kerja bisnis Anda.
             </p>
 
             <div
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10 hero-enter"
-              style={{ '--hero-delay': '210ms' } as React.CSSProperties}
+              style={{ '--hero-delay': '180ms' } as React.CSSProperties}
             >
               <Link
                 to="/konsultasi-proyek"
-                className="group min-h-[50px] px-7 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] text-[#071520] font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_12px_32px_rgba(45,212,191,0.22)] transition-[background-color,box-shadow,transform] duration-200"
+                className="group min-h-[50px] px-7 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] text-[#07141E] font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_28px_-6px_rgba(45,212,191,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_14px_32px_-6px_rgba(45,212,191,0.4)] transition-[background-color,box-shadow,transform] duration-250"
               >
                 <span>Jadwalkan Konsultasi</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -82,7 +82,7 @@ export const WelcomeInteractiveHero: React.FC = () => {
 
               <Link
                 to="/solutions"
-                className="group min-h-[50px] px-7 py-3.5 rounded-xl border border-white/25 hover:border-[#2DD4BF]/60 bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,border-color,transform] duration-200"
+                className="group min-h-[50px] px-7 py-3.5 rounded-xl border border-white/22 hover:border-[#2DD4BF]/55 bg-white/[0.025] hover:bg-white/[0.07] active:scale-[0.98] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,transform] duration-250"
               >
                 <span>Jelajahi Solusi Kami</span>
                 <ArrowRight className="w-4 h-4 text-[#5EEAD4] transition-transform duration-200 group-hover:translate-x-1" />

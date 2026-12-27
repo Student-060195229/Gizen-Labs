@@ -42,10 +42,21 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ serviceId }) => {
 const WebsiteAppVisual: React.FC = () => (
   <div
     aria-hidden="true"
-    className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#071520] via-[#0B2330] to-[#0E3A47] p-4 sm:p-5 flex items-end justify-center"
+    className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#06121B] via-[#0A202C] to-[#0D2E38] p-4 sm:p-5 flex items-end justify-center"
   >
+    {/* Subtle technical hairline grid fading out */}
+    <div
+      className="pointer-events-none absolute inset-0 opacity-[0.14]"
+      style={{
+        backgroundImage:
+          'linear-gradient(to right, rgba(121,184,178,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(121,184,178,0.22) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
+        maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 82%)',
+        WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 82%)',
+      }}
+    />
     {/* Subtle atmospheric glow */}
-    <div className="pointer-events-none absolute -top-10 right-6 w-44 h-44 rounded-full bg-[#2DD4BF]/15 blur-2xl" />
+    <div className="pointer-events-none absolute -top-10 right-6 w-44 h-44 rounded-full bg-[#2DD4BF]/12 blur-2xl" />
 
     {/* Desktop Browser Frame */}
     <div className="relative w-full max-w-[360px] rounded-t-xl bg-[#F7FAFB] shadow-[0_20px_48px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-translate-y-1.5 overflow-hidden border border-white/15">
@@ -107,9 +118,19 @@ const WebsiteAppVisual: React.FC = () => (
 const AiSkillAssistantVisual: React.FC = () => (
   <div
     aria-hidden="true"
-    className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#071520] via-[#0B2330] to-[#0B323A] p-4 sm:p-5 flex flex-col justify-between"
+    className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#06121B] via-[#0A202C] to-[#0C2B33] p-4 sm:p-5 flex flex-col justify-between"
   >
-    <div className="pointer-events-none absolute -bottom-10 left-8 w-44 h-44 rounded-full bg-[#1FA6A6]/18 blur-2xl" />
+    <div
+      className="pointer-events-none absolute inset-0 opacity-[0.12]"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle, rgba(121,184,178,0.5) 1px, transparent 1px)',
+        backgroundSize: '20px 20px',
+        maskImage: 'radial-gradient(ellipse at center, black 38%, transparent 82%)',
+        WebkitMaskImage: 'radial-gradient(ellipse at center, black 38%, transparent 82%)',
+      }}
+    />
+    <div className="pointer-events-none absolute -bottom-10 left-8 w-44 h-44 rounded-full bg-[#1FA6A6]/14 blur-2xl" />
 
     {/* Conversation preview */}
     <div className="relative space-y-2.5 z-10">

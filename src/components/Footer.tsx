@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071520] text-white pt-16 pb-24 sm:pb-20 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-[#0B1319] surface-grain text-white pt-16 pb-24 sm:pb-20 border-t border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Brand & Direct Contact */}

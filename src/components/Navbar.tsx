@@ -40,8 +40,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 ${
         isOverDarkHero
-          ? 'bg-[#071520]/65 backdrop-blur-md border-b border-white/10'
-          : 'bg-white/88 backdrop-blur-md border-b border-[#D8E6E8]/85 shadow-[0_6px_28px_rgba(7,21,32,0.05)]'
+          ? 'bg-[#07141E]/68 backdrop-blur-md border-b border-white/10'
+          : 'bg-[#FAFBF9]/90 backdrop-blur-md border-b border-[#0F3D4E]/10 shadow-[0_8px_28px_-14px_rgba(7,20,30,0.12)]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6 lg:gap-8">
