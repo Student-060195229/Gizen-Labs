@@ -8,30 +8,54 @@ import {
 } from '../data/gizenData';
 import { CaseStudyItem } from '../types';
 import { WelcomeInteractiveHero } from '../components/WelcomeInteractiveHero';
+import { ServiceVisual } from '../components/ServiceVisuals';
 import { DeliveryModelsSection } from '../components/DeliveryModelsSection';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
 import { Reveal } from '../components/Reveal';
 import { SEO } from '../components/SEO';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  Palette,
+  MessageSquareOff,
+  Globe,
+  Bot,
+  Briefcase,
+  Cpu,
+  Server,
+} from 'lucide-react';
+
+const PROBLEM_ICONS = [Clock, Palette, MessageSquareOff, Globe, Bot];
 
 const COST_SEPARATION_POINTS = [
   {
+    icon: Briefcase,
     title: 'Biaya Jasa Gizen Labs',
     note: 'Dibayarkan ke Gizen Labs',
-    desc: 'Mencakup konsultasi, pembuatan website/asisten AI/desain promosi, atau pendampingan rutin sesuai ruang lingkup yang disepakati.',
+    desc: 'Konsultasi, pembuatan website/asisten AI/desain promosi, atau pendampingan rutin sesuai ruang lingkup yang disepakati.',
   },
   {
+    icon: Cpu,
     title: 'Langganan Tools & API',
     note: 'Dibayarkan ke penyedia software',
-    desc: 'Biaya akun AI, CRM, Canva/Figma, platform otomatisasi, atau pemakaian API dibayar langsung atas nama akun bisnis Anda.',
+    desc: 'Biaya akun AI, CRM, Canva/Figma, otomatisasi, atau token API dibayar langsung atas nama akun bisnis Anda.',
   },
   {
-    title: 'Hosting, Domain, Aset Stok & Iklan Mandiri',
+    icon: Server,
+    title: 'Hosting, Domain & Iklan Mandiri',
     note: 'Terpisah dari biaya jasa',
-    desc: 'Domain, hosting, lisensi aset berbayar, serta anggaran iklan mandiri (bila Anda beriklan sendiri) tetap terpisah dan dimiliki penuh oleh Anda.',
+    desc: 'Domain, hosting, lisensi aset stok, serta anggaran iklan mandiri tetap terpisah dan dimiliki penuh oleh Anda.',
   },
 ];
+
+// Asymmetric bento column widths for Row 2 & 3 so the layout avoids uniform grids
+const BENTO_SPAN_MAP: Record<number, string> = {
+  0: 'lg:col-span-7',
+  1: 'lg:col-span-5',
+  2: 'lg:col-span-5',
+  3: 'lg:col-span-7',
+};
 
 export const HomePage: React.FC = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudyItem | null>(null);
@@ -66,307 +90,316 @@ export const HomePage: React.FC = () => {
         }}
       />
 
-      {/* Section 1: Hero */}
+      {/* 1. Immersive AI Studio Hero */}
       <WelcomeInteractiveHero />
 
-      {/* Section 2: Business Problems */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#D8E6E8]">
+      {/* 2. Business Challenges - Editorial Asymmetric Rhythm */}
+      <section className="py-20 sm:py-24 bg-white border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-              <p className="text-xs font-semibold text-[#0D7476] mb-2">
+              <p className="text-xs font-semibold text-[#0D7476] mb-3">
                 Tantangan Operasional
               </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight text-balance mb-4">
-                Hambatan yang Sering Menyita Waktu Tim.
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance mb-4">
+                Hambatan yang Paling Sering Menyita Waktu Tim.
               </h2>
-              <p className="text-sm text-[#4F5B66] leading-relaxed mb-6">
-                Banyak pemilik usaha habis waktu di input data manual, materi promosi yang tertunda, atau chat pelanggan yang lupa dibalas.
+              <p className="text-sm sm:text-[15px] text-[#4F5B66] leading-relaxed mb-7">
+                Fokus pada masalah nyata sehari-hari: input data manual, materi promosi tertunda, hingga chat calon pelanggan yang lupa dibalas.
               </p>
               <Link
                 to="/konsultasi-proyek"
-                className="group inline-flex items-center gap-2 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] transition-colors"
               >
-                <span>Diskusikan Hambatan Bisnis Anda</span>
-                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
+                <span>Diskusikan Hambatan Anda</span>
+                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </Reveal>
 
-            <div className="lg:col-span-8 divide-y divide-[#D8E6E8] border-y border-[#D8E6E8]">
-              {BUSINESS_PROBLEMS.map((problem, index) => (
-                <Reveal key={problem.id} delay={index * 55}>
-                  <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start transition-colors hover:bg-[#F7FAFB]/70 -mx-3 px-3 rounded-lg">
-                    <div className="sm:col-span-8">
-                      <h3 className="font-heading text-lg font-bold text-[#0F3D4E] mb-1">
-                        {problem.title}
-                      </h3>
-                      <p className="text-sm text-[#4F5B66] leading-relaxed">
-                        {problem.description}
-                      </p>
-                    </div>
-                    <div className="sm:col-span-4 sm:text-right">
-                      <Link
-                        to={`/solutions#${problem.solutionId}`}
-                        className="group inline-flex items-center gap-1 text-xs font-bold text-[#0D7476] hover:text-[#0F3D4E] transition-colors"
-                      >
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {BUSINESS_PROBLEMS.map((problem, index) => {
+                const Icon = PROBLEM_ICONS[index % PROBLEM_ICONS.length];
+                const isLead = index === 0;
+                return (
+                  <Reveal
+                    key={problem.id}
+                    delay={index * 60}
+                    className={isLead ? 'sm:col-span-2' : ''}
+                  >
+                    <Link
+                      to={`/solutions#${problem.solutionId}`}
+                      className={`group h-full flex flex-col justify-between rounded-2xl border border-[#D8E6E8] hover:border-[#79B8B2] p-6 sm:p-7 transition-[background-color,border-color,transform,box-shadow] duration-250 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(7,21,32,0.06)] ${
+                        isLead
+                          ? 'bg-gradient-to-br from-[#F7FAFB] to-[#EFF5F6]'
+                          : 'bg-[#F7FAFB] hover:bg-white'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="w-10 h-10 rounded-xl bg-white border border-[#D8E6E8] flex items-center justify-center text-[#0D7476] transition-transform duration-200 group-hover:scale-105">
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-[#4F5B66]/70 tabular-nums">
+                            {problem.number}
+                          </span>
+                        </div>
+                        <h3
+                          className={`font-heading font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2 leading-snug transition-colors ${
+                            isLead ? 'text-xl sm:text-2xl' : 'text-lg'
+                          }`}
+                        >
+                          {problem.title}
+                        </h3>
+                        <p className="text-sm text-[#4F5B66] leading-relaxed mb-5">
+                          {problem.description}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D7476] group-hover:text-[#0F3D4E] transition-colors">
                         <span>{problem.recommendedSolution}</span>
-                        <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Asymmetric Core Solutions (2 Flagship + 4 Supporting Core) */}
-      <section className="py-16 sm:py-20 bg-[#F7FAFB] border-b border-[#D8E6E8]">
+      {/* 3. Core Solutions - Bento Product Showcase */}
+      <section className="py-20 sm:py-24 bg-[#F7FAFB] border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-2">
+                <p className="text-xs font-semibold text-[#0D7476] mb-3">
                   Core Solutions
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-3">
-                  Solusi Utama untuk Operasional &amp; Promosi Bisnis.
+                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] mb-3 text-balance">
+                  Solusi Teknologi untuk Operasional &amp; Pertumbuhan Bisnis.
                 </h2>
-                <p className="text-sm text-[#4F5B66] leading-relaxed">
-                  Kami membantu pemilik usaha memilih tools yang pas, membangun sistemnya, dan mendampingi pemakaiannya tanpa terikat satu vendor.{' '}
+                <p className="text-sm sm:text-[15px] text-[#4F5B66] leading-relaxed">
+                  Dari website konversi hingga kustomisasi asisten AI, setiap layanan dirancang praktis dan bebas keterikatan vendor.{' '}
                   <Link
                     to="/about"
                     className="font-semibold text-[#0D7476] hover:text-[#0F3D4E] underline underline-offset-4 transition-colors"
                   >
-                    Tentang kami
+                    Tentang Gizen Labs
                   </Link>
                 </p>
               </div>
 
               <Link
                 to="/solutions"
-                className="group inline-flex items-center gap-2 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
               >
-                <span>Lihat Semua Solusi &amp; Hasil Kerja</span>
-                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
+                <span>Semua Solusi &amp; Hasil Kerja</span>
+                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
-          {/* Row 1: 2 Flagship Solutions */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          {/* Row 1: Two Flagship Showcase Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 mb-6 sm:mb-7">
             {featuredServices.map((service, index) => (
-              <Reveal key={service.id} delay={index * 70}>
-                <div className="group h-full bg-white border-t-2 border-[#0D7476] hover:border-[#1FA6A6] p-7 sm:p-9 flex flex-col justify-between transition-[transform,border-color] duration-200 hover:-translate-y-0.5">
+              <Reveal key={service.id} delay={index * 80}>
+                <article className="group h-full rounded-2xl bg-white border border-[#D8E6E8] hover:border-[#79B8B2] p-5 sm:p-6 flex flex-col justify-between transition-[border-color,transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(7,21,32,0.08)]">
                   <div>
-                    <p className="text-xs font-semibold text-[#0D7476] mb-2.5">
-                      Layanan Unggulan
-                    </p>
+                    <div className="mb-6">
+                      <ServiceVisual serviceId={service.id} />
+                    </div>
 
-                    <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-3 leading-snug transition-colors">
-                      {service.title}
-                    </h3>
+                    <div className="px-1">
+                      <div className="flex items-center gap-2 text-xs text-[#0D7476] font-semibold mb-2">
+                        <span>{service.number}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Layanan Unggulan</span>
+                      </div>
 
-                    <p className="text-sm sm:text-base text-[#4F5B66] leading-relaxed mb-6 max-w-xl">
-                      {service.shortDescription}
-                    </p>
+                      <h3 className="font-heading text-2xl sm:text-[26px] font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2.5 leading-snug transition-colors">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm sm:text-[15px] text-[#4F5B66] leading-relaxed mb-6">
+                        {service.shortDescription}
+                      </p>
+                    </div>
                   </div>
 
-                  <Link
-                    to={`/solutions#${service.id}`}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0F3D4E] group-hover:text-[#0D7476] transition-colors"
-                  >
-                    <span>Detail Layanan</span>
-                    <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                  <div className="px-1 pt-4 border-t border-[#EFF5F6]">
+                    <Link
+                      to={`/solutions#${service.id}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] group-hover:text-[#0D7476] transition-colors"
+                    >
+                      <span>Detail Layanan</span>
+                      <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
 
-          {/* Row 2: 4 Other Core Solutions */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 border-t border-[#D8E6E8]">
+          {/* Row 2 & 3: Asymmetric 7/5 & 5/7 Bento Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
             {additionalServices.map((service, index) => (
-              <Reveal key={service.id} delay={index * 55}>
-                <div className="group h-full flex flex-col justify-between pb-6 border-b border-[#D8E6E8] lg:border-b-0 lg:pb-0 transition-transform duration-200 hover:-translate-y-0.5">
+              <Reveal
+                key={service.id}
+                delay={index * 70}
+                className={BENTO_SPAN_MAP[index] ?? 'lg:col-span-6'}
+              >
+                <article className="group h-full rounded-2xl bg-white border border-[#D8E6E8] hover:border-[#79B8B2] p-5 sm:p-6 flex flex-col justify-between transition-[border-color,transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(7,21,32,0.07)]">
                   <div>
-                    <p className="text-[11px] font-semibold text-[#0D7476] mb-2">
-                      {service.subtitle}
-                    </p>
+                    <div className="mb-5">
+                      <ServiceVisual serviceId={service.id} />
+                    </div>
 
-                    <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2.5 leading-snug transition-colors">
-                      {service.title}
-                    </h3>
+                    <div className="px-1">
+                      <div className="flex items-center gap-2 text-xs text-[#0D7476] font-semibold mb-2">
+                        <span>{service.number}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{service.subtitle}</span>
+                      </div>
 
-                    <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed mb-5">
-                      {service.shortDescription}
-                    </p>
+                      <h3 className="font-heading text-xl sm:text-[22px] font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2 leading-snug transition-colors">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm text-[#4F5B66] leading-relaxed mb-5">
+                        {service.shortDescription}
+                      </p>
+                    </div>
                   </div>
 
-                  <Link
-                    to={`/solutions#${service.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap transition-colors"
-                  >
-                    <span>Detail Layanan</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                  <div className="px-1 pt-4 border-t border-[#EFF5F6]">
+                    <Link
+                      to={`/solutions#${service.id}`}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap transition-colors"
+                    >
+                      <span>Detail Layanan</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 4: Hybrid Delivery Model */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#D8E6E8]">
+      {/* 4. Process Timeline - Consulting -> Implementation -> Managed Services */}
+      <section className="py-20 sm:py-24 bg-white border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                  Hybrid Delivery Model
+                <p className="text-xs font-semibold text-[#0D7476] mb-3">
+                  Proses Kerja
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight">
+                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance">
                   Consulting, Implementation, dan Managed Services.
                 </h2>
               </div>
 
               <Link
                 to="/how-we-work"
-                className="group inline-flex items-center gap-2 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
               >
-                <span>Lihat 7 Tahap Proses Kerja</span>
-                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
+                <span>Selengkapnya di Cara Kerja</span>
+                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
-          <Reveal delay={60}>
-            <DeliveryModelsSection compact={true} />
-          </Reveal>
+          <DeliveryModelsSection compact={true} />
         </div>
       </section>
 
-      {/* Section 5: Compact Cost Separation (3 points, no tech tabs, link to /faq below grid) */}
-      <section
-        id="biaya-transparan"
-        className="py-16 sm:py-20 bg-[#EFF5F6] border-b border-[#D8E6E8] scroll-mt-24"
-      >
+      {/* 5. Case Studies - Visual-Dominant Studio Mockups */}
+      <section className="py-20 sm:py-24 bg-[#F7FAFB] border-b border-[#D8E6E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-2xl mb-10">
-              <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                Transparansi Biaya
-              </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F3D4E] tracking-tight">
-                Pemisahan Jelas Antara Biaya Jasa dan Biaya Pihak Ketiga.
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {COST_SEPARATION_POINTS.map((point, index) => (
-              <Reveal key={point.title} delay={index * 60}>
-                <div className="pt-4 border-t border-[#C5D8DB] space-y-1.5">
-                  <h3 className="font-heading text-base font-bold text-[#0F3D4E]">
-                    {point.title}
-                  </h3>
-                  <p className="text-[11px] font-semibold text-[#0D7476]">
-                    {point.note}
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed pt-1">
-                    {point.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-[#D8E6E8] flex flex-wrap items-center justify-between gap-4 text-xs">
-            <Link
-              to="/faq"
-              className="group inline-flex items-center gap-1.5 font-bold text-[#0F3D4E] hover:text-[#0D7476] transition-colors"
-            >
-              <span>Baca rincian tools, biaya &amp; kepemilikan akun di FAQ</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/why-us"
-              className="font-semibold text-[#4F5B66] hover:text-[#0F3D4E] transition-colors"
-            >
-              Prinsip kerja Gizen Labs
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 6: Case Studies */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#0D7476] mb-2">
+                <p className="text-xs font-semibold text-[#0D7476] mb-3">
                   Case Studies
                 </p>
-                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight mb-2">
+                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] mb-3 text-balance">
                   Architecture Blueprints &amp; Solution Demonstrations.
                 </h2>
-                <p className="text-sm text-[#4F5B66]">
-                  Setiap studi kasus diberi label status secara jujur untuk membedakan Concept Project, Solution Demonstration, dan Supporting Digital Implementation.
+                <p className="text-sm sm:text-[15px] text-[#4F5B66] leading-relaxed">
+                  Setiap proyek diberi label status secara jujur: Concept Project, Solution Demonstration, atau Supporting Digital Implementation tanpa klaim klien fiktif.
                 </p>
               </div>
 
               <Link
                 to="/case-studies"
-                className="group inline-flex items-center gap-2 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
               >
                 <span>Lihat Semua Studi Kasus</span>
-                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
             {CASE_STUDIES.map((project, index) => (
-              <Reveal key={project.id} delay={(index % 2) * 70}>
-                <article className="group h-full flex flex-col justify-between pb-8 border-b border-[#D8E6E8]">
+              <Reveal key={project.id} delay={(index % 2) * 80}>
+                <article className="group h-full flex flex-col justify-between rounded-2xl bg-white border border-[#D8E6E8] hover:border-[#79B8B2] overflow-hidden transition-[border-color,transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(7,21,32,0.08)]">
                   <div>
-                    <div className="aspect-[16/10] overflow-hidden bg-[#0B1E28] mb-5 rounded-lg">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#071520]">
                       <img
                         src={project.imageUrl}
                         alt={project.title}
-                        width={800}
-                        height={500}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+                        width={960}
+                        height={540}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
 
-                    <p className="text-xs font-semibold text-[#0D7476] mb-2">
-                      {project.statusLabel}
-                    </p>
+                    <div className="p-6 sm:p-7">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#0D7476] font-semibold mb-2.5">
+                        <span>{project.statusLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#4F5B66] font-medium">{project.category}</span>
+                      </div>
 
-                    <h3 className="font-heading text-xl font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-2.5 transition-colors">
-                      {project.title}
-                    </h3>
+                      <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F3D4E] group-hover:text-[#0D7476] mb-3 leading-snug transition-colors">
+                        {project.title}
+                      </h3>
 
-                    <p className="text-sm text-[#4F5B66] leading-relaxed mb-4">
-                      {project.overview}
-                    </p>
+                      <dl className="space-y-2.5 text-sm leading-relaxed">
+                        <div>
+                          <dt className="inline font-semibold text-[#0F3D4E]">Masalah: </dt>
+                          <dd className="inline text-[#4F5B66]">{project.businessChallenge}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-semibold text-[#0F3D4E]">Solusi: </dt>
+                          <dd className="inline text-[#4F5B66]">{project.proposedSolution}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-semibold text-[#0F3D4E]">Hasil Kerja: </dt>
+                          <dd className="inline text-[#4F5B66]">
+                            {project.deliverables.slice(0, 3).join(', ')}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
                   </div>
 
-                  <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-xs text-[#4F5B66]">
-                      {project.techUsed.join(', ')}
+                  <div className="px-6 sm:px-7 py-4 bg-[#F7FAFB] border-t border-[#EFF5F6] flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#4F5B66] truncate">
+                      {project.techUsed.slice(0, 3).join(' · ')}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedCaseStudy(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap cursor-pointer shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#0F3D4E] group-hover:text-[#0D7476] whitespace-nowrap cursor-pointer shrink-0 transition-colors"
                     >
                       <span>Detail Studi Kasus</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-150 group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
                     </button>
                   </div>
                 </article>
@@ -376,7 +409,60 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Bottom CTA */}
+      {/* 6. Cost Transparency - 3 Crisp Comparison Cards */}
+      <section
+        id="biaya-transparan"
+        className="py-20 sm:py-24 bg-white scroll-mt-24"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold text-[#0D7476] mb-3">
+                  Transparansi Biaya
+                </p>
+                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0F3D4E] tracking-tight leading-[1.12] text-balance">
+                  Pemisahan Jelas Biaya Jasa &amp; Biaya Pihak Ketiga.
+                </h2>
+              </div>
+
+              <Link
+                to="/faq"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0F3D4E] hover:text-[#0D7476] whitespace-nowrap transition-colors"
+              >
+                <span>Rincian Lengkap di FAQ</span>
+                <ArrowRight className="w-4 h-4 text-[#0D7476] transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+            {COST_SEPARATION_POINTS.map((point, index) => {
+              const Icon = point.icon;
+              return (
+                <Reveal key={point.title} delay={index * 70}>
+                  <div className="h-full rounded-2xl bg-[#F7FAFB] border border-[#D8E6E8] p-6 sm:p-7 flex flex-col gap-3 transition-[border-color,transform] duration-200 hover:border-[#79B8B2] hover:-translate-y-0.5">
+                    <span className="w-11 h-11 rounded-xl bg-white border border-[#D8E6E8] flex items-center justify-center text-[#0D7476] mb-1">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <h3 className="font-heading text-lg font-extrabold text-[#0F3D4E]">
+                      {point.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#0D7476]">
+                      {point.note}
+                    </p>
+                    <p className="text-sm text-[#4F5B66] leading-relaxed">
+                      {point.desc}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Final CTA Banner */}
       <ConsultationCtaBanner />
 
       <CaseStudyModal

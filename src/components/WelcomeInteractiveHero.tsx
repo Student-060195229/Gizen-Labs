@@ -4,66 +4,109 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/gizenData';
 import { HalftonePlanetCanvas } from './HalftonePlanetCanvas';
 
+const HERO_PARTICLES = [
+  { top: '18%', left: '7%', size: 3, duration: '9s', delay: '0s' },
+  { top: '34%', left: '42%', size: 2.5, duration: '11s', delay: '1.4s' },
+  { top: '72%', left: '12%', size: 3, duration: '10s', delay: '2.2s' },
+  { top: '80%', left: '47%', size: 2, duration: '8.5s', delay: '0.8s' },
+  { top: '22%', left: '89%', size: 2.5, duration: '12s', delay: '1.8s' },
+  { top: '66%', left: '92%', size: 3, duration: '9.5s', delay: '3s' },
+];
+
 export const WelcomeInteractiveHero: React.FC = () => {
   return (
-    <section className="relative bg-[#0B1E28] text-white pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
+    <section className="relative bg-studio-hero text-white pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+      {/* Subtle drifting ambient particles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {HERO_PARTICLES.map((p, idx) => (
+          <span
+            key={idx}
+            className="ambient-particle absolute rounded-full bg-[#5EEAD4]"
+            style={
+              {
+                top: p.top,
+                left: p.left,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                '--drift-duration': p.duration,
+                '--drift-delay': p.delay,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      {/* Seamless curved bottom edge into the light canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2DD4BF]/25 to-transparent"
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Value Proposition & Primary Action */}
+          {/* Left Column: Value Proposition & Primary Actions */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p
-              className="text-xs font-semibold tracking-wide text-[#9CC8C3] mb-4 hero-enter"
+              className="text-xs sm:text-[13px] font-semibold tracking-wide text-[#99F6E4]/85 mb-5 hero-enter"
               style={{ '--hero-delay': '0ms' } as React.CSSProperties}
             >
               {COMPANY_DETAILS.category}
             </p>
 
             <h1
-              className="font-heading font-extrabold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)] text-balance mb-5 hero-enter"
+              className="font-heading font-extrabold text-white tracking-[-0.028em] leading-[1.05] text-[clamp(2.5rem,5vw,4.25rem)] text-balance mb-6 hero-enter"
               style={{ '--hero-delay': '70ms' } as React.CSSProperties}
             >
               Make AI Work for{' '}
-              <span className="text-[#79B8B2]">Your Business.</span>
+              <span className="text-gradient-teal">Your Business.</span>
             </h1>
 
             <p
-              className="text-base sm:text-lg text-[#EAF4F5] leading-relaxed mb-8 max-w-xl hero-enter"
+              className="text-base sm:text-lg text-[#D8E8EB] leading-[1.65] mb-9 max-w-xl hero-enter"
               style={{ '--hero-delay': '140ms' } as React.CSSProperties}
             >
-              {COMPANY_DETAILS.heroSubcopy}
+              Studio teknologi AI untuk membangun website, menyesuaikan asisten AI sesuai SOP, menyiapkan materi promosi, dan merapikan alur kerja bisnis Anda.
             </p>
 
             <div
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8 hero-enter"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10 hero-enter"
               style={{ '--hero-delay': '210ms' } as React.CSSProperties}
             >
               <Link
                 to="/konsultasi-proyek"
-                className="group min-h-[48px] px-6 py-3.5 rounded-lg bg-[#1FA6A6] hover:bg-[#198E8E] active:scale-[0.99] text-white font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,transform] duration-150"
+                className="group min-h-[50px] px-7 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] text-[#071520] font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_12px_32px_rgba(45,212,191,0.22)] transition-[background-color,box-shadow,transform] duration-200"
               >
                 <span>Jadwalkan Konsultasi</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
 
               <Link
                 to="/solutions"
-                className="group min-h-[48px] px-6 py-3.5 rounded-lg border border-white/25 hover:border-white/50 bg-white/5 hover:bg-white/10 active:scale-[0.99] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,border-color,transform] duration-150"
+                className="group min-h-[50px] px-7 py-3.5 rounded-xl border border-white/25 hover:border-[#2DD4BF]/60 bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,border-color,transform] duration-200"
               >
                 <span>Jelajahi Solusi Kami</span>
-                <ArrowRight className="w-4 h-4 text-[#79B8B2] transition-transform duration-150 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-[#5EEAD4] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
 
             <div
-              className="pt-6 border-t border-white/10 text-xs text-[#D8E6E8]/80 flex flex-wrap items-center gap-x-2 gap-y-1.5 hero-enter"
-              style={{ '--hero-delay': '260ms' } as React.CSSProperties}
+              className="pt-6 border-t border-white/10 text-xs sm:text-[13px] text-[#B8D2D6] flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 hero-enter"
+              style={{ '--hero-delay': '270ms' } as React.CSSProperties}
             >
-              <span className="font-semibold text-white">Dirancang untuk:</span>
-              <span>UMKM, E-Commerce, Bisnis Jasa, dan SME</span>
+              <span className="font-semibold text-white shrink-0">Dirancang untuk:</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>UMKM</span>
+                <span aria-hidden="true" className="text-[#2DD4BF]/60">·</span>
+                <span>E-Commerce</span>
+                <span aria-hidden="true" className="text-[#2DD4BF]/60">·</span>
+                <span>Bisnis Jasa</span>
+                <span aria-hidden="true" className="text-[#2DD4BF]/60">·</span>
+                <span>SME</span>
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Seamless Transparent Halftone / Dot-Matrix Planet Illustration */}
+          {/* Right Column: Interactive Halftone Planet with Depth & Dynamic Orbit */}
           <div className="lg:col-span-6">
             <HalftonePlanetCanvas />
           </div>

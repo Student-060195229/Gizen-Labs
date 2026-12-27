@@ -6,13 +6,13 @@ import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0B1E28] text-white pt-14 pb-24 sm:pb-20 border-t border-[#1FA6A6]/20 relative overflow-hidden">
+    <footer className="bg-[#071520] text-white pt-16 pb-24 sm:pb-20 border-t border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Brand & Direct Contact */}
           <div className="lg:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-lg bg-white p-0.5 border border-[#79B8B2]/30 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-white p-0.5 border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
                 <Logo className="w-full h-full object-contain" alt="Gizen Labs Logo" />
               </div>
               <div>

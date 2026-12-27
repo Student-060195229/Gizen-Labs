@@ -9,10 +9,14 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
+  // Dark translucent navbar blends seamlessly over the Home studio hero before scroll
+  const isOverDarkHero = location.pathname === '/' && !isScrolled && !mobileMenuOpen;
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      setIsScrolled(window.scrollY > 36);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -34,10 +38,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[#D8E6E8] shadow-xs'
-          : 'bg-[#F7FAFB]/95 backdrop-blur-sm border-b border-[#D8E6E8]/70'
+      className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 ${
+        isOverDarkHero
+          ? 'bg-[#071520]/65 backdrop-blur-md border-b border-white/10'
+          : 'bg-white/88 backdrop-blur-md border-b border-[#D8E6E8]/85 shadow-[0_6px_28px_rgba(7,21,32,0.05)]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6 lg:gap-8">
@@ -47,28 +51,43 @@ export const Navbar: React.FC = () => {
           className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
           aria-label="Beranda Gizen Labs"
         >
-          <span className="w-9 h-9 rounded-lg overflow-hidden bg-white border border-[#D8E6E8] p-0.5 flex items-center justify-center shrink-0">
+          <span
+            className={`w-9 h-9 rounded-xl overflow-hidden bg-white p-0.5 flex items-center justify-center shrink-0 transition-[border-color,transform] duration-200 group-hover:scale-[1.03] ${
+              isOverDarkHero ? 'border border-white/25' : 'border border-[#D8E6E8]'
+            }`}
+          >
             <Logo className="w-full h-full object-contain" alt="Logo Gizen Labs" />
           </span>
-          <span className="font-heading font-extrabold text-lg tracking-tight text-[#0F3D4E] whitespace-nowrap">
-            Gizen<span className="text-[#0D7476]">Labs</span>
+          <span
+            className={`font-heading font-extrabold text-lg tracking-tight whitespace-nowrap transition-colors duration-200 ${
+              isOverDarkHero ? 'text-white' : 'text-[#0F3D4E]'
+            }`}
+          >
+            Gizen
+            <span className={isOverDarkHero ? 'text-[#2DD4BF]' : 'text-[#0D7476]'}>
+              Labs
+            </span>
           </span>
         </Link>
 
-        {/* Zone 2: Clean Single-Line Navigation Links */}
+        {/* Zone 2: Clean Single-Line Navigation Links with Subtle Active Indicator */}
         <nav
           aria-label="Navigasi Utama"
-          className="hidden lg:flex items-center gap-6 text-[13px] font-semibold"
+          className="hidden lg:flex items-center gap-7 text-[13px] font-semibold"
         >
           {NAVIGATION_LINKS.map((link) => (
             <NavLink
               key={link.href}
               to={link.href}
               className={({ isActive }) =>
-                `relative py-2 whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                  isActive
-                    ? 'text-[#0F3D4E] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#0D7476]'
-                    : 'text-[#4F5B66] hover:text-[#0F3D4E]'
+                `relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                  isOverDarkHero
+                    ? isActive
+                      ? 'text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#2DD4BF]'
+                      : 'text-[#C8DDE0] hover:text-white after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-[2px] after:rounded-full after:bg-[#2DD4BF]/70 after:transition-all after:duration-200 hover:after:left-0 hover:after:right-0'
+                    : isActive
+                      ? 'text-[#0F3D4E] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#0D7476]'
+                      : 'text-[#4F5B66] hover:text-[#0F3D4E] after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-[2px] after:rounded-full after:bg-[#0D7476]/60 after:transition-all after:duration-200 hover:after:left-0 hover:after:right-0'
                 }`
               }
             >
@@ -77,14 +96,18 @@ export const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
+        {/* Zone 3: Prominent Primary Consultation CTA */}
         <div className="hidden lg:flex items-center shrink-0">
           <Link
             to="/konsultasi-proyek"
-            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150"
+            className={`group inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 active:scale-[0.98] transition-[background-color,box-shadow,transform] duration-200 ${
+              isOverDarkHero
+                ? 'bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#071520] shadow-[0_8px_24px_rgba(45,212,191,0.22)]'
+                : 'bg-[#0F3D4E] hover:bg-[#0D7476] text-white shadow-[0_6px_18px_rgba(15,61,78,0.16)]'
+            }`}
           >
             <span>Jadwalkan Konsultasi</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#79B8B2]" />
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
@@ -93,7 +116,11 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#0F3D4E] bg-white border border-[#D8E6E8] hover:border-[#0D7476] transition-colors cursor-pointer"
+            className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
+              isOverDarkHero
+                ? 'text-white bg-white/10 border border-white/20 hover:bg-white/15'
+                : 'text-[#0F3D4E] bg-white border border-[#D8E6E8] hover:border-[#0D7476]'
+            }`}
             aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileMenuOpen}
           >
@@ -106,7 +133,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <nav
           aria-label="Navigasi Seluler"
-          className="lg:hidden bg-white border-b border-[#D8E6E8] shadow-lg px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="lg:hidden bg-white/98 backdrop-blur-md border-b border-[#D8E6E8] shadow-xl px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto filter-fade"
         >
           <div className="flex flex-col space-y-1 mb-4">
             {NAVIGATION_LINKS.map((link) => (
@@ -114,20 +141,21 @@ export const Navbar: React.FC = () => {
                 key={link.href}
                 to={link.href}
                 className={({ isActive }) =>
-                  `inline-flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                  `inline-flex items-center justify-between min-h-[46px] px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
                       ? 'bg-[#EFF5F6] text-[#0F3D4E]'
                       : 'text-[#4F5B66] hover:bg-[#F7FAFB] hover:text-[#0F3D4E]'
                   }`
                 }
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="sr-only">halaman</span>
               </NavLink>
             ))}
             <NavLink
               to="/faq"
               className={({ isActive }) =>
-                `inline-flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                `inline-flex items-center min-h-[46px] px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   isActive
                     ? 'bg-[#EFF5F6] text-[#0F3D4E]'
                     : 'text-[#4F5B66] hover:bg-[#F7FAFB] hover:text-[#0F3D4E]'
@@ -138,14 +166,14 @@ export const Navbar: React.FC = () => {
             </NavLink>
           </div>
 
-          <div className="pt-3 border-t border-[#D8E6E8]">
+          <div className="pt-4 border-t border-[#D8E6E8]">
             <Link
               to="/konsultasi-proyek"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full min-h-[48px] py-3 px-5 rounded-xl bg-[#0F3D4E] hover:bg-[#0D7476] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <span>Jadwalkan Konsultasi</span>
-              <ArrowUpRight className="w-4 h-4 text-[#79B8B2]" />
+              <ArrowUpRight className="w-4 h-4 text-[#2DD4BF]" />
             </Link>
           </div>
         </nav>
