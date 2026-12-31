@@ -51,7 +51,12 @@ export function buildWhatsAppLink(text?: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(formattedText)}`;
 }
 
-export function validateConsultationForm(data: ConsultationFormInput): ValidationResult {
+export type ConsultationStep1Input = Pick<
+  ConsultationFormInput,
+  'fullName' | 'businessName' | 'email' | 'whatsapp' | 'mainChallenge'
+>;
+
+export function validateConsultationStep1(data: ConsultationStep1Input): ValidationResult {
   const errors: Record<string, string> = {};
 
   if (!data.fullName.trim()) {
@@ -68,13 +73,17 @@ export function validateConsultationForm(data: ConsultationFormInput): Validatio
     errors.whatsapp = 'Masukkan nomor WhatsApp aktif yang valid.';
   }
   if (!data.mainChallenge.trim()) {
-    errors.mainChallenge = 'Jelaskan tantangan bisnis utama yang sedang Anda hadapi.';
+    errors.mainChallenge = 'Jelaskan kebutuhan utama atau tantangan bisnis yang sedang Anda hadapi.';
   }
 
   return {
     valid: Object.keys(errors).length === 0,
     errors,
   };
+}
+
+export function validateConsultationForm(data: ConsultationFormInput): ValidationResult {
+  return validateConsultationStep1(data);
 }
 
 export function validateContactForm(data: ContactFormInput): ValidationResult {
@@ -164,7 +173,9 @@ export function filterCaseStudies(
   if (category === 'Semua' || category === 'All') {
     return items;
   }
-  return items.filter((item) => item.category === category);
+  return items.filter(
+    (item) => item.category === category || item.demoFilterKey === category
+  );
 }
 
 export function filterFaqs(

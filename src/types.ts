@@ -70,6 +70,7 @@ export interface TransparencyCostItem {
 }
 
 export type CaseStudyStatus =
+  | 'Real Portfolio'
   | 'Concept Project'
   | 'Solution Demonstration'
   | 'Supporting Digital Implementation';
@@ -80,11 +81,20 @@ export interface CaseStudyItem {
   statusLabel: CaseStudyStatus;
   isAiProject: boolean;
   category:
+    | 'Website Bisnis'
     | 'Workflow Automation'
     | 'CRM & Sales Pipeline'
     | 'Desain Iklan & Materi Promosi'
     | 'AI Consulting'
     | 'Web & System Foundation';
+  demoTypeLabel?: string;
+  demoFilterKey?:
+    | 'Website & Aplikasi Web'
+    | 'Asisten AI'
+    | 'Otomasi'
+    | 'CRM & Pengelolaan Prospek'
+    | 'Desain Promosi';
+  demoUrl?: string;
   clientContext: string;
   overview: string;
   businessChallenge: string;
@@ -137,5 +147,12 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  category: 'Umum' | 'Solusi & Layanan' | 'Tools & Biaya' | 'Proses & Kepemilikan';
+  category:
+    | 'Layanan'
+    | 'Biaya'
+    | 'Proses Kerja'
+    | 'Konsultasi'
+    | 'Studi Kasus'
+    | 'Aplikasi Pihak Ketiga'
+    | 'Pemeliharaan';
 }

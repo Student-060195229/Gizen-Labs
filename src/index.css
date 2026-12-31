@@ -5,34 +5,48 @@
   --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-primary: #0F3D4E;
-  --color-navy-deep: #091822;
-  --color-charcoal-deep: #11191F;
-  --color-navy-surface: #0D202C;
-  --color-secondary: #158E8F;
-  --color-teal-bright: #28B8AE;
-  --color-teal-deep: #0D7476;
-  --color-accent: #74B0AC;
-  --color-bg-light: #F6F5F2;
-  --color-bg-section: #EFECE7;
-  --color-text-primary: #161E24;
-  --color-text-secondary: #4D575E;
-  --color-border-custom: #D8D6D0;
-  --color-success: #189674;
+  /* Core Gizen Labs design tokens */
+  --color-navy: #0B1B24;
+  --color-navy-secondary: #142A34;
+  --color-teal: #24B8AA;
+  --color-teal-hover: #1FA79A;
+  --color-teal-dark: #087F78;
+  --color-bg-main: #F8F7F4;
+  --color-bg-secondary: #F0F2F0;
+  --color-ink: #12333D;
+  --color-ink-muted: #52646B;
+  --color-ink-on-dark: #C8D8D8;
+  --color-border-base: #D9E1E0;
+  --color-surface-white: #FFFFFF;
+
+  /* Spacing & radius tokens */
+  --spacing-header: 4.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 6px 20px -16px rgba(11, 27, 36, 0.18);
+  --shadow-floating: 0 8px 20px -8px rgba(11, 27, 36, 0.45);
+}
+
+:root {
+  --focus-ring: 2px solid var(--color-teal-dark);
+  --border-hairline: 1px solid var(--color-border-base);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  background-color: #F6F5F2;
-  color: #161E24;
+  scroll-padding-top: 88px;
+  background-color: var(--color-bg-main);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   overflow-x: clip;
-  line-height: 1.6;
+  line-height: 1.65;
+  background-color: var(--color-bg-main);
+  color: var(--color-ink);
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -48,22 +62,18 @@ h1, h2, h3, h4, .font-heading {
   text-wrap: balance;
 }
 
-/* Calm, restrained dark editorial studio surfaces */
+/* Clean restrained dark navy surfaces */
 .bg-studio-hero {
-  background-color: #091822;
-  background-image:
-    radial-gradient(50% 48% at 74% 48%, rgba(21, 142, 143, 0.1) 0%, rgba(9, 24, 34, 0) 70%),
-    linear-gradient(175deg, #091822 0%, #0D1E29 60%, #11191F 100%);
+  background-color: var(--color-navy);
+  background-image: linear-gradient(172deg, var(--color-navy) 0%, #10242F 62%, var(--color-navy-secondary) 100%);
 }
 
 .bg-studio-cta {
-  background-color: #0B1922;
-  background-image:
-    radial-gradient(48% 60% at 50% 0%, rgba(21, 142, 143, 0.09) 0%, rgba(11, 25, 34, 0) 72%),
-    linear-gradient(180deg, #091822 0%, #11191F 100%);
+  background-color: var(--color-navy);
+  background-image: linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-secondary) 100%);
 }
 
-/* Nearly imperceptible film grain texture (dark sections only, zero network cost) */
+/* Subtle texture hook retained safely for dark bands */
 .surface-grain {
   position: relative;
 }
@@ -74,69 +84,67 @@ h1, h2, h3, h4, .font-heading {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.025;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
 }
 
-/* Warm off-white editorial light grounds (flat, calm, barely perceptible tone shift) */
+/* Warm neutral light grounds */
 .bg-light-warm {
-  background-color: #F6F5F2;
+  background-color: var(--color-bg-main);
 }
 
 .bg-light-paper {
-  background-color: #FCFBF9;
+  background-color: var(--color-bg-secondary);
 }
 
-/* Restrained editorial hairline divider */
+/* Crisp hairline divider matching border token */
 .divider-hairline {
-  border-color: rgba(22, 30, 36, 0.1);
+  border-color: var(--color-border-base);
 }
 
-/* Subtle architectural edge highlight surface (dark flagship showcase) */
+/* Clean dark surface frame */
 .surface-dark-editorial {
-  background-color: #0E1F2A;
-  background-image: linear-gradient(180deg, #102430 0%, #0C1B24 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: var(--color-navy-secondary);
+  border: 1px solid rgba(217, 225, 224, 0.14);
   transition: border-color 200ms ease, transform 200ms ease;
 }
 
 .surface-dark-editorial:hover {
-  border-color: rgba(40, 184, 174, 0.36);
+  border-color: rgba(36, 184, 170, 0.45);
   transform: translate3d(0, -2px, 0);
 }
 
-/* Quiet restrained light frame (used selectively for screenshots/previews, not every block) */
+/* Clean white frame for case study previews and focal containers */
 .frame-editorial-light {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(22, 30, 36, 0.11);
-  box-shadow: 0 8px 24px -18px rgba(17, 25, 31, 0.22);
+  background-color: var(--color-surface-white);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-card);
   transition: border-color 200ms ease, transform 200ms ease;
 }
 
 .frame-editorial-light:hover {
-  border-color: rgba(13, 116, 118, 0.38);
+  border-color: rgba(8, 127, 120, 0.45);
   transform: translate3d(0, -2px, 0);
 }
 
-/* Measured subtle teal accent text (no loud rainbow gradient) */
+/* Solid teal accent text */
 .text-accent-teal {
-  color: #55C9C0;
+  color: var(--color-teal);
 }
 
-/* Subtle architectural grid overlay for inner light pages */
+/* Subtle architectural grid background toned down for clarity */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 61, 78, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 61, 78, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(18, 51, 61, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 51, 61, 0.02) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* Crisp keyboard focus rings */
 :focus-visible {
-  outline: 2px solid #0D7476;
+  outline: var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -236,12 +244,12 @@ h1, h2, h3, h4, .font-heading {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F6F5F2;
+  background: #F8F7F4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B9C1BE;
+  background: #C5CFCE;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F3D4E;
+  background: #087F78;
 }

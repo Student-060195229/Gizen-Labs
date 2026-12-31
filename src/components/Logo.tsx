@@ -19,7 +19,7 @@ export const Logo: React.FC<LogoProps> = ({
   alt = "Gizen Labs Logo",
   link,
   withBackground = false,
-  bgClassName = "bg-white p-1 rounded-xl shadow-xs border border-[#D8E6E8]",
+  bgClassName = "bg-surface-white p-1 rounded-[var(--radius-card)] shadow-xs border border-border-base",
   useDirectDriveSource = true,
 }) => {
   const imageElement = (

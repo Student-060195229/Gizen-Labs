@@ -85,26 +85,26 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
     <div className={`w-full ${className}`}>
       {/* Control Bar */}
       {(showSearch || showCategories) && (
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#D8E6E8] mb-8 space-y-4">
+        <div className="bg-surface-white p-5 sm:p-6 rounded-[var(--radius-panel)] border border-border-base mb-8 space-y-4">
           {showSearch && (
             <div className="relative">
               <label htmlFor={`faq-search-${componentId}`} className="sr-only">
                 Cari pertanyaan FAQ
               </label>
-              <Search className="w-4 h-4 text-[#4F5B66] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id={`faq-search-${componentId}`}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari pertanyaan (misal: CRM, biaya tools, remote, konsultasi)..."
-                className="w-full min-h-[44px] pl-11 pr-10 py-2.5 rounded-lg bg-[#F7FAFB] border border-[#D8E6E8] text-sm text-[#17202A] focus:outline-none focus:border-[#0D7476]"
+                placeholder="Cari pertanyaan (misal: biaya, demo website, CRM, pemeliharaan)..."
+                className="w-full min-h-[44px] pl-11 pr-10 py-2.5 rounded-[var(--radius-control)] bg-bg-main border border-border-base text-sm text-ink focus:outline-none focus:border-teal-dark focus:bg-surface-white transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[#4F5B66] hover:text-[#0F3D4E] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-[var(--radius-control)] text-ink-muted hover:text-ink cursor-pointer"
                   aria-label="Hapus pencarian FAQ"
                 >
                   <X className="w-4 h-4" />
@@ -114,24 +114,28 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
           )}
 
           {showCategories && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#D8E6E8]/70">
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter kategori FAQ">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      selectedCategory === cat
-                        ? 'bg-[#0F3D4E] text-white'
-                        : 'bg-[#F7FAFB] text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
-                    }`}
-                  >
-                    {cat === 'All' ? 'Semua Kategori' : cat}
-                  </button>
-                ))}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-border-base">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter topik FAQ">
+                {categories.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-navy text-white border-navy'
+                          : 'bg-bg-main text-ink-muted border-border-base hover:border-teal-dark hover:text-ink'
+                      }`}
+                    >
+                      {cat === 'All' ? 'Semua Topik' : cat}
+                    </button>
+                  );
+                })}
               </div>
-              <span className="text-xs text-[#4F5B66] tabular-nums shrink-0">
+              <span className="text-xs text-ink-muted tabular-nums shrink-0">
                 {filteredItems.length} pertanyaan
               </span>
             </div>
@@ -141,13 +145,13 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
 
       {/* Accordion List */}
       {filteredItems.length === 0 ? (
-        <div className="bg-white p-10 rounded-2xl text-center border border-[#D8E6E8]">
-          <HelpCircle className="w-8 h-8 text-[#79B8B2] mx-auto mb-3" />
-          <h3 className="text-base font-bold text-[#0F3D4E] mb-1">
+        <div className="bg-surface-white p-10 rounded-[var(--radius-panel)] text-center border border-border-base">
+          <HelpCircle className="w-8 h-8 text-teal mx-auto mb-3" />
+          <h3 className="text-base font-bold text-ink mb-1">
             Pertanyaan Tidak Ditemukan
           </h3>
-          <p className="text-sm text-[#4F5B66] max-w-md mx-auto mb-5">
-            Tidak ada hasil untuk &ldquo;{searchQuery}&rdquo; pada kategori yang dipilih.
+          <p className="text-sm text-ink-muted max-w-md mx-auto mb-5">
+            Tidak ada hasil untuk &ldquo;{searchQuery}&rdquo; pada topik yang dipilih.
           </p>
           <button
             type="button"
@@ -155,7 +159,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               setSearchQuery('');
               setSelectedCategory('All');
             }}
-            className="min-h-[42px] px-5 py-2 rounded-lg bg-[#0F3D4E] hover:bg-[#0D7476] text-white text-xs font-bold transition-colors cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-[var(--radius-control)] bg-navy hover:bg-teal-dark text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             Reset Filter
           </button>
@@ -171,8 +175,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               <div
                 key={item.id}
                 id={item.id}
-                className={`bg-white rounded-xl border transition-colors duration-150 ${
-                  isOpen ? 'border-[#0D7476]' : 'border-[#D8E6E8] hover:border-[#9CC8C3]'
+                className={`bg-surface-white rounded-[var(--radius-card)] border transition-colors duration-150 ${
+                  isOpen ? 'border-teal-dark' : 'border-border-base hover:border-teal-dark/50'
                 }`}
               >
                 <button
@@ -184,19 +188,19 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   className="w-full min-h-[56px] p-5 sm:p-6 text-left flex items-start justify-between gap-4 cursor-pointer"
                 >
                   <div className="space-y-1 pr-2">
-                    <div className="text-xs font-semibold text-[#0D7476]">
+                    <div className="text-xs font-semibold text-teal-dark">
                       {item.category}
                     </div>
-                    <h3 className="text-base font-bold text-[#0F3D4E] leading-snug">
+                    <h3 className="text-base font-bold text-ink leading-snug">
                       {item.question}
                     </h3>
                   </div>
 
                   <span
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                    className={`w-8 h-8 rounded-[var(--radius-control)] flex items-center justify-center shrink-0 transition-transform duration-200 ${
                       isOpen
-                        ? 'bg-[#0F3D4E] text-white rotate-180'
-                        : 'bg-[#EFF5F6] text-[#0F3D4E]'
+                        ? 'bg-navy text-white rotate-180'
+                        : 'bg-bg-secondary text-navy'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -213,8 +217,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   className="accordion-panel"
                 >
                   <div className="accordion-inner">
-                    <div className="px-5 pb-6 sm:px-6 border-t border-[#D8E6E8]/70">
-                      <p className="pt-4 text-sm text-[#4F5B66] leading-relaxed whitespace-pre-line">
+                    <div className="px-5 pb-6 sm:px-6 border-t border-border-base">
+                      <p className="pt-4 text-sm text-ink-muted leading-relaxed whitespace-pre-line">
                         {item.answer}
                       </p>
                     </div>

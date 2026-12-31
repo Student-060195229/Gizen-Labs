@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  validateConsultationStep1,
   validateConsultationForm,
   validateContactForm,
   formatConsultationSummary,
@@ -51,13 +52,13 @@ const SAMPLE_FAQS: FaqItem[] = [
     id: 'f1',
     question: 'Apakah Gizen Labs membantu konfigurasi CRM?',
     answer: 'Ya, kami membantu konfigurasi HubSpot atau Zoho CRM dan Sales Pipeline.',
-    category: 'Solusi & Layanan',
+    category: 'Layanan',
   },
   {
     id: 'f2',
     question: 'Apakah biaya tools AI dibayar terpisah?',
     answer: 'Ya, langganan software pihak ketiga dipisahkan dari biaya jasa Gizen Labs.',
-    category: 'Tools & Biaya',
+    category: 'Biaya',
   },
 ];
 
@@ -159,11 +160,47 @@ test('filterFaqs matches category and search keywords case-insensitively', () =>
   const crmFaqs = filterFaqs(SAMPLE_FAQS, 'Semua', 'CRM');
   assert.equal(crmFaqs.length, 1);
 
-  const byCategory = filterFaqs(SAMPLE_FAQS, 'Tools & Biaya', '');
+  const byCategory = filterFaqs(SAMPLE_FAQS, 'Biaya', '');
   assert.equal(byCategory.length, 1);
 
   const emptySearch = filterFaqs(SAMPLE_FAQS, 'All', 'zzzz-nonexistent-term');
   assert.equal(emptySearch.length, 0);
+});
+
+test('validateConsultationStep1 validates only initial fields and blocks advancing when invalid', () => {
+  const invalid = validateConsultationStep1({
+    fullName: '',
+    businessName: 'Usaha Maju',
+    email: 'bukan-email',
+    whatsapp: '0812',
+    mainChallenge: '',
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.fullName);
+  assert.equal(invalid.errors.businessName, undefined);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.whatsapp);
+  assert.ok(invalid.errors.mainChallenge);
+
+  const valid = validateConsultationStep1({
+    fullName: 'Dewi Kartika',
+    businessName: 'Kartika Living',
+    email: 'dewi@kartikaliving.id',
+    whatsapp: '081234567890',
+    mainChallenge: 'Membutuhkan website katalog responsif.',
+  });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+});
+
+test('filterCaseStudies supports Studi Kasus category demoFilterKey labels', () => {
+  const items: CaseStudyItem[] = [
+    { ...SAMPLE_CASES[0], demoFilterKey: 'Otomasi' },
+    { ...SAMPLE_CASES[1], demoFilterKey: 'Website & Aplikasi Web' },
+  ];
+  assert.equal(filterCaseStudies(items, 'Otomasi').length, 1);
+  assert.equal(filterCaseStudies(items, 'Website & Aplikasi Web').length, 1);
+  assert.equal(filterCaseStudies(items, 'Asisten AI').length, 0);
 });
 
 test('consultation summary handles Pembuatan Website & Aplikasi Web and Kustomisasi Skill & Asisten AI', () => {

@@ -13,7 +13,6 @@ import {
   InsightCategory,
   FaqItem,
 } from '../types';
-import { VISUAL_ASSETS } from '../assets/visuals';
 
 export const COMPANY_DETAILS = {
   name: 'Gizen Labs',
@@ -614,11 +613,88 @@ export const THIRD_PARTY_COST_POLICY: TransparencyCostItem[] = [
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
+    id: 'nara-home-living-website',
+    title: 'Pembuatan Website Bisnis',
+    statusLabel: 'Real Portfolio',
+    isAiProject: false,
+    category: 'Website Bisnis',
+    demoTypeLabel: 'Demo Website',
+    demoFilterKey: 'Website & Aplikasi Web',
+    clientContext: 'Demo Website Bisnis · Desain & Struktur Katalog',
+    overview:
+      'Layanan pembuatan website bisnis dan landing page yang dirancang rapi, cepat diakses di ponsel maupun desktop, serta disusun dengan struktur navigasi yang memudahkan pengunjung memahami layanan, menelusuri katalog, hingga menghubungi tim melalui formulir atau WhatsApp. Cakupannya meliputi perencanaan struktur halaman, penataan tampilan sesuai identitas merek, penyusunan alur informasi dan tombol aksi yang jelas, hingga fondasi teknis yang mudah dikelola untuk mendukung operasional usaha sehari-hari.',
+    businessChallenge:
+      'Bisnis ritel furnitur dan interior membutuhkan tampilan depan website yang tenang, rapi, dan langsung membantu pengunjung menelusuri koleksi, halaman informasi merek, jurnal, FAQ, serta kontak tanpa navigasi yang membingungkan.',
+    proposedSolution:
+      'Menyusun halaman depan bernuansa hangat dengan kartu hero utama ("Make Space Feel Like Home."), menu navigasi atas lengkap (Shop, Collections, About, Journal, FAQ, Contact), pintasan pencarian, wishlist, akun, keranjang belanja, serta dua tombol ajakan utama menuju koleksi dan produk unggulan.',
+    techUsed: [
+      'Website Bisnis',
+      'Desain Antarmuka Web',
+      'Struktur Katalog & Navigasi',
+      'Tata Letak Responsif',
+    ],
+    implementationProcess: [
+      'Penyusunan struktur navigasi etalase agar kategori produk dan informasi merek mudah ditemukan',
+      'Perancangan komposisi hero editorial dengan kartu pesan utama dan tombol arah koleksi',
+      'Penataan elemen pintasan pengguna meliputi pencarian, daftar simpan, akun, dan keranjang',
+      'Penyesuaian tata letak, kontras teks, dan hierarki visual agar siap ditinjau di berbagai ukuran layar',
+    ],
+    deliverables: [
+      'Tampilan Halaman Depan Website Bisnis',
+      'Navigasi Etalase (Home, Shop, Collections, About, Journal, FAQ, Contact)',
+      'Bagian Hero & Tombol Aksi Explore Collection / Shop Best Sellers',
+      'Komponen Pintasan Pencarian, Wishlist, Akun & Keranjang',
+    ],
+    results: [
+      'Menyajikan tampilan website bisnis dengan identitas visual hangat dan rapi tanpa elemen yang mengganggu',
+      'Memperjelas jalur pengunjung menuju katalog koleksi dan halaman informasi penting sejak layar pertama',
+      'Struktur antarmuka dapat dibuka dan ditinjau langsung melalui pratinjau proyek ini',
+    ],
+    imageUrl: '/assets/aistudio/download_d9bc8c2b.png',
+    featured: true,
+  },
+  {
+    id: 'ai-assistant-skill-customization',
+    title: 'Kustomisasi Skill & Asisten AI Operasional',
+    statusLabel: 'Concept Project',
+    isAiProject: true,
+    category: 'AI Consulting',
+    demoFilterKey: 'Asisten AI',
+    clientContext: 'Model Asisten AI untuk Tim Layanan, Admin & Operasional',
+    overview:
+      'Layanan perancangan dan kustomisasi asisten AI internal yang disesuaikan dengan SOP tertulis, daftar FAQ produk, dan gaya komunikasi bisnis Anda. Cakupannya meliputi penyusunan instruksi kerja (prompt & skill) khusus, penataan basis pengetahuan yang jelas, pengujian skenario pertanyaan harian, serta panduan tinjauan manusia sebelum jawaban dikirim agar tim dapat menyusun draf balasan, merangkum dokumen, dan menjaga kualitas komunikasi secara konsisten.',
+    businessChallenge:
+      'Jawaban tim admin terhadap pertanyaan pelanggan sering tidak seragam, sementara penyusunan ringkasan dokumen rutin atau draf komunikasi memakan waktu setiap hari.',
+    proposedSolution:
+      'Menyusun instruksi kerja (prompt & skill) khusus berbasis basis pengetahuan bisnis, batasan topik yang jelas, serta alur tinjauan manusia sebelum jawaban dikirim ke pelanggan.',
+    techUsed: ['Custom Instructions / Skill', 'ChatGPT / Claude / Gemini', 'Knowledge Base SOP', 'Prompt Library'],
+    implementationProcess: [
+      'Pengumpulan dokumen SOP, daftar pertanyaan umum, dan contoh gaya bahasa perusahaan',
+      'Perancangan struktur instruksi asisten AI, batasan jawaban, dan format keluaran',
+      'Pengujian skenario pertanyaan harian untuk memastikan akurasi dan konsistensi draf',
+      'Penyerahan pustaka prompt, panduan penggunaan, dan sesi pelatihan singkat untuk tim',
+    ],
+    deliverables: [
+      'Dokumen Instruksi & Kustomisasi Skill AI',
+      'Ringkasan Basis Pengetahuan SOP & FAQ',
+      'Pustaka Template Prompt Operasional',
+      'Panduan Penggunaan & Batasan Tinjauan Tim',
+    ],
+    results: [
+      'Draf balasan pelanggan dan ringkasan catatan kerja menjadi lebih seragam sesuai panduan usaha',
+      'Mengurangi pengulangan penyusunan teks rutin dari nol oleh tim admin maupun pemilik bisnis',
+      'Menjaga kendali manusia pada informasi harga, jadwal, dan keputusan akhir sebelum dikirim',
+    ],
+    imageUrl: '/images/demo-ai-assistant.jpg',
+    featured: false,
+  },
+  {
     id: 'ai-lead-routing-automation-concept',
-    title: 'Automated Lead Qualification & CRM Routing Workflow',
+    title: 'Alur Kualifikasi Prospek & Pencatatan CRM Otomatis',
     statusLabel: 'Concept Project',
     isAiProject: true,
     category: 'Workflow Automation',
+    demoFilterKey: 'Otomasi',
     clientContext: 'Model Arsitektur untuk Bisnis Jasa & UMKM B2B/B2C',
     overview:
       'Rancangan sistem terintegrasi yang menghubungkan formulir masuk dari website atau kanal pesan ke penyaringan awal berbantuan AI, pencatatan otomatis ke CRM, dan notifikasi tindak lanjut ke tim penjualan.',
@@ -644,15 +720,16 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       'Menstandarkan ringkasan kebutuhan awal sebelum tim menghubungi calon klien',
       'Memberikan visibilitas status tindak lanjut dalam satu Sales Pipeline terstruktur',
     ],
-    imageUrl: VISUAL_ASSETS.caseAiAutomation,
+    imageUrl: '/images/demo-lead-routing.jpg',
     featured: true,
   },
   {
     id: 'crm-sales-pipeline-demo',
-    title: 'CRM Sales Pipeline & Automated Follow-Up System',
+    title: 'Sistem Pipeline Penjualan CRM & Pengingat Tindak Lanjut',
     statusLabel: 'Solution Demonstration',
     isAiProject: true,
     category: 'CRM & Sales Pipeline',
+    demoFilterKey: 'CRM & Pengelolaan Prospek',
     clientContext: 'Demonstrasi Solusi untuk Bisnis Online & Usaha Lokal Berkembang',
     overview:
       'Demonstrasi konfigurasi Customer Relationship Management (CRM) yang memusatkan database pelanggan, membagi tahapan penjualan secara visual, dan memicu pesan pengingat terjadwal ketika prospek belum merespons penawaran.',
@@ -678,15 +755,16 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       'Mengurangi risiko calon pelanggan terlewat pada tahap penawaran aktif',
       'Memudahkan pemilik bisnis meninjau status penjualan harian tanpa rekap manual',
     ],
-    imageUrl: VISUAL_ASSETS.caseCrmPipeline,
+    imageUrl: '/images/demo-crm-analytics.jpg',
     featured: true,
   },
   {
     id: 'growth-ops-reporting-demo',
-    title: 'Ad Visual System & Promotional Content Calendar',
+    title: 'Sistem Visual Iklan & Kalender Konten Promosi',
     statusLabel: 'Solution Demonstration',
     isAiProject: true,
     category: 'Desain Iklan & Materi Promosi',
+    demoFilterKey: 'Desain Promosi',
     clientContext: 'Demonstrasi Sistem untuk Usaha Ritel & Layanan Jasa',
     overview:
       'Paket sistem desain visual iklan, template media sosial editable, dan kalender konten visual bulanan untuk menjaga konsistensi tampilan promosi tanpa mengelola akun atau anggaran iklan klien.',
@@ -712,16 +790,17 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       'Tim internal dapat mengganti teks dan foto promo sendiri dalam hitungan menit',
       'Produksi visual bulanan lebih terjadwal tanpa tergesa-gesa menjelang promo',
     ],
-    imageUrl: VISUAL_ASSETS.caseGrowthOps,
+    imageUrl: '/images/demo-ad-design.jpg',
     featured: true,
   },
   {
     id: 'web-dashboard-supporting-impl',
-    title: 'Operational Web Portal & Data Visualization Dashboard',
+    title: 'Portal Web Operasional & Dashboard Ringkasan Data',
     statusLabel: 'Supporting Digital Implementation',
     isAiProject: false,
     category: 'Web & System Foundation',
-    clientContext: 'Pengalaman Implementasi Pendukung: Sistem Web & Pelaporan Internal',
+    demoFilterKey: 'Website & Aplikasi Web',
+    clientContext: 'Implementasi Aplikasi Web & Dashboard Internal',
     overview:
       'Pengembangan aplikasi portal web khusus dan dashboard analitik interaktif (dibangun tanpa klaim fitur AI) sebagai fondasi pencatatan operasional serta penyajian data internal yang terpusat.',
     businessChallenge:
@@ -745,7 +824,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       'Tim manajemen dapat membaca ringkasan grafik data secara langsung di peramban',
       'Fondasi sistem digital yang siap dihubungkan dengan Workflow Automation pada tahap berikutnya',
     ],
-    imageUrl: VISUAL_ASSETS.modernSystemsVisual,
+    imageUrl: '/images/demo-web-portal.jpg',
     featured: true,
   },
 ];
@@ -1036,112 +1115,126 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Apa saja layanan utama yang disediakan Gizen Labs?',
     answer:
       'Gizen Labs berfokus pada enam solusi utama: Pembuatan Website & Aplikasi Web, Kustomisasi Skill & Asisten AI, AI Consulting & Business Strategy, Workflow Automation & AI Integration, Desain Iklan & Materi Promosi, serta CRM & Lead Management.',
-    category: 'Umum',
+    category: 'Layanan',
   },
   {
     id: 'faq-2',
     question: 'Apa yang dimaksud dengan layanan AI Consulting & Business Strategy?',
     answer:
-      'AI Consulting adalah layanan pendampingan untuk menganalisis proses Business Operations Anda saat ini, menemukan pekerjaan yang dapat disederhanakan dengan AI atau Workflow Automation, memilih tools yang sesuai anggaran, dan menyusun peta jalan implementasi sebelum Anda mengeluarkan biaya untuk membangun sistem.',
-    category: 'Solusi & Layanan',
+      'AI Consulting adalah layanan pendampingan untuk menganalisis proses operasional Anda saat ini, menemukan pekerjaan yang dapat disederhanakan dengan AI atau otomasi alur kerja, memilih aplikasi yang sesuai anggaran, dan menyusun rencana penerapan sebelum Anda mengeluarkan biaya pengembangan sistem.',
+    category: 'Layanan',
   },
   {
     id: 'faq-3',
-    question: 'Apakah Gizen Labs juga membantu tahap Implementation secara langsung?',
+    question: 'Apakah Gizen Labs juga membantu tahap implementasi secara langsung?',
     answer:
-      'Ya. Melalui skema Implementation, kami tidak hanya memberikan saran strategi, tetapi juga mengonfigurasi tools AI, membangun Workflow Automation, melakukan AI Integration antar aplikasi yang Anda gunakan, menjalankan pengujian, dan melatih tim Anda mengoperasikannya.',
-    category: 'Solusi & Layanan',
+      'Ya. Melalui tahap Implementasi, kami tidak hanya memberikan saran strategi, tetapi juga mengonfigurasi tools AI, membangun otomasi alur kerja, menghubungkan aplikasi yang Anda gunakan, menjalankan pengujian, dan membimbing tim Anda mengoperasikannya.',
+    category: 'Proses Kerja',
   },
   {
     id: 'faq-4',
     question: 'Apakah saya harus memahami pemrograman atau teknis terlebih dahulu?',
     answer:
       'Tidak perlu. Anda cukup menjelaskan hambatan operasional dan target bisnis yang ingin dicapai. Gizen Labs menerjemahkan kebutuhan tersebut menjadi rancangan sistem dan panduan operasional yang mudah diikuti oleh tim non-teknis.',
-    category: 'Umum',
+    category: 'Konsultasi',
   },
   {
     id: 'faq-5',
     question: 'Apa saja yang termasuk dalam layanan Desain Iklan & Materi Promosi?',
     answer:
       'Layanan ini mencakup pembuatan aset visual iklan (Feed, Story, Banner Web), poster promo, template carousel editable (Canva atau Figma), slide penawaran, serta kalender konten visual. Fokus kami adalah produksi materi desain, bukan pengelolaan akun atau anggaran kampanye iklan.',
-    category: 'Solusi & Layanan',
+    category: 'Layanan',
   },
   {
     id: 'faq-6',
     question: 'Bagaimana peran Gizen Labs dalam penataan sistem CRM & Lead Management?',
     answer:
-      'Kami membantu mulai dari pemilihan platform CRM (seperti HubSpot atau Zoho CRM), penataan database pelanggan, perancangan Lead Management dan tahapan Sales Pipeline, hingga otomatisasi pengingat tindak lanjut agar tidak ada prospek yang terlewat.',
-    category: 'Solusi & Layanan',
-  },
-  {
-    id: 'faq-7',
-    question: 'Platform atau tools AI apa saja yang dapat digunakan?',
-    answer:
-      'Gizen Labs menggunakan pendekatan bebas keterikatan vendor sehingga tidak terikat pada satu merek software tertentu. Contoh platform yang dapat dievaluasi antara lain ChatGPT, Claude, dan Gemini untuk AI; Make, Zapier, dan n8n untuk Workflow Automation; HubSpot dan Zoho CRM untuk CRM; Figma dan Canva untuk desain iklan & materi promosi; serta Google Analytics dan Looker Studio untuk pelaporan. Penyebutan platform tersebut merupakan contoh teknologi, bukan klaim kemitraan resmi.',
-    category: 'Tools & Biaya',
-  },
-  {
-    id: 'faq-8',
-    question: 'Apakah biaya langganan software AI dan platform pihak ketiga dibayar terpisah?',
-    answer:
-      'Ya. Consulting Fee, Implementation Fee, maupun Ongoing Management Fee dari Gizen Labs selalu dipisahkan secara jelas dari biaya langganan software pihak ketiga (termasuk tools desain/AI), biaya pemakaian API AI, hosting atau domain, aset stok berbayar, serta anggaran iklan mandiri bila Anda beriklan sendiri.',
-    category: 'Tools & Biaya',
-  },
-  {
-    id: 'faq-9',
-    question: 'Bisakah saya menggunakan akun langganan software milik perusahaan sendiri?',
-    answer:
-      'Sangat disarankan. Apabila memungkinkan, akun AI, CRM, platform Workflow Automation, domain, maupun tools desain dibuat atas nama bisnis Anda sendiri sehingga perusahaan Anda memegang kendali penuh atas akses, file, dan data pelanggan.',
-    category: 'Tools & Biaya',
-  },
-  {
-    id: 'faq-10',
-    question: 'Bagaimana alur proses konsultasi dari awal hingga sistem berjalan?',
-    answer:
-      'Proses dimulai dari pengisian formulir atau diskusi awal pada tahap Discovery untuk memahami tantangan utama bisnis Anda. Setelah itu kami melakukan Business Assessment dan Solution Design sebelum menyampaikan Proposal & Agreement berisi rincian Hasil Kerja, jadwal pengerjaan, dan pemisahan biaya untuk disepakati bersama.',
-    category: 'Proses & Kepemilikan',
-  },
-  {
-    id: 'faq-11',
-    question: 'Bagaimana penentuan biaya kerja sama dengan Gizen Labs?',
-    answer:
-      'Biaya jasa bergantung pada skema kerja sama yang dipilih (Consulting satu kali, Implementation berbasis ruang lingkup kerja, atau Managed Services berbasis kontrak berkelanjutan) serta kompleksitas alur kerja yang diintegrasikan. Estimasi biaya disampaikan secara terbuka setelah kami memahami kebutuhan Anda pada sesi evaluasi awal.',
-    category: 'Tools & Biaya',
-  },
-  {
-    id: 'faq-12',
-    question: 'Apakah tersedia layanan pendampingan jangka panjang melalui Managed Services?',
-    answer:
-      'Ya. Untuk kebutuhan pemeliharaan website, pembaruan asisten AI, pemantauan Workflow Automation, pengelolaan CRM harian, atau produksi materi promosi dan kalender konten visual bulanan, tersedia skema Managed Services berbasis kontrak yang terpisah dari konsultasi satu kali.',
-    category: 'Proses & Kepemilikan',
-  },
-  {
-    id: 'faq-13',
-    question: 'Siapa yang memegang kepemilikan sistem, akun, dan database bisnis?',
-    answer:
-      'Pelanggan merupakan pemilik sah atas akun platform, database pelanggan, serta konfigurasi sistem bisnisnya. Seluruh ketentuan mengenai kepemilikan akun dan serah terima akses disepakati secara tertulis sejak tahap Proposal & Agreement hingga Training & Handover.',
-    category: 'Proses & Kepemilikan',
-  },
-  {
-    id: 'faq-14',
-    question: 'Apakah Gizen Labs melayani bisnis di luar Madiun secara remote?',
-    answer:
-      'Ya. Meskipun berbasis di Madiun, Jawa Timur, seluruh proses AI Consulting, Implementation, pelatihan tim secara daring, hingga Managed Services dapat dijalankan secara remote untuk bisnis di seluruh Indonesia.',
-    category: 'Umum',
+      'Kami membantu mulai dari pemilihan platform CRM (seperti HubSpot atau Zoho CRM), penataan database pelanggan, perancangan alur tindak lanjut prospek dan tahapan penjualan, hingga otomatisasi pengingat agar tidak ada calon pelanggan yang terlewat.',
+    category: 'Layanan',
   },
   {
     id: 'faq-15',
     question: 'Jenis website apa saja yang dapat dibuat melalui layanan Pembuatan Website & Aplikasi Web?',
     answer:
-      'Kami membangun website bisnis atau company profile, landing page promosi untuk kampanye iklan, katalog layanan, hingga aplikasi web maupun dashboard internal kustom yang dapat dihubungkan langsung ke WhatsApp, formulir prospek, dan CRM. Biaya domain serta hosting dipisahkan secara transparan atas nama akun bisnis Anda.',
-    category: 'Solusi & Layanan',
+      'Kami membangun website bisnis atau profil perusahaan, landing page promosi untuk kampanye iklan, katalog layanan, hingga aplikasi web maupun dashboard internal kustom yang dapat dihubungkan langsung ke WhatsApp, formulir prospek, dan CRM. Biaya domain serta hosting dipisahkan secara transparan atas nama akun bisnis Anda.',
+    category: 'Layanan',
   },
   {
     id: 'faq-16',
     question: 'Apa yang dimaksud dengan Kustomisasi Skill & Asisten AI untuk bisnis?',
     answer:
-      'Layanan ini menyesuaikan instruksi khusus, aturan bahasa brand, SOP, dan template alur kerja pada tools AI (seperti ChatGPT, Claude, atau Gemini) agar hasilnya relevan untuk tim Anda. Contohnya asisten balasan CS/admin, penyusun draf penawaran, perangkum dokumen internal, atau asisten konten pemasaran yang langsung bisa dipakai tim non-teknis.',
-    category: 'Solusi & Layanan',
+      'Layanan ini menyesuaikan instruksi khusus, aturan bahasa brand, SOP, dan template alur kerja pada tools AI (seperti ChatGPT, Claude, atau Gemini) agar hasilnya relevan untuk tim Anda. Contohnya asisten balasan CS/admin, penyusun draf penawaran, perangkum dokumen internal, atau asisten konten pemasaran.',
+    category: 'Layanan',
+  },
+  {
+    id: 'faq-8',
+    question: 'Apakah biaya langganan software AI dan platform pihak ketiga dibayar terpisah?',
+    answer:
+      'Ya. Biaya jasa konsultasi, implementasi, maupun pendampingan dari Gizen Labs selalu dipisahkan secara jelas dari biaya langganan software pihak ketiga (termasuk tools desain/AI), biaya pemakaian API AI, hosting atau domain, aset stok berbayar, serta anggaran iklan mandiri.',
+    category: 'Biaya',
+  },
+  {
+    id: 'faq-11',
+    question: 'Bagaimana penentuan biaya kerja sama dengan Gizen Labs?',
+    answer:
+      'Biaya jasa bergantung pada skema kerja sama yang dipilih (Konsultasi satu kali, Implementasi berbasis ruang lingkup kerja, atau Pendampingan rutin berbasis kontrak) serta kompleksitas alur kerja yang diintegrasikan. Estimasi biaya disampaikan secara terbuka setelah evaluasi awal.',
+    category: 'Biaya',
+  },
+  {
+    id: 'faq-10',
+    question: 'Bagaimana alur proses kerja dari awal hingga sistem berjalan?',
+    answer:
+      'Proses dimulai dari Konsultasi untuk memahami tantangan utama bisnis Anda, dilanjutkan dengan evaluasi proses kerja, perancangan solusi, dan kesepakatan ruang lingkup biaya. Setelah disepakati, kami menjalankan tahap Implementasi, pengujian, pelatihan tim, serta serah terima akses penuh.',
+    category: 'Proses Kerja',
+  },
+  {
+    id: 'faq-13',
+    question: 'Siapa yang memegang kepemilikan sistem, akun, dan database bisnis?',
+    answer:
+      'Pelanggan merupakan pemilik sah atas akun platform, database pelanggan, serta konfigurasi sistem bisnisnya. Seluruh ketentuan mengenai kepemilikan akun dan serah terima akses disepakati secara tertulis sejak awal kerja sama.',
+    category: 'Proses Kerja',
+  },
+  {
+    id: 'faq-14',
+    question: 'Apakah Gizen Labs melayani konsultasi di luar Madiun secara remote?',
+    answer:
+      'Ya. Meskipun berbasis di Madiun, Jawa Timur, seluruh proses konsultasi, implementasi, pelatihan tim secara daring, hingga pendampingan berkala dapat dijalankan secara remote untuk bisnis di seluruh Indonesia.',
+    category: 'Konsultasi',
+  },
+  {
+    id: 'faq-17',
+    question: 'Apakah seluruh studi kasus di Gizen Labs merupakan proyek klien nyata?',
+    answer:
+      'Setiap proyek diberi keterangan yang jujur sesuai sifat pengerjaannya. Contoh Pembuatan Website Bisnis ditampilkan sebagai Demo Website menggunakan tangkapan layar antarmuka tanpa klaim angka penjualan atau nama klien fiktif. Proyek Konsep, Demonstrasi Solusi, dan Implementasi Web Pendukung menggunakan data simulasi atau arsitektur referensi agar Anda dapat meninjau pendekatan kerja kami sebelum berkonsultasi.',
+    category: 'Studi Kasus',
+  },
+  {
+    id: 'faq-18',
+    question: 'Bagaimana cara melihat preview lebih besar dari contoh Pembuatan Website Bisnis?',
+    answer:
+      'Buka halaman Studi Kasus lalu tekan tombol "Lihat Preview" pada kartu Pembuatan Website Bisnis. Pratinjau akan terbuka dalam jendela yang lebih besar dengan rasio tampilan asli beserta ringkasan struktur dan alur kerjanya.',
+    category: 'Studi Kasus',
+  },
+  {
+    id: 'faq-7',
+    question: 'Aplikasi atau platform pihak ketiga apa saja yang dapat digunakan?',
+    answer:
+      'Gizen Labs tidak terikat pada satu merek software tertentu. Contoh platform yang dapat dievaluasi antara lain ChatGPT, Claude, dan Gemini untuk AI; Make, Zapier, dan n8n untuk otomasi alur kerja; HubSpot dan Zoho CRM untuk CRM; Figma dan Canva untuk desain promosi; serta Google Analytics dan Looker Studio untuk pelaporan. Penyebutan platform tersebut merupakan contoh teknologi, bukan klaim kemitraan resmi.',
+    category: 'Aplikasi Pihak Ketiga',
+  },
+  {
+    id: 'faq-9',
+    question: 'Bisakah saya menggunakan akun langganan aplikasi milik perusahaan sendiri?',
+    answer:
+      'Sangat disarankan. Apabila memungkinkan, akun AI, CRM, platform otomasi, domain, maupun tools desain dibuat atas nama bisnis Anda sendiri sehingga perusahaan Anda memegang kendali penuh atas akses, file, dan data pelanggan.',
+    category: 'Aplikasi Pihak Ketiga',
+  },
+  {
+    id: 'faq-12',
+    question: 'Apakah tersedia layanan pemeliharaan dan pendampingan jangka panjang?',
+    answer:
+      'Ya. Untuk kebutuhan pemeliharaan website, pembaruan asisten AI, pemantauan otomasi, pengelolaan CRM harian, atau produksi materi promosi dan kalender konten visual bulanan, tersedia skema Pendampingan (Managed Services) berbasis kontrak yang terpisah dari konsultasi satu kali.',
+    category: 'Pemeliharaan',
   },
 ];
 

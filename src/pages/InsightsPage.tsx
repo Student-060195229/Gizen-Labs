@@ -16,33 +16,33 @@ export const InsightsPage: React.FC = () => {
       : INSIGHT_CATEGORIES.filter((cat) => cat.id === selectedCategoryId);
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
+    <div className="min-h-screen bg-bg-main text-ink pt-24 sm:pt-28">
       <SEO
-        title="Insights & Guides | AI Consulting, Automation, Desain Iklan & CRM | Gizen Labs"
-        description="Pusat wawasan Gizen Labs berisi topik edukatif seputar AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, serta CRM & Lead Management."
-        keywords="Insights, AI Consulting, Workflow Automation, Desain Iklan, Materi Promosi, CRM, Gizen Labs"
+        title="Wawasan & Panduan | AI, Otomasi, Desain Iklan & CRM | Gizen Labs"
+        description="Ruang edukasi Gizen Labs berisi topik praktis seputar AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, serta CRM & Lead Management."
+        keywords="Wawasan, Panduan AI, Workflow Automation, Desain Iklan, Materi Promosi, CRM, Gizen Labs"
         path="/insights"
       />
 
       <PageHeader
-        kicker="Insights"
-        title="Practical Guides on AI, Workflow Automation, Design & CRM."
+        kicker="Wawasan"
+        title="Panduan Praktis AI, Otomasi, Desain & CRM."
         description="Ruang edukasi terstruktur bagi pemilik bisnis dan tim operasional yang ingin memahami penerapan teknologi tanpa istilah teknis berlebihan."
       />
 
-      {/* Honest Editorial Preparation Notice */}
+      {/* Catatan Status Editorial yang Jujur */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        <div className="bg-white rounded-2xl border border-[#D8E6E8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-surface-white rounded-[var(--radius-panel)] border border-border-base p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4 max-w-3xl">
-            <div className="w-10 h-10 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E] shrink-0">
+            <div className="w-10 h-10 rounded-[var(--radius-control)] bg-bg-secondary flex items-center justify-center text-navy shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-heading text-base sm:text-lg font-extrabold text-[#0F3D4E] mb-1">
-                Editorial Publication Status
+              <h2 className="font-heading text-base sm:text-lg font-bold text-ink mb-1">
+                Status Publikasi Artikel
               </h2>
-              <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed">
-                Kurikulum artikel lengkap untuk enam kategori di bawah ini sedang dalam tahap penyusunan editorial agar setiap panduan benar-benar relevan dengan praktik bisnis di Indonesia. Halaman ini menampilkan kategori serta kerangka topik yang sedang disiapkan, tanpa tanggal publikasi atau artikel fiktif.
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                Artikel lengkap untuk enam kategori di bawah ini sedang disusun agar setiap panduan relevan dengan praktik bisnis di Indonesia. Halaman ini menampilkan kategori serta kerangka topik yang disiapkan tanpa artikel atau tanggal fiktif.
               </p>
             </div>
           </div>
@@ -51,28 +51,29 @@ export const InsightsPage: React.FC = () => {
             href={COMPANY_DETAILS.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-[#D8E6E8] hover:border-[#0D7476] text-[#0F3D4E] font-bold text-xs whitespace-nowrap shrink-0 transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[var(--radius-control)] border border-border-base hover:border-teal-dark text-navy font-semibold text-xs whitespace-nowrap shrink-0 transition-colors"
           >
-            <MessageSquare className="w-4 h-4 text-[#0D7476]" />
+            <MessageSquare className="w-4 h-4 text-teal-dark" />
             <span>Usulkan Topik via WhatsApp</span>
           </a>
         </div>
       </section>
 
-      {/* Category Filter Buttons */}
+      {/* Filter Kategori */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         <div
           className="flex flex-wrap items-center gap-2"
           role="group"
-          aria-label="Filter kategori Insights"
+          aria-label="Filter kategori Wawasan"
         >
           <button
             type="button"
+            aria-pressed={selectedCategoryId === 'all'}
             onClick={() => setSelectedCategoryId('all')}
-            className={`min-h-[42px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-[42px] px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
               selectedCategoryId === 'all'
-                ? 'bg-[#0F3D4E] text-white'
-                : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
+                ? 'bg-navy text-white border-navy'
+                : 'bg-surface-white text-ink-muted border-border-base hover:border-teal-dark hover:text-ink'
             }`}
           >
             Semua Kategori ({INSIGHT_CATEGORIES.length})
@@ -82,11 +83,12 @@ export const InsightsPage: React.FC = () => {
             <button
               key={category.id}
               type="button"
+              aria-pressed={selectedCategoryId === category.id}
               onClick={() => setSelectedCategoryId(category.id)}
-              className={`min-h-[42px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`min-h-[42px] px-4 py-2 rounded-[var(--radius-control)] text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 selectedCategoryId === category.id
-                  ? 'bg-[#0F3D4E] text-white'
-                  : 'bg-white text-[#4F5B66] border border-[#D8E6E8] hover:text-[#0F3D4E]'
+                  ? 'bg-navy text-white border-navy'
+                  : 'bg-surface-white text-ink-muted border-border-base hover:border-teal-dark hover:text-ink'
               }`}
             >
               {category.name}
@@ -95,42 +97,42 @@ export const InsightsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Six Required Insight Categories & Planned Outlines */}
+      {/* Enam Kategori & Kerangka Topik */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleCategories.map((category, index) => (
+          {visibleCategories.map((category) => (
             <article
               key={category.id}
-              className="bg-white rounded-2xl border border-[#D8E6E8] p-7 flex flex-col justify-between"
+              className="bg-surface-white rounded-[var(--radius-card)] border border-border-base p-7 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-[#EFF5F6] flex items-center justify-center text-[#0F3D4E]">
+                  <div className="w-10 h-10 rounded-[var(--radius-control)] bg-bg-secondary flex items-center justify-center text-navy">
                     <IconRenderer name={category.icon} className="w-5 h-5" />
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#0D7476] tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-teal-dark">
                     Dalam Penyusunan
                   </span>
                 </div>
 
-                <h2 className="font-heading text-xl font-extrabold text-[#0F3D4E] mb-2.5">
+                <h2 className="font-heading text-xl font-bold text-ink mb-2.5">
                   {category.name}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#4F5B66] leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">
                   {category.description}
                 </p>
 
-                <div className="pt-4 border-t border-[#D8E6E8]/70 space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0F3D4E]">
-                    Planned Topic Outlines
+                <div className="pt-4 border-t border-border-base space-y-2.5">
+                  <p className="text-xs font-bold text-navy">
+                    Rencana Topik Bahasan
                   </p>
                   <ul className="space-y-2">
                     {category.plannedTopics.map((topic) => (
                       <li
                         key={topic}
-                        className="flex items-start gap-2 text-xs text-[#17202A] leading-relaxed"
+                        className="flex items-start gap-2 text-xs text-ink leading-relaxed"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#0D7476] shrink-0 mt-0.5" />
+                        <FileText className="w-3.5 h-3.5 text-teal-dark shrink-0 mt-0.5" />
                         <span>{topic}</span>
                       </li>
                     ))}
@@ -138,13 +140,13 @@ export const InsightsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#D8E6E8]/70">
+              <div className="pt-6 mt-6 border-t border-border-base">
                 <Link
                   to="/konsultasi-proyek"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D4E] hover:text-[#0D7476] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-teal-dark transition-colors"
                 >
                   <span>Diskusikan Topik Ini untuk Bisnis Anda</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 text-teal-dark" />
                 </Link>
               </div>
             </article>

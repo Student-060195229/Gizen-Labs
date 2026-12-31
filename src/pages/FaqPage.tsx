@@ -7,18 +7,18 @@ import { ConsultationCtaBanner } from '../components/ConsultationCtaBanner';
 
 export const FaqPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#F7FAFB] text-[#17202A] pt-24 sm:pt-28">
+    <div className="min-h-screen bg-bg-main text-ink pt-24 sm:pt-28">
       <SEO
-        title="FAQ | Website, Skill AI, Desain Iklan & CRM | Gizen Labs"
-        description="Jawaban lengkap mengenai layanan Pembuatan Website, Kustomisasi Skill AI, AI Consulting, Workflow Automation, Desain Iklan & Materi Promosi, CRM & Lead Management, pemisahan biaya tools pihak ketiga, serta kepemilikan data."
-        keywords="FAQ Gizen Labs, AI Consulting, Workflow Automation, CRM Solutions, Managed Services"
+        title="FAQ | Pertanyaan yang Sering Diajukan | Gizen Labs"
+        description="Jawaban lengkap mengenai layanan, biaya, proses kerja, konsultasi, studi kasus, aplikasi pihak ketiga, serta pemeliharaan di Gizen Labs."
+        keywords="FAQ Gizen Labs, Studi Kasus, Demo Website, Biaya Layanan, Konsultasi, Pemeliharaan, Aplikasi Pihak Ketiga"
         path="/faq"
       />
 
       <PageHeader
         kicker="FAQ"
-        title="Frequently Asked Questions for Business Owners."
-        description="Penjelasan jujur seputar cara kerja Gizen Labs, kebutuhan latar belakang teknis, pemisahan biaya jasa dari biaya platform pihak ketiga, hingga kepemilikan akun dan database."
+        title="Pertanyaan yang Sering Diajukan Pemilik Bisnis."
+        description="Penjelasan terbuka seputar layanan, pemisahan biaya, proses kerja, konsultasi, studi kasus, aplikasi pihak ketiga, hingga pemeliharaan."
       />
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
@@ -31,8 +31,8 @@ export const FaqPage: React.FC = () => {
       </section>
 
       <ConsultationCtaBanner
-        headline="Still Have Questions About Your Business Needs?"
-        description="Ceritakan tantangan Business Operations atau alur kerja tim Anda. Kami siap berdiskusi secara terbuka sebelum Anda mengambil keputusan."
+        headline="Masih Ada Pertanyaan Seputar Kebutuhan Bisnis Anda?"
+        description="Ceritakan tantangan operasional atau alur kerja tim Anda. Kami siap berdiskusi secara terbuka sebelum Anda mengambil keputusan."
       />
     </div>
   );

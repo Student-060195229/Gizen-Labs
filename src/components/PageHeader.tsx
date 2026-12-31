@@ -16,20 +16,20 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   const isCentered = align === 'center';
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 lg:mb-10">
       <div
-        className={`bg-[#0B1E28] text-white rounded-2xl p-8 sm:p-12 lg:p-14 relative overflow-hidden ${
+        className={`bg-navy text-white rounded-[var(--radius-panel)] px-5 py-7 sm:px-9 sm:py-9 lg:px-12 lg:py-10 border border-navy-secondary relative overflow-hidden ${
           isCentered ? 'text-center' : 'text-left'
         }`}
       >
         <div className={`relative z-10 ${isCentered ? 'max-w-3xl mx-auto' : 'max-w-3xl'}`}>
-          <p className="text-xs font-semibold tracking-wide text-[#79B8B2] mb-3">
+          <p className="text-xs font-semibold tracking-wide text-teal mb-2">
             {kicker}
           </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12] text-balance mb-4">
+          <h1 className="font-heading text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-white tracking-[-0.025em] leading-[1.14] text-balance mb-3">
             {title}
           </h1>
-          <p className="text-sm sm:text-base text-[#D8E6E8] leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-on-dark leading-relaxed max-w-[62ch]">
             {description}
           </p>
         </div>
